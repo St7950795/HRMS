@@ -1,4 +1,4 @@
-<%@ Page Title="Admin Dashboard" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="admin.aspx.cs" Inherits="HRMS_Main.admin" %>
+<%@ Page Title="Admin Dashboard" Language="C#" MasterPageFile="~/Admin.Master" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -56,7 +56,7 @@
 					<div class="card-body d-flex align-items-center justify-content-between flex-wrap pb-1">
 						<div class="d-flex align-items-center mb-3">
 							<span class="avatar avatar-xl flex-shrink-0">
-								<img src="template/assets/img/profiles/avatar-31.jpg" class="rounded-circle" alt="img">
+								<img src="html/template/assets/img/profiles/avatar-31.jpg" class="rounded-circle" alt="img">
 							</span>
 							<div class="ms-3">
 								<h3 class="mb-2">Welcome Back, Adrian <a href="javascript:void(0);" class="edit-icon"><i class="ti ti-edit fs-14"></i></a></h3>
@@ -84,7 +84,7 @@
 										</span>
 										<h6 class="fs-13 fw-medium text-default mb-1">Attendance Overview</h6>
 										<h3 class="mb-3">120/154 <span class="fs-12 fw-medium text-success"><i class="fa-solid fa-caret-up me-1"></i>+2.1%</span></h3>
-										<a href="template/attendance-employee.html" class="link-default">View Details</a>
+										<a href="html/template/attendance-employee.html" class="link-default">View Details</a>
 									</div>
 								</div>
 							</div>
@@ -96,7 +96,7 @@
 										</span>
 										<h6 class="fs-13 fw-medium text-default mb-1">Total No of Project's</h6>
 										<h3 class="mb-3">90/125 <span class="fs-12 fw-medium text-danger"><i class="fa-solid fa-caret-down me-1"></i>-2.1%</span></h3>
-										<a href="template/projects.html" class="link-default">View All</a>
+										<a href="html/template/projects.html" class="link-default">View All</a>
 									</div>
 								</div>
 							</div>
@@ -108,7 +108,7 @@
 										</span>
 										<h6 class="fs-13 fw-medium text-default mb-1">Total No of Clients</h6>
 										<h3 class="mb-3">69/86 <span class="fs-12 fw-medium text-danger"><i class="fa-solid fa-caret-down me-1"></i>-11.2%</span></h3>
-										<a href="template/clients.html" class="link-default">View All</a>
+										<a href="html/template/clients.html" class="link-default">View All</a>
 									</div>
 								</div>
 							</div>
@@ -120,7 +120,7 @@
 										</span>
 										<h6 class="fs-13 fw-medium text-default mb-1">Total No of Tasks</h6>
 										<h3 class="mb-3">225/28 <span class="fs-12 fw-medium text-success"><i class="fa-solid fa-caret-down me-1"></i>+11.2%</span></h3>
-										<a href="template/tasks.html" class="link-default">View All</a>
+										<a href="html/template/tasks.html" class="link-default">View All</a>
 									</div>
 								</div>
 							</div>
@@ -132,7 +132,7 @@
 										</span>
 										<h6 class="fs-13 fw-medium text-default mb-1">Earnings</h6>
 										<h3 class="mb-3">$21445 <span class="fs-12 fw-medium text-success"><i class="fa-solid fa-caret-up me-1"></i>+10.2%</span></h3>
-										<a href="template/expenses.html" class="link-default">View All</a>
+										<a href="html/template/expenses.html" class="link-default">View All</a>
 									</div>
 								</div>
 							</div>
@@ -144,7 +144,7 @@
 										</span>
 										<h6 class="fs-13 fw-medium text-default mb-1">Profit This Week</h6>
 										<h3 class="mb-3">$5,544 <span class="fs-12 fw-medium text-success"><i class="fa-solid fa-caret-up me-1"></i>+2.1%</span></h3>
-										<a href="template/purchase-transaction.html" class="link-default">View All</a>
+										<a href="html/template/purchase-transaction.html" class="link-default">View All</a>
 									</div>
 								</div>
 							</div>
@@ -156,7 +156,7 @@
 										</span>
 										<h6 class="fs-13 fw-medium text-default mb-1">Job Applicants</h6>
 										<h3 class="mb-3">98 <span class="fs-12 fw-medium text-success"><i class="fa-solid fa-caret-up me-1"></i>+2.1%</span></h3>
-										<a href="template/job-list.html" class="link-default">View All</a>
+										<a href="html/template/job-list.html" class="link-default">View All</a>
 									</div>
 								</div>
 							</div>
@@ -168,7 +168,7 @@
 										</span>
 										<h6 class="fs-13 fw-medium text-default mb-1">New Hire</h6>
 										<h3 class="mb-3">45/48 <span class="fs-12 fw-medium text-danger"><i class="fa-solid fa-caret-down me-1"></i>-11.2%</span></h3>
-										<a href="template/candidates.html" class="link-default">View All</a>
+										<a href="html/template/candidates.html" class="link-default">View All</a>
 									</div>
 								</div>
 							</div>
@@ -287,11 +287,11 @@
 										<span class="me-2">
 											<i class="ti ti-award-filled text-primary fs-24"></i>
 										</span>
-										<a href="template/employee-details.html" class="avatar avatar-md me-2">
-											<img src="template/assets/img/profiles/avatar-24.jpg" class="rounded-circle border border-white" alt="img">
+										<a href="html/template/employee-details.html" class="avatar avatar-md me-2">
+											<img src="html/template/assets/img/profiles/avatar-24.jpg" class="rounded-circle border border-white" alt="img">
 										</a>
 										<div>
-											<h6 class="text-truncate mb-1 fs-14 fw-medium"><a href="template/employee-details.html">Daniel Esbella</a></h6>
+											<h6 class="text-truncate mb-1 fs-14 fw-medium"><a href="html/template/employee-details.html">Daniel Esbella</a></h6>
 											<p class="fs-13">IOS Developer</p>
 										</div>
 									</div>
@@ -300,7 +300,7 @@
 										<h5 class="text-primary">99%</h5>
 									</div>
 								</div>
-								<a href="template/employees.html" class="btn btn-light btn-md w-100">View All Employees</a>
+								<a href="html/template/employees.html" class="btn btn-light btn-md w-100">View All Employees</a>
 							</div>
 						</div>
 					</div>
@@ -358,23 +358,23 @@
 										<p class="mb-2 me-2">Total Absenties</p>
 										<div class="avatar-list-stacked avatar-group-sm mb-2">
 											<span class="avatar avatar-rounded">
-												<img class="border border-white" src="template/assets/img/profiles/avatar-27.jpg" alt="img">
+												<img class="border border-white" src="html/template/assets/img/profiles/avatar-27.jpg" alt="img">
 											</span>
 											<span class="avatar avatar-rounded">
-												<img class="border border-white" src="template/assets/img/profiles/avatar-30.jpg" alt="img">
+												<img class="border border-white" src="html/template/assets/img/profiles/avatar-30.jpg" alt="img">
 											</span>
 											<span class="avatar avatar-rounded">
-												<img src="template/assets/img/profiles/avatar-14.jpg" alt="img">
+												<img src="html/template/assets/img/profiles/avatar-14.jpg" alt="img">
 											</span>
 											<span class="avatar avatar-rounded">
-												<img src="template/assets/img/profiles/avatar-29.jpg" alt="img">
+												<img src="html/template/assets/img/profiles/avatar-29.jpg" alt="img">
 											</span>
 											<a class="avatar bg-primary avatar-rounded text-fixed-white fs-10" href="javascript:void(0);">
 												+1
 											</a>
 										</div>
 									</div>
-									<a href="template/leaves.html" class="fs-13 link-primary text-decoration-underline mb-2">View Details</a>
+									<a href="html/template/leaves.html" class="fs-13 link-primary text-decoration-underline mb-2">View Details</a>
 								</div>
 							</div>
 						</div>
@@ -427,7 +427,7 @@
 										class="d-flex align-items-center justify-content-between mb-3 p-2 border border-dashed br-5">
 										<div class="d-flex align-items-center">
 											<a href="javascript:void(0);" class="avatar flex-shrink-0">
-												<img src="template/assets/img/profiles/avatar-24.jpg" class="rounded-circle border border-2" alt="img">
+												<img src="html/template/assets/img/profiles/avatar-24.jpg" class="rounded-circle border border-2" alt="img">
 											</a>
 											<div class="ms-2">
 												<h6 class="fs-14 fw-medium text-truncate">Daniel Esbella</h6>
@@ -442,7 +442,7 @@
 									<div class="d-flex align-items-center justify-content-between mb-3 p-2 border br-5">
 										<div class="d-flex align-items-center">
 											<a href="javascript:void(0);" class="avatar flex-shrink-0">
-												<img src="template/assets/img/profiles/avatar-23.jpg" class="rounded-circle border border-2" alt="img">
+												<img src="html/template/assets/img/profiles/avatar-23.jpg" class="rounded-circle border border-2" alt="img">
 											</a>
 											<div class="ms-2">
 												<h6 class="fs-14 fw-medium">Doglas Martini</h6>
@@ -458,7 +458,7 @@
 										<div class="d-flex align-items-center justify-content-between">
 											<div class="d-flex align-items-center">
 												<a href="javascript:void(0);" class="avatar flex-shrink-0">
-													<img src="template/assets/img/profiles/avatar-27.jpg" class="rounded-circle border border-2" alt="img">
+													<img src="html/template/assets/img/profiles/avatar-27.jpg" class="rounded-circle border border-2" alt="img">
 												</a>
 												<div class="ms-2">
 													<h6 class="fs-14 fw-medium text-truncate">Brian Villalobos</h6>
@@ -491,7 +491,7 @@
 								<div class="d-flex align-items-center justify-content-between mb-3 p-2 border border-dashed br-5">
 									<div class="d-flex align-items-center">
 										<span class="avatar flex-shrink-0">
-											<img src="template/assets/img/profiles/avatar-29.jpg" class="rounded-circle border border-2" alt="img">
+											<img src="html/template/assets/img/profiles/avatar-29.jpg" class="rounded-circle border border-2" alt="img">
 										</span>
 										<div class="ms-2">
 											<h6 class="fs-14 fw-medium text-truncate">Anthony Lewis <span class="fs-10 fw-medium d-inline-flex align-items-center badge badge-success"><i class="ti ti-clock-hour-11 me-1"></i>30 Min</span></h6>
@@ -503,7 +503,7 @@
 										<span class="fs-10 fw-medium d-inline-flex align-items-center badge badge-danger"><i class="ti ti-circle-filled fs-5 me-1"></i>08:35</span>
 									</div>
 								</div>
-								<a href="template/attendance-report.html" class="btn btn-light btn-md w-100">View All Attendance</a>
+								<a href="html/template/attendance-report.html" class="btn btn-light btn-md w-100">View All Attendance</a>
 							</div>
 						</div>
 					</div>
@@ -518,7 +518,7 @@
 						<div class="card flex-fill">
 							<div class="card-header pb-2 d-flex align-items-center justify-content-between flex-wrap">
 								<h5 class="mb-2">Jobs Applicants</h5>
-								<a href="template/job-list.html" class="btn btn-light btn-md mb-2">View All</a>
+								<a href="html/template/job-list.html" class="btn btn-light btn-md mb-2">View All</a>
 							</div>
 							<div class="card-body">
 								<ul class="nav nav-tabs tab-style-1 nav-justified d-sm-flex d-block p-0 mb-4" role="tablist">
@@ -534,7 +534,7 @@
 										<div class="d-flex align-items-center justify-content-between mb-4">
 											<div class="d-flex align-items-center">
 												<a href="#" class="avatar overflow-hidden flex-shrink-0 bg-gray-100">
-													<img src="template/assets/img/icons/apple.svg" class="img-fluid rounded-circle w-auto h-auto" alt="img">
+													<img src="html/template/assets/img/icons/apple.svg" class="img-fluid rounded-circle w-auto h-auto" alt="img">
 												</a>
 												<div class="ms-2 overflow-hidden">
 													<p class="text-dark fw-medium text-truncate mb-0"><a href="javascript:void(0);">Senior IOS Developer</a></p>
@@ -546,7 +546,7 @@
 										<div class="d-flex align-items-center justify-content-between mb-4">
 											<div class="d-flex align-items-center">
 												<a href="#" class="avatar overflow-hidden flex-shrink-0 bg-gray-100">
-													<img src="template/assets/img/icons/php.svg" class="img-fluid w-auto h-auto" alt="img">
+													<img src="html/template/assets/img/icons/php.svg" class="img-fluid w-auto h-auto" alt="img">
 												</a>
 												<div class="ms-2 overflow-hidden">
 													<p class="text-dark fw-medium text-truncate mb-0"><a href="javascript:void(0);">Junior PHP Developer</a></p>
@@ -558,7 +558,7 @@
 										<div class="d-flex align-items-center justify-content-between mb-4">
 											<div class="d-flex align-items-center">
 												<a href="#" class="avatar overflow-hidden flex-shrink-0 bg-gray-100">
-													<img src="template/assets/img/icons/react.svg" class="img-fluid w-auto h-auto" alt="img">
+													<img src="html/template/assets/img/icons/react.svg" class="img-fluid w-auto h-auto" alt="img">
 												</a>
 												<div class="ms-2 overflow-hidden">
 													<p class="text-dark fw-medium text-truncate mb-0"><a href="javascript:void(0);">Junior React Developer </a></p>
@@ -570,7 +570,7 @@
 										<div class="d-flex align-items-center justify-content-between mb-0">
 											<div class="d-flex align-items-center">
 												<a href="#" class="avatar overflow-hidden flex-shrink-0 bg-gray-100">
-													<img src="template/assets/img/icons/laravel-icon.svg" class="img-fluid w-auto h-auto" alt="img">
+													<img src="html/template/assets/img/icons/laravel-icon.svg" class="img-fluid w-auto h-auto" alt="img">
 												</a>
 												<div class="ms-2 overflow-hidden">
 													<p class="text-dark fw-medium text-truncate mb-0"><a href="javascript:void(0);">Senior Laravel Developer</a></p>
@@ -584,7 +584,7 @@
 										<div class="d-flex align-items-center justify-content-between mb-4">
 											<div class="d-flex align-items-center">
 												<a href="#" class="avatar overflow-hidden flex-shrink-0">
-													<img src="template/assets/img/users/user-09.jpg" class="img-fluid rounded-circle" alt="img">
+													<img src="html/template/assets/img/users/user-09.jpg" class="img-fluid rounded-circle" alt="img">
 												</a>
 												<div class="ms-2 overflow-hidden">
 													<p class="text-dark fw-medium text-truncate mb-0"><a href="#">Brian Villalobos</a></p>
@@ -596,7 +596,7 @@
 										<div class="d-flex align-items-center justify-content-between mb-4">
 											<div class="d-flex align-items-center">
 												<a href="#" class="avatar overflow-hidden flex-shrink-0">
-													<img src="template/assets/img/users/user-32.jpg" class="img-fluid rounded-circle" alt="img">
+													<img src="html/template/assets/img/users/user-32.jpg" class="img-fluid rounded-circle" alt="img">
 												</a>
 												<div class="ms-2 overflow-hidden">
 													<p class="text-dark fw-medium text-truncate mb-0"><a href="#">Anthony Lewis</a></p>
@@ -608,7 +608,7 @@
 										<div class="d-flex align-items-center justify-content-between mb-4">
 											<div class="d-flex align-items-center">
 												<a href="#" class="avatar overflow-hidden flex-shrink-0">
-													<img src="template/assets/img/users/user-32.jpg" class="img-fluid rounded-circle" alt="img">
+													<img src="html/template/assets/img/users/user-32.jpg" class="img-fluid rounded-circle" alt="img">
 												</a>
 												<div class="ms-2 overflow-hidden">
 													<p class="text-dark fw-medium text-truncate mb-0"><a href="#">Stephan Peralt</a></p>
@@ -620,7 +620,7 @@
 										<div class="d-flex align-items-center justify-content-between mb-0">
 											<div class="d-flex align-items-center">
 												<a href="javascript:void(0);" class="avatar overflow-hidden flex-shrink-0">
-													<img src="template/assets/img/users/user-34.jpg" class="img-fluid rounded-circle" alt="img">
+													<img src="html/template/assets/img/users/user-34.jpg" class="img-fluid rounded-circle" alt="img">
 												</a>
 												<div class="ms-2 overflow-hidden">
 													<p class="text-dark fw-medium text-truncate mb-0"><a href="javascript:void(0);">Doglas Martini</a></p>
@@ -641,7 +641,7 @@
 						<div class="card flex-fill">
 							<div class="card-header pb-2 d-flex align-items-center justify-content-between flex-wrap">
 								<h5 class="mb-2">Employees</h5>
-								<a href="template/employees.html" class="btn btn-light btn-md mb-2">View All</a>
+								<a href="html/template/employees.html" class="btn btn-light btn-md mb-2">View All</a>
 							</div>
 							<div class="card-body p-0">
 								<div class="table-responsive">	
@@ -657,7 +657,7 @@
 												<td>
 													<div class="d-flex align-items-center">
 														<a href="javascript:void(0);" class="avatar">
-															<img src="template/assets/img/users/user-32.jpg" class="img-fluid rounded-circle" alt="img">
+															<img src="html/template/assets/img/users/user-32.jpg" class="img-fluid rounded-circle" alt="img">
 														</a>
 														<div class="ms-2">
 															<h6 class="fw-medium"><a href="javascript:void(0);">Anthony Lewis</a></h6>
@@ -675,7 +675,7 @@
 												<td>
 													<div class="d-flex align-items-center">
 														<a href="#" class="avatar">
-															<img src="template/assets/img/users/user-09.jpg" class="img-fluid rounded-circle" alt="img">
+															<img src="html/template/assets/img/users/user-09.jpg" class="img-fluid rounded-circle" alt="img">
 														</a>
 														<div class="ms-2">
 															<h6 class="fw-medium"><a href="#">Brian Villalobos</a></h6>
@@ -691,7 +691,7 @@
 												<td>
 													<div class="d-flex align-items-center">
 														<a href="#" class="avatar">
-															<img src="template/assets/img/users/user-01.jpg" class="img-fluid rounded-circle" alt="img">
+															<img src="html/template/assets/img/users/user-01.jpg" class="img-fluid rounded-circle" alt="img">
 														</a>
 														<div class="ms-2">
 															<h6 class="fw-medium"><a href="#">Stephan Peralt</a></h6>
@@ -707,7 +707,7 @@
 												<td>
 													<div class="d-flex align-items-center">
 														<a href="javascript:void(0);" class="avatar">
-															<img src="template/assets/img/users/user-34.jpg" class="img-fluid rounded-circle" alt="img">
+															<img src="html/template/assets/img/users/user-34.jpg" class="img-fluid rounded-circle" alt="img">
 														</a>
 														<div class="ms-2">
 															<h6 class="fw-medium"><a href="javascript:void(0);">Doglas Martini</a></h6>
@@ -723,7 +723,7 @@
 												<td class="border-0">
 													<div class="d-flex align-items-center">
 														<a href="javascript:void(0);" class="avatar">
-															<img src="template/assets/img/users/user-37.jpg" class="img-fluid rounded-circle" alt="img">
+															<img src="html/template/assets/img/users/user-37.jpg" class="img-fluid rounded-circle" alt="img">
 														</a>
 														<div class="ms-2">
 															<h6 class="fw-medium"><a href="javascript:void(0);">Anthony Lewis</a></h6>
@@ -905,11 +905,11 @@
 											<tr>
 												<td class="px-0">
 													<div class="d-flex align-items-center">
-														<a href="template/invoice-details.html" class="avatar">
-															<img src="template/assets/img/users/user-39.jpg" class="img-fluid rounded-circle" alt="img">
+														<a href="html/template/invoice-details.html" class="avatar">
+															<img src="html/template/assets/img/users/user-39.jpg" class="img-fluid rounded-circle" alt="img">
 														</a>
 														<div class="ms-2">
-															<h6 class="fw-medium"><a href="template/invoice-details.html">Redesign Website</a></h6>
+															<h6 class="fw-medium"><a href="html/template/invoice-details.html">Redesign Website</a></h6>
 															<span class="fs-13 d-inline-flex align-items-center">#INVOO2<i class="ti ti-circle-filled fs-4 mx-1 text-primary"></i>Logistics</span>
 														</div>
 													</div>
@@ -925,11 +925,11 @@
 											<tr>
 												<td class="px-0">
 													<div class="d-flex align-items-center">
-														<a href="template/invoice-details.html" class="avatar">
-															<img src="template/assets/img/users/user-40.jpg" class="img-fluid rounded-circle" alt="img">
+														<a href="html/template/invoice-details.html" class="avatar">
+															<img src="html/template/assets/img/users/user-40.jpg" class="img-fluid rounded-circle" alt="img">
 														</a>
 														<div class="ms-2">
-															<h6 class="fw-medium"><a href="template/invoice-details.html">Module Completion</a></h6>
+															<h6 class="fw-medium"><a href="html/template/invoice-details.html">Module Completion</a></h6>
 															<span class="fs-13 d-inline-flex align-items-center">#INVOO5<i class="ti ti-circle-filled fs-4 mx-1 text-primary"></i>Yip Corp</span>
 														</div>
 													</div>
@@ -945,11 +945,11 @@
 											<tr>
 												<td class="px-0">
 													<div class="d-flex align-items-center">
-														<a href="template/invoice-details.html" class="avatar">
-															<img src="template/assets/img/users/user-55.jpg" class="img-fluid rounded-circle" alt="img">
+														<a href="html/template/invoice-details.html" class="avatar">
+															<img src="html/template/assets/img/users/user-55.jpg" class="img-fluid rounded-circle" alt="img">
 														</a>
 														<div class="ms-2">
-															<h6 class="fw-medium"><a href="template/invoice-details.html">Change on Emp Module</a></h6>
+															<h6 class="fw-medium"><a href="html/template/invoice-details.html">Change on Emp Module</a></h6>
 															<span class="fs-13 d-inline-flex align-items-center">#INVOO3<i class="ti ti-circle-filled fs-4 mx-1 text-primary"></i>Ignis LLP</span>
 														</div>
 													</div>
@@ -965,11 +965,11 @@
 											<tr>
 												<td class="px-0">
 													<div class="d-flex align-items-center">
-														<a href="template/invoice-details.html" class="avatar">
-															<img src="template/assets/img/users/user-42.jpg" class="img-fluid rounded-circle" alt="img">
+														<a href="html/template/invoice-details.html" class="avatar">
+															<img src="html/template/assets/img/users/user-42.jpg" class="img-fluid rounded-circle" alt="img">
 														</a>
 														<div class="ms-2">
-															<h6 class="fw-medium"><a href="template/invoice-details.html">Changes on the Board</a></h6>
+															<h6 class="fw-medium"><a href="html/template/invoice-details.html">Changes on the Board</a></h6>
 															<span class="fs-13 d-inline-flex align-items-center">#INVOO2<i class="ti ti-circle-filled fs-4 mx-1 text-primary"></i>Ignis LLP</span>
 														</div>
 													</div>
@@ -985,11 +985,11 @@
 											<tr>
 												<td class="px-0">
 													<div class="d-flex align-items-center">
-														<a href="template/invoice-details.html" class="avatar">
-															<img src="template/assets/img/users/user-44.jpg" class="img-fluid rounded-circle" alt="img">
+														<a href="html/template/invoice-details.html" class="avatar">
+															<img src="html/template/assets/img/users/user-44.jpg" class="img-fluid rounded-circle" alt="img">
 														</a>
 														<div class="ms-2">
-															<h6 class="fw-medium"><a href="template/invoice-details.html">Hospital Management</a></h6>
+															<h6 class="fw-medium"><a href="html/template/invoice-details.html">Hospital Management</a></h6>
 															<span class="fs-13 d-inline-flex align-items-center">#INVOO6<i class="ti ti-circle-filled fs-4 mx-1 text-primary"></i>HCL Corp</span>
 														</div>
 													</div>
@@ -1005,7 +1005,7 @@
 										</tbody>
 									</table>
 								</div>
-								<a href="template/invoice.html" class="btn btn-light btn-md w-100 mt-2">View All</a>
+								<a href="html/template/invoice.html" class="btn btn-light btn-md w-100 mt-2">View All</a>
 							</div>
 						</div>
 					</div>
@@ -1054,18 +1054,18 @@
 										</thead>
 										<tbody>
 											<tr>
-												<td><a href="template/project-details.html" class="link-default">PRO-001</a></td>
-												<td><h6 class="fw-medium"><a href="template/project-details.html">Office Management App</a></h6></td>
+												<td><a href="html/template/project-details.html" class="link-default">PRO-001</a></td>
+												<td><h6 class="fw-medium"><a href="html/template/project-details.html">Office Management App</a></h6></td>
 												<td>
 													<div class="avatar-list-stacked avatar-group-sm">
 														<span class="avatar avatar-rounded">
-															<img class="border border-white" src="template/assets/img/profiles/avatar-02.jpg" alt="img">
+															<img class="border border-white" src="html/template/assets/img/profiles/avatar-02.jpg" alt="img">
 														</span>
 														<span class="avatar avatar-rounded">
-															<img class="border border-white" src="template/assets/img/profiles/avatar-03.jpg" alt="img">
+															<img class="border border-white" src="html/template/assets/img/profiles/avatar-03.jpg" alt="img">
 														</span>
 														<span class="avatar avatar-rounded">
-															<img class="border border-white" src="template/assets/img/profiles/avatar-05.jpg" alt="img">
+															<img class="border border-white" src="html/template/assets/img/profiles/avatar-05.jpg" alt="img">
 														</span>
 													</div>
 												</td>
@@ -1083,18 +1083,18 @@
 												</td>
 											</tr>
 											<tr>
-												<td><a href="template/project-details.html" class="link-default">PRO-002</a></td>
-												<td><h6 class="fw-medium"><a href="template/project-details.html">Clinic Management </a></h6></td>
+												<td><a href="html/template/project-details.html" class="link-default">PRO-002</a></td>
+												<td><h6 class="fw-medium"><a href="html/template/project-details.html">Clinic Management </a></h6></td>
 												<td>
 													<div class="avatar-list-stacked avatar-group-sm">
 														<span class="avatar avatar-rounded">
-															<img class="border border-white" src="template/assets/img/profiles/avatar-06.jpg" alt="img">
+															<img class="border border-white" src="html/template/assets/img/profiles/avatar-06.jpg" alt="img">
 														</span>
 														<span class="avatar avatar-rounded">
-															<img class="border border-white" src="template/assets/img/profiles/avatar-07.jpg" alt="img">
+															<img class="border border-white" src="html/template/assets/img/profiles/avatar-07.jpg" alt="img">
 														</span>
 														<span class="avatar avatar-rounded">
-															<img class="border border-white" src="template/assets/img/profiles/avatar-08.jpg" alt="img">
+															<img class="border border-white" src="html/template/assets/img/profiles/avatar-08.jpg" alt="img">
 														</span>
 														<a class="avatar bg-primary avatar-rounded text-fixed-white fs-10 fw-medium" href="javascript:void(0);">
 															+1
@@ -1115,18 +1115,18 @@
 												</td>
 											</tr>
 											<tr>
-												<td><a href="template/project-details.html" class="link-default">PRO-003</a></td>
-												<td><h6 class="fw-medium"><a href="template/project-details.html">Educational Platform</a></h6></td>
+												<td><a href="html/template/project-details.html" class="link-default">PRO-003</a></td>
+												<td><h6 class="fw-medium"><a href="html/template/project-details.html">Educational Platform</a></h6></td>
 												<td>
 													<div class="avatar-list-stacked avatar-group-sm">
 														<span class="avatar avatar-rounded">
-															<img class="border border-white" src="template/assets/img/profiles/avatar-06.jpg" alt="img">
+															<img class="border border-white" src="html/template/assets/img/profiles/avatar-06.jpg" alt="img">
 														</span>
 														<span class="avatar avatar-rounded">
-															<img class="border border-white" src="template/assets/img/profiles/avatar-08.jpg" alt="img">
+															<img class="border border-white" src="html/template/assets/img/profiles/avatar-08.jpg" alt="img">
 														</span>
 														<span class="avatar avatar-rounded">
-															<img class="border border-white" src="template/assets/img/profiles/avatar-09.jpg" alt="img">
+															<img class="border border-white" src="html/template/assets/img/profiles/avatar-09.jpg" alt="img">
 														</span>
 													</div>
 												</td>
@@ -1144,18 +1144,18 @@
 												</td>
 											</tr>
 											<tr>
-												<td><a href="template/project-details.html" class="link-default">PRO-004</a></td>
-												<td><h6 class="fw-medium"><a href="template/project-details.html">Chat & Call Mobile App</a></h6></td>
+												<td><a href="html/template/project-details.html" class="link-default">PRO-004</a></td>
+												<td><h6 class="fw-medium"><a href="html/template/project-details.html">Chat & Call Mobile App</a></h6></td>
 												<td>
 													<div class="avatar-list-stacked avatar-group-sm">
 														<span class="avatar avatar-rounded">
-															<img class="border border-white" src="template/assets/img/profiles/avatar-11.jpg" alt="img">
+															<img class="border border-white" src="html/template/assets/img/profiles/avatar-11.jpg" alt="img">
 														</span>
 														<span class="avatar avatar-rounded">
-															<img class="border border-white" src="template/assets/img/profiles/avatar-12.jpg" alt="img">
+															<img class="border border-white" src="html/template/assets/img/profiles/avatar-12.jpg" alt="img">
 														</span>
 														<span class="avatar avatar-rounded">
-															<img class="border border-white" src="template/assets/img/profiles/avatar-13.jpg" alt="img">
+															<img class="border border-white" src="html/template/assets/img/profiles/avatar-13.jpg" alt="img">
 														</span>
 													</div>
 												</td>
@@ -1173,18 +1173,18 @@
 												</td>
 											</tr>
 											<tr>
-												<td><a href="template/project-details.html" class="link-default">PRO-005</a></td>
-												<td><h6 class="fw-medium"><a href="template/project-details.html">Travel Planning Website</a></h6></td>
+												<td><a href="html/template/project-details.html" class="link-default">PRO-005</a></td>
+												<td><h6 class="fw-medium"><a href="html/template/project-details.html">Travel Planning Website</a></h6></td>
 												<td>
 													<div class="avatar-list-stacked avatar-group-sm">
 														<span class="avatar avatar-rounded">
-															<img class="border border-white" src="template/assets/img/profiles/avatar-17.jpg" alt="img">
+															<img class="border border-white" src="html/template/assets/img/profiles/avatar-17.jpg" alt="img">
 														</span>
 														<span class="avatar avatar-rounded">
-															<img class="border border-white" src="template/assets/img/profiles/avatar-18.jpg" alt="img">
+															<img class="border border-white" src="html/template/assets/img/profiles/avatar-18.jpg" alt="img">
 														</span>
 														<span class="avatar avatar-rounded">
-															<img class="border border-white" src="template/assets/img/profiles/avatar-19.jpg" alt="img">
+															<img class="border border-white" src="html/template/assets/img/profiles/avatar-19.jpg" alt="img">
 														</span>
 													</div>
 												</td>
@@ -1202,18 +1202,18 @@
 												</td>
 											</tr>
 											<tr>
-												<td><a href="template/project-details.html" class="link-default">PRO-006</a></td>
-												<td><h6 class="fw-medium"><a href="template/project-details.html">Service Booking Software</a></h6></td>
+												<td><a href="html/template/project-details.html" class="link-default">PRO-006</a></td>
+												<td><h6 class="fw-medium"><a href="html/template/project-details.html">Service Booking Software</a></h6></td>
 												<td>
 													<div class="avatar-list-stacked avatar-group-sm">
 														<span class="avatar avatar-rounded">
-															<img class="border border-white" src="template/assets/img/profiles/avatar-06.jpg" alt="img">
+															<img class="border border-white" src="html/template/assets/img/profiles/avatar-06.jpg" alt="img">
 														</span>
 														<span class="avatar avatar-rounded">
-															<img class="border border-white" src="template/assets/img/profiles/avatar-08.jpg" alt="img">
+															<img class="border border-white" src="html/template/assets/img/profiles/avatar-08.jpg" alt="img">
 														</span>
 														<span class="avatar avatar-rounded">
-															<img class="border border-white" src="template/assets/img/profiles/avatar-09.jpg" alt="img">
+															<img class="border border-white" src="html/template/assets/img/profiles/avatar-09.jpg" alt="img">
 														</span>
 													</div>
 												</td>
@@ -1231,18 +1231,18 @@
 												</td>
 											</tr>
 											<tr>
-												<td class="border-0"><a href="template/project-details.html" class="link-default">PRO-008</a></td>
-												<td class="border-0"><h6 class="fw-medium"><a href="template/project-details.html">Travel Planning Website</a></h6></td>
+												<td class="border-0"><a href="html/template/project-details.html" class="link-default">PRO-008</a></td>
+												<td class="border-0"><h6 class="fw-medium"><a href="html/template/project-details.html">Travel Planning Website</a></h6></td>
 												<td class="border-0">
 													<div class="avatar-list-stacked avatar-group-sm">
 														<span class="avatar avatar-rounded">
-															<img class="border border-white" src="template/assets/img/profiles/avatar-15.jpg" alt="img">
+															<img class="border border-white" src="html/template/assets/img/profiles/avatar-15.jpg" alt="img">
 														</span>
 														<span class="avatar avatar-rounded">
-															<img class="border border-white" src="template/assets/img/profiles/avatar-16.jpg" alt="img">
+															<img class="border border-white" src="html/template/assets/img/profiles/avatar-16.jpg" alt="img">
 														</span>
 														<span class="avatar avatar-rounded">
-															<img class="border border-white" src="template/assets/img/profiles/avatar-17.jpg" alt="img">
+															<img class="border border-white" src="html/template/assets/img/profiles/avatar-17.jpg" alt="img">
 														</span>
 														<a class="avatar bg-primary avatar-rounded text-fixed-white fs-10 fw-medium" href="javascript:void(0);">
 															+2
@@ -1325,7 +1325,7 @@
 										<h4 class="text-success">389/689 hrs</h4>
 										<p class="fs-13 mb-0">Spent on Overall Tasks This Week</p>
 									</div>
-									<a href="template/tasks.html" class="btn btn-sm btn-light mb-2 text-nowrap">View All</a>
+									<a href="html/template/tasks.html" class="btn btn-sm btn-light mb-2 text-nowrap">View All</a>
 								</div>
 							</div>
 						</div>
@@ -1341,7 +1341,7 @@
 						<div class="card flex-fill">
 							<div class="card-header pb-2 d-flex align-items-center justify-content-between flex-wrap">
 								<h5 class="mb-2">Schedules</h5>
-								<a href="template/candidates.html" class="btn btn-light btn-md mb-2">View All</a>
+								<a href="html/template/candidates.html" class="btn btn-light btn-md mb-2">View All</a>
 							</div>
 							<div class="card-body">
 								<div class="bg-light p-3 br-5 mb-4">
@@ -1354,19 +1354,19 @@
 									<div class="d-flex align-items-center justify-content-between border-top mt-2 pt-3">
 										<div class="avatar-list-stacked avatar-group-sm">
 											<span class="avatar avatar-rounded">
-												<img class="border border-white" src="template/assets/img/users/user-49.jpg" alt="img">
+												<img class="border border-white" src="html/template/assets/img/users/user-49.jpg" alt="img">
 											</span>
 											<span class="avatar avatar-rounded">
-												<img class="border border-white" src="template/assets/img/users/user-13.jpg" alt="img">
+												<img class="border border-white" src="html/template/assets/img/users/user-13.jpg" alt="img">
 											</span>
 											<span class="avatar avatar-rounded">
-												<img class="border border-white" src="template/assets/img/users/user-11.jpg" alt="img">
+												<img class="border border-white" src="html/template/assets/img/users/user-11.jpg" alt="img">
 											</span>
 											<span class="avatar avatar-rounded">
-												<img class="border border-white" src="template/assets/img/users/user-22.jpg" alt="img">
+												<img class="border border-white" src="html/template/assets/img/users/user-22.jpg" alt="img">
 											</span>
 											<span class="avatar avatar-rounded">
-												<img class="border border-white" src="template/assets/img/users/user-58.jpg" alt="img">
+												<img class="border border-white" src="html/template/assets/img/users/user-58.jpg" alt="img">
 											</span>
 											<a class="avatar bg-primary avatar-rounded text-fixed-white fs-10 fw-medium" href="javascript:void(0);">
 												+3
@@ -1385,19 +1385,19 @@
 									<div class="d-flex align-items-center justify-content-between border-top mt-2 pt-3">
 										<div class="avatar-list-stacked avatar-group-sm">
 											<span class="avatar avatar-rounded">
-												<img class="border border-white" src="template/assets/img/users/user-49.jpg" alt="img">
+												<img class="border border-white" src="html/template/assets/img/users/user-49.jpg" alt="img">
 											</span>
 											<span class="avatar avatar-rounded">
-												<img class="border border-white" src="template/assets/img/users/user-13.jpg" alt="img">
+												<img class="border border-white" src="html/template/assets/img/users/user-13.jpg" alt="img">
 											</span>
 											<span class="avatar avatar-rounded">
-												<img class="border border-white" src="template/assets/img/users/user-11.jpg" alt="img">
+												<img class="border border-white" src="html/template/assets/img/users/user-11.jpg" alt="img">
 											</span>
 											<span class="avatar avatar-rounded">
-												<img class="border border-white" src="template/assets/img/users/user-22.jpg" alt="img">
+												<img class="border border-white" src="html/template/assets/img/users/user-22.jpg" alt="img">
 											</span>
 											<span class="avatar avatar-rounded">
-												<img class="border border-white" src="template/assets/img/users/user-58.jpg" alt="img">
+												<img class="border border-white" src="html/template/assets/img/users/user-58.jpg" alt="img">
 											</span>
 											<a class="avatar bg-primary avatar-rounded text-fixed-white fs-10 fw-medium" href="javascript:void(0);">
 												+3
@@ -1416,18 +1416,18 @@
 						<div class="card flex-fill">
 							<div class="card-header pb-2 d-flex align-items-center justify-content-between flex-wrap">
 								<h5 class="mb-2">Recent Activities</h5>
-								<a href="template/activity.html" class="btn btn-light btn-md mb-2">View All</a>
+								<a href="html/template/activity.html" class="btn btn-light btn-md mb-2">View All</a>
 							</div>
 							<div class="card-body">
 								<div class="recent-item">
 									<div class="d-flex justify-content-between">
 										<div class="d-flex align-items-center w-100">
-											<a href="javascript:void(0);" class="avatar  flex-shrink-0">
-												<img src="template/assets/img/users/user-38.jpg" class="rounded-circle" alt="img">
+											<a href="javscript:void(0);" class="avatar  flex-shrink-0">
+												<img src="html/template/assets/img/users/user-38.jpg" class="rounded-circle" alt="img">
 											</a>
 											<div class="ms-2 flex-fill">
 												<div class="d-flex align-items-center justify-content-between">
-													<h6 class="fs-medium text-truncate"><a href="javascript:void(0);">Matt Morgan</a></h6>
+													<h6 class="fs-medium text-truncate"><a href="javscript:void(0);">Matt Morgan</a></h6>
 													<p class="fs-13">05:30 PM</p>
 												</div>
 												<p class="fs-13">Added New Project <span class="text-primary">HRMS Dashboard</span></p>
@@ -1438,12 +1438,12 @@
 								<div class="recent-item">
 									<div class="d-flex justify-content-between">
 										<div class="d-flex align-items-center w-100">
-											<a href="javascript:void(0);" class="avatar  flex-shrink-0">
-												<img src="template/assets/img/users/user-01.jpg" class="rounded-circle" alt="img">
+											<a href="javscript:void(0);" class="avatar  flex-shrink-0">
+												<img src="html/template/assets/img/users/user-01.jpg" class="rounded-circle" alt="img">
 											</a>
 											<div class="ms-2 flex-fill">
 												<div class="d-flex align-items-center justify-content-between">
-													<h6 class="fs-medium text-truncate"><a href="javascript:void(0);">Jay Ze</a></h6>
+													<h6 class="fs-medium text-truncate"><a href="javscript:void(0);">Jay Ze</a></h6>
 													<p class="fs-13">05:00 PM</p>
 												</div>
 												<p class="fs-13">Commented on Uploaded Document</p>
@@ -1454,12 +1454,12 @@
 								<div class="recent-item">
 									<div class="d-flex justify-content-between">
 										<div class="d-flex align-items-center w-100">
-											<a href="javascript:void(0);" class="avatar  flex-shrink-0">
-												<img src="template/assets/img/users/user-19.jpg" class="rounded-circle" alt="img">
+											<a href="javscript:void(0);" class="avatar  flex-shrink-0">
+												<img src="html/template/assets/img/users/user-19.jpg" class="rounded-circle" alt="img">
 											</a>
 											<div class="ms-2 flex-fill">
 												<div class="d-flex align-items-center justify-content-between">
-													<h6 class="fs-medium text-truncate"><a href="javascript:void(0);">Mary Donald</a></h6>
+													<h6 class="fs-medium text-truncate"><a href="javscript:void(0);">Mary Donald</a></h6>
 													<p class="fs-13">05:30 PM</p>
 												</div>
 												<p class="fs-13">Approved Task Projects</p>
@@ -1470,12 +1470,12 @@
 								<div class="recent-item">
 									<div class="d-flex justify-content-between">
 										<div class="d-flex align-items-center w-100">
-											<a href="javascript:void(0);" class="avatar  flex-shrink-0">
-												<img src="template/assets/img/users/user-11.jpg" class="rounded-circle" alt="img">
+											<a href="javscript:void(0);" class="avatar  flex-shrink-0">
+												<img src="html/template/assets/img/users/user-11.jpg" class="rounded-circle" alt="img">
 											</a>
 											<div class="ms-2 flex-fill">
 												<div class="d-flex align-items-center justify-content-between">
-													<h6 class="fs-medium text-truncate"><a href="javascript:void(0);">George David</a></h6>
+													<h6 class="fs-medium text-truncate"><a href="javscript:void(0);">George David</a></h6>
 													<p class="fs-13">06:00 PM</p>
 												</div>
 												<p class="fs-13">Requesting Access to Module Tickets</p>
@@ -1486,12 +1486,12 @@
 								<div class="recent-item">
 									<div class="d-flex justify-content-between">
 										<div class="d-flex align-items-center w-100">
-											<a href="javascript:void(0);" class="avatar  flex-shrink-0">
-												<img src="template/assets/img/users/user-20.jpg" class="rounded-circle" alt="img">
+											<a href="javscript:void(0);" class="avatar  flex-shrink-0">
+												<img src="html/template/assets/img/users/user-20.jpg" class="rounded-circle" alt="img">
 											</a>
 											<div class="ms-2 flex-fill">
 												<div class="d-flex align-items-center justify-content-between">
-													<h6 class="fs-medium text-truncate"><a href="javascript:void(0);">Aaron Zeen</a></h6>
+													<h6 class="fs-medium text-truncate"><a href="javscript:void(0);">Aaron Zeen</a></h6>
 													<p class="fs-13">06:30 PM</p>
 												</div>
 												<p class="fs-13">Downloaded App Reportss</p>
@@ -1502,12 +1502,12 @@
 								<div class="recent-item">
 									<div class="d-flex justify-content-between">
 										<div class="d-flex align-items-center w-100">
-											<a href="javascript:void(0);" class="avatar  flex-shrink-0">
-												<img src="template/assets/img/users/user-08.jpg" class="rounded-circle" alt="img">
+											<a href="javscript:void(0);" class="avatar  flex-shrink-0">
+												<img src="html/template/assets/img/users/user-08.jpg" class="rounded-circle" alt="img">
 											</a>
 											<div class="ms-2 flex-fill">
 												<div class="d-flex align-items-center justify-content-between">
-													<h6 class="fs-medium text-truncate"><a href="javascript:void(0);">Hendry Daniel</a></h6>
+													<h6 class="fs-medium text-truncate"><a href="javscript:void(0);">Hendry Daniel</a></h6>
 													<p class="fs-13">05:30 PM</p>
 												</div>
 												<p class="fs-13">Completed New Project <span>HMS</span></p>
@@ -1533,7 +1533,7 @@
 									<div class="d-flex align-items-center justify-content-between">
 										<div class="d-flex align-items-center">
 											<a href="javascript:void(0);" class="avatar">
-												<img src="template/assets/img/users/user-38.jpg" class="rounded-circle" alt="img">
+												<img src="html/template/assets/img/users/user-38.jpg" class="rounded-circle" alt="img">
 											</a>
 											<div class="ms-2 overflow-hidden">
 												<h6 class="fs-medium ">Andrew Jermia</h6>
@@ -1548,7 +1548,7 @@
 									<div class="d-flex align-items-center justify-content-between">
 										<div class="d-flex align-items-center">
 											<a href="javascript:void(0);" class="avatar">
-												<img src="template/assets/img/users/user-10.jpg" class="rounded-circle" alt="img">
+												<img src="html/template/assets/img/users/user-10.jpg" class="rounded-circle" alt="img">
 											</a>
 											<div class="ms-2 overflow-hidden">
 												<h6 class="fs-medium"><a href="javascript:void(0);">Mary Zeen</a></h6>
@@ -1562,7 +1562,7 @@
 									<div class="d-flex align-items-center justify-content-between">
 										<div class="d-flex align-items-center">
 											<a href="javascript:void(0);" class="avatar">
-												<img src="template/assets/img/users/user-09.jpg" class="rounded-circle" alt="img">
+												<img src="html/template/assets/img/users/user-09.jpg" class="rounded-circle" alt="img">
 											</a>
 											<div class="ms-2 overflow-hidden">
 												<h6 class="fs-medium "><a href="javascript:void(0);">Antony Lewis</a></h6>
@@ -1577,7 +1577,7 @@
 									<div class="d-flex align-items-center justify-content-between">
 										<div class="d-flex align-items-center">
 											<span class="avatar">
-												<img src="template/assets/img/users/user-12.jpg" class="rounded-circle" alt="img">
+												<img src="html/template/assets/img/users/user-12.jpg" class="rounded-circle" alt="img">
 											</span>
 											<div class="ms-2 overflow-hidden">
 												<h6 class="fs-medium ">Doglas Martini</h6>

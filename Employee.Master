@@ -1,0 +1,1355 @@
+<%@ Master Language="C#" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee | SmartHR</title>
+	<!-- Favicon -->
+	<link rel="icon" href="~/html/template/assets/img/favicon.png" type="image/x-icon">
+	<link rel="shortcut icon" href="~/html/template/assets/img/favicon.png" type="image/x-icon">
+
+	<!-- Theme Script js -->
+	<script src="html/template/assets/js/theme-script.js"></script>
+
+	<!-- Bootstrap CSS -->
+	<link rel="stylesheet" href="~/html/template/assets/css/bootstrap.min.css">
+
+	<!-- Feather CSS -->
+	<link rel="stylesheet" href="~/html/template/assets/plugins/icons/feather/feather.css">
+
+	<!-- Tabler Icon CSS -->
+	<link rel="stylesheet" href="~/html/template/assets/plugins/tabler-icons/tabler-icons.css">
+
+	<!-- Select2 CSS -->
+	<link rel="stylesheet" href="~/html/template/assets/plugins/select2/css/select2.min.css">
+
+	<!-- Fontawesome CSS -->
+	<link rel="stylesheet" href="~/html/template/assets/plugins/fontawesome/css/fontawesome.min.css">
+	<link rel="stylesheet" href="~/html/template/assets/plugins/fontawesome/css/all.min.css">
+
+	<!-- Datetimepicker CSS -->
+	<link rel="stylesheet" href="~/html/template/assets/css/bootstrap-datetimepicker.min.css">
+
+	<!-- Bootstrap Tagsinput CSS -->
+	<link rel="stylesheet" href="~/html/template/assets/plugins/bootstrap-tagsinput/bootstrap-tagsinput.css">
+
+	<!-- Summernote CSS -->
+	<link rel="stylesheet" href="~/html/template/assets/plugins/summernote/summernote-lite.min.css">
+
+	<!-- Daterangepikcer CSS -->
+	<link rel="stylesheet" href="~/html/template/assets/plugins/daterangepicker/daterangepicker.css">
+
+	<!-- Color Picker Css -->
+	<link rel="stylesheet" href="~/html/template/assets/plugins/flatpickr/flatpickr.min.css">
+	<link rel="stylesheet" href="~/html/template/assets/plugins/@simonwep/pickr/themes/nano.min.css">
+
+	<!-- Main CSS -->
+	<link rel="stylesheet" href="~/html/template/assets/css/style.css">
+    <asp:ContentPlaceHolder ID="head" runat="server" />
+</head>
+<body>
+<body>
+	<div id="global-loader">
+		<div class="page-loader"></div>
+	</div>
+
+	<!-- Main Wrapper -->
+	<div class="main-wrapper">
+
+		<!-- Header -->
+		<div class="header">
+			<div class="main-header">
+
+				<div class="header-left">
+					<a href="#" class="logo">
+						<img src="html/template/assets/img/logo.svg" alt="pic">
+					</a>
+					<a href="#" class="dark-logo">
+						<img src="html/template/assets/img/logo-white.svg" alt="Logo">
+					</a>
+				</div>
+
+				<a id="mobile_btn" class="mobile_btn" href="#sidebar">
+					<span class="bar-icon">
+						<span></span>
+						<span></span>
+						<span></span>
+					</span>
+				</a>
+
+				<div class="header-user">
+					<div class="nav user-menu nav-list">
+
+						<div class="me-auto d-flex align-items-center" id="header-search">
+							<a id="toggle_btn" href="javascript:void(0);" class="btn btn-menubar me-1">
+								<i class="ti ti-arrow-bar-to-left"></i>
+							</a>
+							<!-- Search -->
+							<div class="input-group input-group-flat d-inline-flex me-1">
+								<span class="input-icon-addon">
+									<i class="ti ti-search"></i>
+								</span>
+								<input type="text" class="form-control" placeholder="Search in Pulse360">
+								<span class="input-group-text">
+									<kbd>CTRL + / </kbd>
+								</span>
+							</div>
+							<!-- /Search -->
+							<div class="dropdown crm-dropdown">
+								<a href="#" class="btn btn-menubar me-1" data-bs-toggle="dropdown">
+									<i class="ti ti-layout-grid"></i>
+								</a>
+								<div class="dropdown-menu dropdown-lg dropdown-menu-start">
+									<div class="card mb-0 border-0 shadow-none">
+										<div class="card-header">
+											<h4>CRM</h4>
+										</div>
+										<div class="card-body pb-1">
+											<div class="row">
+												<div class="col-sm-6">
+													<a href="html/template/contacts.html" class="d-flex align-items-center justify-content-between p-2 crm-link mb-3">
+														<span class="d-flex align-items-center me-3">
+															<i class="ti ti-user-shield text-default me-2"></i>Contacts
+														</span>
+														<i class="ti ti-arrow-right"></i>
+													</a>
+													<a href="html/template/deals-grid.html" class="d-flex align-items-center justify-content-between p-2 crm-link mb-3">
+														<span class="d-flex align-items-center me-3">
+															<i class="ti ti-heart-handshake text-default me-2"></i>Deals
+														</span>
+														<i class="ti ti-arrow-right"></i>
+													</a>
+													<a href="html/template/pipeline.html" class="d-flex align-items-center justify-content-between p-2 crm-link mb-3">
+														<span class="d-flex align-items-center me-3">
+															<i class="ti ti-timeline-event-text text-default me-2"></i>Pipeline
+														</span>
+														<i class="ti ti-arrow-right"></i>
+													</a>
+												</div>
+												<div class="col-sm-6">
+													<a href="html/template/companies-grid.html" class="d-flex align-items-center justify-content-between p-2 crm-link mb-3">
+														<span class="d-flex align-items-center me-3">
+															<i class="ti ti-building text-default me-2"></i>Companies
+														</span>
+														<i class="ti ti-arrow-right"></i>
+													</a>
+													<a href="html/template/leads-grid.html" class="d-flex align-items-center justify-content-between p-2 crm-link mb-3">
+														<span class="d-flex align-items-center me-3">
+															<i class="ti ti-user-check text-default me-2"></i>Leads
+														</span>
+														<i class="ti ti-arrow-right"></i>
+													</a>
+													<a href="html/template/activity.html" class="d-flex align-items-center justify-content-between p-2 crm-link mb-3">
+														<span class="d-flex align-items-center me-3">
+															<i class="ti ti-activity text-default me-2"></i>Activities
+														</span>
+														<i class="ti ti-arrow-right"></i>
+													</a>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<a href="html/template/profile-settings.html" class="btn btn-menubar">
+								<i class="ti ti-settings-cog"></i>
+							</a>
+						</div>
+
+						<!-- Horizontal Single -->
+						<div class="sidebar sidebar-horizontal" id="horizontal-single">
+							<div class="sidebar-menu">
+								<div class="main-menu">
+									<ul class="nav-menu">
+										<li class="menu-title">
+											<span>Main</span>
+										</li>
+										<li class="submenu">
+											<a href="#" class="active">
+												<i class="ti ti-smart-home"></i><span>Dashboard</span>
+												<span class="menu-arrow"></span>
+											</a>
+											<ul>
+												<li><a href="html/template/index.html" class="active">Admin Dashboard</a></li>
+												<li><a href="html/template/employee-dashboard.html">Employee Dashboard</a></li>
+												<li><a href="html/template/deals-dashboard.html">Deals Dashboard</a></li>
+												<li><a href="html/template/leads-dashboard.html">Leads Dashboard</a></li>
+											</ul>
+										</li>
+										<li class="submenu">
+											<a href="#">
+												<i class="ti ti-user-star"></i><span>Super Admin</span>
+												<span class="menu-arrow"></span>
+											</a>
+											<ul>
+												<li><a href="html/template/dashboard.html">Dashboard</a></li>
+												<li><a href="html/template/companies.html">Companies</a></li>
+												<li><a href="html/template/subscription.html">Subscriptions</a></li>
+												<li><a href="html/template/packages.html">Packages</a></li>
+												<li><a href="html/template/domain.html">Domain</a></li>
+												<li><a href="html/template/purchase-transaction.html">Purchase Transaction</a></li>
+											</ul>
+										</li>
+										<li class="submenu">
+											<a href="#">
+												<i class="ti ti-layout-grid-add"></i><span>Applications</span>
+												<span class="menu-arrow"></span>
+											</a>
+											<ul>
+												<li><a href="html/template/chat.html">Chat</a></li>
+												<li class="submenu submenu-two">
+													<a >
+														Calls<span class="menu-arrow inside-submenu"></span>
+													</a>
+													<ul>
+														<li><a href="html/template/voice-call.html">Voice Call</a></li>
+														<li><a href="html/template/video-call.html">Video Call</a></li>
+														<li><a href="html/template/outgoing-call.html">Outgoing Call</a></li>
+														<li><a href="html/template/incoming-call.html">Incoming Call</a></li>
+														<li><a href="html/template/call-history.html">Call History</a></li>
+													</ul>
+												</li>
+												<li><a href="html/template/calendar.html">Calendar</a></li>
+												<li><a href="html/template/email.html">Email</a></li>
+												<li><a href="html/template/todo.html">To Do</a></li>
+												<li><a href="html/template/notes.html">Notes</a></li>
+												<li><a href="html/template/file-manager.html">File Manager</a></li>
+												<li><a href="html/template/kanban-view.html">Kanban</a></li>
+												<li><a href="html/template/invoices.html">Invoices</a></li>
+											</ul>
+										</li>
+										<li class="submenu">
+											<a href="#">
+												<i class="ti ti-layout-board-split"></i><span>Layouts</span>
+												<span class="menu-arrow"></span>
+											</a>
+											<ul>
+												<li>
+													<a href="html/template/layout-horizontal.html">
+														<span>Horizontal</span>
+													</a>
+												</li>
+												<li>
+													<a href="html/template/layout-detached.html">
+														<span>Detached</span>
+													</a>
+												</li>
+												<li>
+													<a href="html/template/layout-modern.html">
+														<span>Modern</span>
+													</a>
+												</li>
+												<li>
+													<a href="html/template/layout-two-column.html">
+														<span>Two Column </span>
+													</a>
+												</li>
+												<li>
+													<a href="html/template/layout-hovered.html">
+														<span>Hovered</span>
+													</a>
+												</li>
+												<li>
+													<a href="html/template/layout-box.html">
+														<span>Boxed</span>
+													</a>
+												</li>
+												<li>
+													<a href="html/template/layout-horizontal-single.html">
+														<span>Horizontal Single</span>
+													</a>
+												</li>
+												<li>
+													<a href="html/template/layout-horizontal-overlay.html">
+														<span>Horizontal Overlay</span>
+													</a>
+												</li>
+												<li>
+													<a href="html/template/layout-horizontal-box.html">
+														<span>Horizontal Box</span>
+													</a>
+												</li>
+												<li>
+													<a href="html/template/layout-horizontal-sidemenu.html">
+														<span>Menu Aside</span>
+													</a>
+												</li>
+												<li>
+													<a href="html/template/layout-vertical-transparent.html">
+														<span>Transparent</span>
+													</a>
+												</li>
+												<li>
+													<a href="html/template/layout-without-header.html">
+														<span>Without Header</span>
+													</a>
+												</li>
+												<li>
+													<a href="html/template/layout-rtl.html">
+														<span>RTL</span>
+													</a>
+												</li>
+												<li>
+													<a href="html/template/layout-dark.html">
+														<span>Dark</span>
+													</a>
+												</li>
+											</ul>
+										</li>
+										<li class="submenu">
+											<a href="#">
+												<i class="ti ti-user-star"></i><span>Projects</span>
+												<span class="menu-arrow"></span>
+											</a>
+											<ul>
+												<li>
+													<a href="html/template/clients-grid.html">
+														<span>Clients</span>
+													</a>
+												</li>
+												<li class="submenu">
+													<a href="javascript:void(0);">
+														<span>Projects</span>
+														<span class="menu-arrow"></span>
+													</a>
+													<ul>
+														<li><a href="html/template/projects-grid.html">Projects</a></li>
+														<li><a href="html/template/tasks.html">Tasks</a></li>
+														<li><a href="html/template/task-board.html">Task Board</a></li>
+													</ul>
+												</li>
+												<li class="submenu">
+													<a >Crm<span class="menu-arrow"></span></a>
+													<ul>
+														<li><a href="html/template/contacts-grid.html"><span>Contacts</span></a></li>
+														<li><a href="html/template/companies-grid.html"><span>Companies</span></a></li>
+														<li><a href="html/template/deals-grid.html"><span>Deals</span></a></li>
+														<li><a href="html/template/leads-grid.html"><span>Leads</span></a></li>
+														<li><a href="html/template/pipeline.html"><span>Pipeline</span></a></li>
+														<li><a href="html/template/analytics.html"><span>Analytics</span></a></li>
+														<li><a href="html/template/activity.html"><span>Activities</span></a></li>
+													</ul>
+												</li>
+												<li class="submenu">
+													<a href="javascript:void(0);">
+														<span>Employees</span>
+														<span class="menu-arrow"></span>
+													</a>
+													<ul>
+														<li><a href="html/template/employees.html">Employee Lists</a></li>
+														<li><a href="html/template/employees-grid.html">Employee Grid</a></li>
+														<li><a href="html/template/employee-details.html">Employee Details</a></li>
+														<li><a href="html/template/departments.html">Departments</a></li>
+														<li><a href="html/template/designations.html">Designations</a></li>
+														<li><a href="html/template/policy.html">Policies</a></li>
+													</ul>
+												</li>
+												<li class="submenu">
+													<a href="javascript:void(0);">
+														<span>Tickets</span>
+														<span class="menu-arrow"></span>
+													</a>
+													<ul>
+														<li><a href="html/template/tickets.html">Tickets</a></li>
+														<li><a href="html/template/ticket-details.html">Ticket Details</a></li>
+													</ul>
+												</li>
+												<li><a href="html/template/holidays.html"><span>Holidays</span></a></li>
+												<li class="submenu">
+													<a href="javascript:void(0);">
+														<span>Attendance</span>
+														<span class="menu-arrow"></span>
+													</a>
+													<ul>
+														<li class="submenu">
+															<a href="javascript:void(0);">Leaves<span class="menu-arrow"></span></a>
+															<ul>
+																<li><a href="html/template/leaves.html">Leaves (Admin)</a></li>
+																<li><a href="html/template/leaves-employee.html">Leave (Employee)</a></li>
+																<li><a href="html/template/leave-settings.html">Leave Settings</a></li>
+															</ul>
+														</li>
+														<li><a href="html/template/attendance-admin.html">Attendance (Admin)</a></li>
+														<li><a href="html/template/attendance-employee.html">Attendance (Employee)</a></li>
+														<li><a href="html/template/timesheets.html">Timesheets</a></li>
+														<li><a href="html/template/schedule-timing.html">Shift & Schedule</a></li>
+														<li><a href="html/template/overtime.html">Overtime</a></li>
+													</ul>
+												</li>
+												<li class="submenu">
+													<a href="javascript:void(0);">
+														<span>Performance</span>
+														<span class="menu-arrow"></span>
+													</a>
+													<ul>
+														<li><a href="html/template/performance-indicator.html">Performance Indicator</a></li>
+														<li><a href="html/template/performance-review.html">Performance Review</a></li>
+														<li><a href="html/template/performance-appraisal.html">Performance Appraisal</a></li>
+														<li><a href="html/template/goal-tracking.html">Goal List</a></li>
+														<li><a href="html/template/goal-type.html">Goal Type</a></li>
+													</ul>
+												</li>
+												<li class="submenu">
+													<a href="javascript:void(0);">
+														<span>Training</span>
+														<span class="menu-arrow"></span>
+													</a>
+													<ul>
+														<li><a href="html/template/training.html">Training List</a></li>
+														<li><a href="html/template/trainers.html">Trainers</a></li>
+														<li><a href="html/template/training-type.html">Training Type</a></li>
+													</ul>
+												</li>
+												<li><a href="html/template/promotion.html"><span>Promotion</span></a></li>
+												<li><a href="html/template/resignation.html"><span>Resignation</span></a></li>
+												<li><a href="html/template/termination.html"><span>Termination</span></a></li>
+											</ul>
+										</li>
+										<li class="submenu">
+											<a href="#">
+												<i class="ti ti-user-star"></i><span>Administration</span>
+												<span class="menu-arrow"></span>
+											</a>
+											<ul>
+												<li class="submenu">
+													<a href="javascript:void(0);">
+														<span>Sales</span>
+														<span class="menu-arrow"></span>
+													</a>
+													<ul>
+														<li><a href="html/template/estimates.html">Estimates</a></li>
+														<li><a href="html/template/invoices.html">Invoices</a></li>
+														<li><a href="html/template/payments.html">Payments</a></li>
+														<li><a href="html/template/expenses.html">Expenses</a></li>
+														<li><a href="html/template/provident-fund.html">Provident Fund</a></li>
+														<li><a href="html/template/taxes.html">Taxes</a></li>
+													</ul>
+												</li>
+												<li class="submenu">
+													<a href="javascript:void(0);">
+														<span>Accounting</span>
+														<span class="menu-arrow"></span>
+													</a>
+													<ul>
+														<li><a href="html/template/categories.html">Categories</a></li>
+														<li><a href="html/template/budgets.html">Budgets</a></li>
+														<li><a href="html/template/budget-expenses.html">Budget Expenses</a></li>
+														<li><a href="html/template/budget-revenues.html">Budget Revenues</a></li>
+													</ul>
+												</li>
+												<li class="submenu">
+													<a href="javascript:void(0);">
+														<span>Payroll</span>
+														<span class="menu-arrow"></span>
+													</a>
+													<ul>
+														<li><a href="html/template/employee-salary.html">Employee Salary</a></li>
+														<li><a href="html/template/payslip.html">Payslip</a></li>
+														<li><a href="html/template/payroll.html">Payroll Items</a></li>
+													</ul>
+												</li>
+												<li class="submenu">
+													<a href="javascript:void(0);">
+														<span>Assets</span>
+														<span class="menu-arrow"></span>
+													</a>
+													<ul>
+														<li><a href="html/template/assets.html">Assets</a></li>
+														<li><a href="html/template/asset-categories.html">Asset Categories</a></li>
+													</ul>
+												</li>
+												<li class="submenu">
+													<a href="javascript:void(0);">
+														<span>Help & Supports</span>
+														<span class="menu-arrow"></span>
+													</a>
+													<ul>
+														<li><a href="html/template/knowledgebase.html">Knowledge Base</a></li>
+														<li><a href="html/template/activity.html">Activities</a></li>
+													</ul>
+												</li>
+												<li class="submenu">
+													<a href="javascript:void(0);">
+														<span>User Management</span>
+														<span class="menu-arrow"></span>
+													</a>
+													<ul>
+														<li><a href="html/template/users.html">Users</a></li>
+														<li><a href="html/template/roles-permissions.html">Roles & Permissions</a></li>
+													</ul>
+												</li>
+												<li class="submenu">
+													<a href="javascript:void(0);">
+														<span>Reports</span>
+														<span class="menu-arrow"></span>
+													</a>
+													<ul>
+														<li><a href="html/template/expenses-report.html">Expense Report</a></li>
+														<li><a href="html/template/invoice-report.html">Invoice Report</a></li>
+														<li><a href="html/template/payment-report.html">Payment Report</a></li>
+														<li><a href="html/template/project-report.html">Project Report</a></li>
+														<li><a href="html/template/task-report.html">Task Report</a></li>
+														<li><a href="html/template/user-report.html">User Report</a></li>
+														<li><a href="html/template/employee-report.html">Employee Report</a></li>
+														<li><a href="html/template/payslip-report.html">Payslip Report</a></li>
+														<li><a href="html/template/attendance-report.html">Attendance Report</a></li>
+														<li><a href="html/template/leave-report.html">Leave Report</a></li>
+														<li><a href="html/template/daily-report.html">Daily Report</a></li>
+													</ul>
+												</li>
+												<li class="submenu">
+													<a href="javascript:void(0);">
+														<span>Settings</span>
+														<span class="menu-arrow"></span>
+													</a>
+													<ul>
+														<li class="submenu">
+															<a href="javascript:void(0);">General Settings<span class="menu-arrow"></span></a>
+															<ul>
+																<li><a href="html/template/profile-settings.html">Profile</a></li>
+																<li><a href="html/template/security-settings.html">Security</a></li>
+																<li><a href="html/template/notification-settings.html">Notifications</a></li>
+																<li><a href="html/template/connected-apps.html">Connected Apps</a></li>
+															</ul>
+														</li>
+														<li class="submenu">
+															<a href="javascript:void(0);">Website Settings<span class="menu-arrow"></span></a>
+															<ul>
+																<li><a href="html/template/bussiness-settings.html">Business Settings</a></li>
+																<li><a href="html/template/seo-settings.html">SEO Settings</a></li>
+																<li><a href="html/template/localization-settings.html">Localization</a></li>
+																<li><a href="html/template/prefixes.html">Prefixes</a></li>
+																<li><a href="html/template/preferences.html">Preferences</a></li>
+																<li><a href="html/template/performance-appraisal.html">Appearance</a></li>
+																<li><a href="html/template/language.html">Language</a></li>
+																<li><a href="html/template/authentication-settings.html">Authentication</a></li>
+																<li><a href="html/template/ai-settings.html">AI Settings</a></li>
+															</ul>
+														</li>
+														<li class="submenu">
+															<a href="javascript:void(0);">App Settings<span class="menu-arrow"></span></a>
+															<ul>
+																<li><a href="html/template/salary-settings.html">Salary Settings</a></li>
+																<li><a href="html/template/approval-settings.html">Approval Settings</a></li>
+																<li><a href="html/template/invoice-settings.html">Invoice Settings</a></li>
+																<li><a href="html/template/leave-type.html">Leave Type</a></li>
+																<li><a href="html/template/custom-fields.html">Custom Fields</a></li>
+															</ul>
+														</li>
+														<li class="submenu">
+															<a href="javascript:void(0);">System Settings<span class="menu-arrow"></span></a>
+															<ul>
+																<li><a href="html/template/email-settings.html">Email Settings</a></li>
+																<li><a href="html/template/email-template.html">Email Templates</a></li>
+																<li><a href="html/template/sms-settings.html">SMS Settings</a></li>
+																<li><a href="html/template/sms-template.html">SMS Templates</a></li>
+																<li><a href="html/template/otp-settings.html">OTP</a></li>
+																<li><a href="html/template/gdpr.html">GDPR Cookies</a></li>
+																<li><a href="html/template/maintenance-mode.html">Maintenance Mode</a></li>
+															</ul>
+														</li>
+														<li class="submenu">
+															<a href="javascript:void(0);">Financial Settings<span class="menu-arrow"></span></a>
+															<ul>
+																<li><a href="html/template/payment-gateways.html">Payment Gateways</a></li>
+																<li><a href="html/template/tax-rates.html">Tax Rate</a></li>
+																<li><a href="html/template/currencies.html">Currencies</a></li>
+															</ul>
+														</li>
+														<li class="submenu">
+															<a href="javascript:void(0);">Other Settings<span class="menu-arrow"></span></a>
+															<ul>
+																<li><a href="html/template/custom-css.html">Custom CSS</a></li>
+																<li><a href="html/template/custom-js.html">Custom JS</a></li>
+																<li><a href="html/template/cronjob.html">Cronjob</a></li>
+																<li><a href="html/template/storage-settings.html">Storage</a></li>
+																<li><a href="html/template/ban-ip-address.html">Ban IP Address</a></li>
+																<li><a href="html/template/backup.html">Backup</a></li>
+																<li><a href="html/template/clear-cache.html">Clear Cache</a></li>
+															</ul>
+														</li>
+													</ul>
+												</li>
+											</ul>
+										</li>
+										<li class="submenu">
+											<a href="#">
+												<i class="ti ti-page-break"></i><span>Pages</span>
+												<span class="menu-arrow"></span>
+											</a>
+											<ul>
+												<li><a href="html/template/starter.html"><span>Starter</span></a></li>
+												<li><a href="html/template/profile.html"><span>Profile</span></a></li>
+												<li><a href="html/template/gallery.html"><span>Gallery</span></a></li>
+												<li><a href="html/template/search-result.html"><span>Search Results</span></a></li>
+												<li><a href="html/template/timeline.html"><span>Timeline</span></a></li>
+												<li><a href="html/template/pricing.html"><span>Pricing</span></a></li>
+												<li><a href="html/template/coming-soon.html"><span>Coming Soon</span></a></li>
+												<li><a href="html/template/under-maintenance.html"><span>Under Maintenance</span></a></li>
+												<li><a href="html/template/under-construction.html"><span>Under Construction</span></a></li>
+												<li><a href="html/template/api-keys.html"><span>API Keys</span></a></li>
+												<li><a href="html/template/privacy-policy.html"><span>Privacy Policy</span></a></li>
+												<li><a href="html/template/terms-condition.html"><span>Terms & Conditions</span></a></li>
+												<li class="submenu">
+													<a href="#"><span>Content</span> <span class="menu-arrow"></span></a>
+													<ul>
+														<li><a href="html/template/pages.html">Pages</a></li>
+														<li class="submenu">
+															<a href="javascript:void(0);">Blogs<span class="menu-arrow"></span></a>
+															<ul>
+																<li><a href="html/template/blogs.html">All Blogs</a></li>
+																<li><a href="html/template/blog-categories.html">Categories</a></li>
+																<li><a href="html/template/blog-comments.html">Comments</a></li>
+																<li><a href="html/template/blog-tags.html">Tags</a></li>
+															</ul>
+														</li>
+														<li class="submenu">
+															<a href="javascript:void(0);">Locations<span class="menu-arrow"></span></a>
+															<ul>
+																<li><a href="html/template/countries.html">Countries</a></li>
+																<li><a href="html/template/states.html">States</a></li>
+																<li><a href="html/template/cities.html">Cities</a></li>
+															</ul>
+														</li>
+														<li><a href="html/template/testimonials.html">Testimonials</a></li>
+														<li><a href="html/template/faq.html">FAQ’S</a></li>
+													</ul>
+												</li>
+												<li class="submenu">
+													<a href="#">
+														<span>Authentication</span>
+														<span class="menu-arrow"></span>
+													</a>
+													<ul>
+														<li class="submenu">
+															<a href="javascript:void(0);" class="">Login<span class="menu-arrow"></span></a>
+															<ul>
+																<li><a href="html/template/login.html">Cover</a></li>
+																<li><a href="html/template/login-2.html">Illustration</a></li>
+																<li><a href="html/template/login-3.html">Basic</a></li>
+															</ul>
+														</li>
+														<li class="submenu">
+															<a href="javascript:void(0);" class="">Register<span class="menu-arrow"></span></a>
+															<ul>
+																<li><a href="html/template/register.html">Cover</a></li>
+																<li><a href="html/template/register-2.html">Illustration</a></li>
+																<li><a href="html/template/register-3.html">Basic</a></li>
+															</ul>
+														</li>
+														<li class="submenu">
+															<a href="javascript:void(0);">Forgot Password<span class="menu-arrow"></span></a>
+															<ul>
+																<li><a href="html/template/forgot-password.html">Cover</a></li>
+																<li><a href="html/template/forgot-password-2.html">Illustration</a></li>
+																<li><a href="html/template/forgot-password-3.html">Basic</a></li>
+															</ul>
+														</li>
+														<li class="submenu">
+															<a href="javascript:void(0);">Reset Password<span class="menu-arrow"></span></a>
+															<ul>
+																<li><a href="html/template/reset-password.html">Cover</a></li>
+																<li><a href="html/template/reset-password-2.html">Illustration</a></li>
+																<li><a href="html/template/reset-password-3.html">Basic</a></li>
+															</ul>
+														</li>
+														<li class="submenu">
+															<a href="javascript:void(0);">Email Verification<span class="menu-arrow"></span></a>
+															<ul>
+																<li><a href="html/template/email-verification.html">Cover</a></li>
+																<li><a href="html/template/email-verification-2.html">Illustration</a></li>
+																<li><a href="html/template/email-verification-3.html">Basic</a></li>
+															</ul>
+														</li>
+														<li class="submenu">
+															<a href="javascript:void(0);">2 Step Verification<span class="menu-arrow"></span></a>
+															<ul>
+																<li><a href="html/template/two-step-verification.html">Cover</a></li>
+																<li><a href="html/template/two-step-verification-2.html">Illustration</a></li>
+																<li><a href="html/template/two-step-verification-3.html">Basic</a></li>
+															</ul>
+														</li>
+														<li><a href="html/template/lock-screen.html">Lock Screen</a></li>
+														<li><a href="html/template/error-404.html">404 Error</a></li>
+														<li><a href="html/template/error-500.html">500 Error</a></li>
+													</ul>
+												</li>
+												<li class="submenu">
+													<a href="#">
+														<span>UI Interface</span>
+														<span class="menu-arrow"></span>
+													</a>
+													<ul>
+														<li class="submenu">
+															<a href="javascript:void(0);">
+																<i class="ti ti-hierarchy-2"></i>
+																<span>Base UI</span>
+																<span class="menu-arrow"></span>
+															</a>
+															<ul>
+																<li>
+																	<a href="html/template/ui-alerts.html">Alerts</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-accordion.html">Accordion</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-avatar.html">Avatar</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-badges.html">Badges</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-borders.html">Border</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-buttons.html">Buttons</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-buttons-group.html">Button Group</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-breadcrumb.html">Breadcrumb</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-cards.html">Card</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-carousel.html">Carousel</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-colors.html">Colors</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-dropdowns.html">Dropdowns</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-grid.html">Grid</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-images.html">Images</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-lightbox.html">Lightbox</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-media.html">Media</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-modals.html">Modals</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-offcanvas.html">Offcanvas</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-pagination.html">Pagination</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-popovers.html">Popovers</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-progress.html">Progress</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-placeholders.html">Placeholders</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-spinner.html">Spinner</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-sweetalerts.html">Sweet Alerts</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-nav-tabs.html">Tabs</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-toasts.html">Toasts</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-tooltips.html">Tooltips</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-typography.html">Typography</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-video.html">Video</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-sortable.html">Sortable</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-swiperjs.html">Swiperjs</a>
+																</li>
+															</ul>
+														</li>
+														<li class="submenu">
+															<a href="javascript:void(0);">
+																<i class="ti ti-hierarchy-3"></i>
+																<span>Advanced UI</span>
+																<span class="menu-arrow"></span>
+															</a>
+															<ul>
+																<li>
+																	<a href="html/template/ui-ribbon.html">Ribbon</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-clipboard.html">Clipboard</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-drag-drop.html">Drag & Drop</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-rangeslider.html">Range Slider</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-rating.html">Rating</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-text-editor.html">Text Editor</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-counter.html">Counter</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-scrollbar.html">Scrollbar</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-stickynote.html">Sticky Note</a>
+																</li>
+																<li>
+																	<a href="html/template/ui-timeline.html">Timeline</a>
+																</li>
+															</ul>
+														</li>
+														<li class="submenu">
+															<a href="javascript:void(0);">
+																<i class="ti ti-input-search"></i>
+																<span>Forms</span>
+																<span class="menu-arrow"></span>
+															</a>
+															<ul>
+																<li class="submenu submenu-two">
+																	<a href="javascript:void(0);">
+																		Form Elements <span class="menu-arrow inside-submenu"></span>
+																	</a>
+																	<ul>
+																		<li>
+																			<a href="html/template/form-basic-inputs.html">Basic Inputs</a>
+																		</li>
+																		<li>
+																			<a href="html/template/form-checkbox-radios.html">Checkbox & Radios</a>
+																		</li>
+																		<li>
+																			<a href="html/template/form-input-groups.html">Input Groups</a>
+																		</li>
+																		<li>
+																			<a href="html/template/form-grid-gutters.html">Grid & Gutters</a>
+																		</li>
+																		<li>
+																			<a href="html/template/form-select.html">Form Select</a>
+																		</li>
+																		<li>
+																			<a href="html/template/form-mask.html">Input Masks</a>
+																		</li>
+																		<li>
+																			<a href="html/template/form-fileupload.html">File Uploads</a>
+																		</li>
+																	</ul>
+																</li>
+																<li class="submenu submenu-two">
+																	<a href="javascript:void(0);">
+																		Layouts <span class="menu-arrow inside-submenu"></span>
+																	</a>
+																	<ul>
+																		<li>
+																			<a href="html/template/form-horizontal.html">Horizontal Form</a>
+																		</li>
+																		<li>
+																			<a href="html/template/form-vertical.html">Vertical Form</a>
+																		</li>
+																		<li>
+																			<a href="html/template/form-floating-labels.html">Floating Labels</a>
+																		</li>
+																	</ul>
+																</li>
+																<li>
+																	<a href="html/template/form-validation.html">Form Validation</a>
+																</li>
+
+																<li>
+																	<a href="html/template/form-select2.html">Select2</a>
+																</li>
+																<li>
+																	<a href="html/template/form-wizard.html">Form Wizard</a>
+																</li>
+																<li>
+																	<a href="html/template/form-pickers.html">Form Pickers</a>
+																</li>
+
+															</ul>
+														</li>
+														<li class="submenu">
+															<a href="javascript:void(0);">
+																<i class="ti ti-table-plus"></i>
+																<span>Tables</span>
+																<span class="menu-arrow"></span>
+															</a>
+															<ul>
+																<li>
+																	<a href="html/template/tables-basic.html">Basic Tables </a>
+																</li>
+																<li>
+																	<a href="html/template/data-tables.html">Data Table </a>
+																</li>
+															</ul>
+														</li>
+														<li class="submenu">
+															<a href="javascript:void(0);">
+																<i class="ti ti-chart-line"></i>
+																<span>Charts</span>
+																<span class="menu-arrow"></span>
+															</a>
+															<ul>
+																<li>
+																	<a href="html/template/chart-apex.html">Apex Charts</a>
+																</li>
+																<li>
+																	<a href="html/template/chart-c3.html">Chart C3</a>
+																</li>
+																<li>
+																	<a href="html/template/chart-js.html">Chart Js</a>
+																</li>
+																<li>
+																	<a href="html/template/chart-morris.html">Morris Charts</a>
+																</li>
+																<li>
+																	<a href="html/template/chart-flot.html">Flot Charts</a>
+																</li>
+																<li>
+																	<a href="html/template/chart-peity.html">Peity Charts</a>
+																</li>
+															</ul>
+														</li>
+														<li class="submenu">
+															<a href="javascript:void(0);">
+																<i class="ti ti-icons"></i>
+																<span>Icons</span>
+																<span class="menu-arrow"></span>
+															</a>
+															<ul>
+																<li>
+																	<a href="html/template/icon-fontawesome.html">Fontawesome Icons</a>
+																</li>
+																<li>
+																	<a href="html/template/icon-tabler.html">Tabler Icons</a>
+																</li>
+																<li>
+																	<a href="html/template/icon-bootstrap.html">Bootstrap Icons</a>
+																</li>
+																<li>
+																	<a href="html/template/icon-remix.html">Remix Icons</a>
+																</li>
+																<li>
+																	<a href="html/template/icon-feather.html">Feather Icons</a>
+																</li>
+																<li>
+																	<a href="html/template/icon-ionic.html">Ionic Icons</a>
+																</li>
+																<li>
+																	<a href="html/template/icon-material.html">Material Icons</a>
+																</li>
+																<li>
+																	<a href="html/template/icon-pe7.html">Pe7 Icons</a>
+																</li>
+																<li>
+																	<a href="html/template/icon-simpleline.html">Simpleline Icons</a>
+																</li>
+																<li>
+																	<a href="html/template/icon-themify.html">Themify Icons</a>
+																</li>
+																<li>
+																	<a href="html/template/icon-weather.html">Weather Icons</a>
+																</li>
+																<li>
+																	<a href="html/template/icon-typicon.html">Typicon Icons</a>
+																</li>
+																<li>
+																	<a href="html/template/icon-flag.html">Flag Icons</a>
+																</li>
+															</ul>
+														</li>
+														<li class="submenu">
+															<a href="javascript:void(0);">
+																<i class="ti ti-table-plus"></i>
+																<span>Maps</span>
+																<span class="menu-arrow"></span>
+															</a>
+															<ul>
+																<li>
+																	<a href="html/template/maps-vector.html">Vector</a>
+																</li>
+																<li>
+																	<a href="html/template/maps-leaflet.html">Leaflet</a>
+																</li>
+															</ul>
+														</li>
+													</ul>
+												</li>
+												<li><a href="#">Documentation</a></li>
+												<li><a href="#">Change Log</a></li>
+												<li class="submenu">
+													<a href="javascript:void(0);"><span>Multi Level</span><span class="menu-arrow"></span></a>
+													<ul>
+														<li><a href="javascript:void(0);">Multilevel 1</a></li>
+														<li class="submenu submenu-two">
+															<a href="javascript:void(0);">Multilevel 2<span class="menu-arrow inside-submenu"></span></a>
+															<ul>
+																<li><a href="javascript:void(0);">Multilevel 2.1</a></li>
+																<li class="submenu submenu-two submenu-three">
+																	<a href="javascript:void(0);">Multilevel 2.2<span class="menu-arrow inside-submenu inside-submenu-two"></span></a>
+																	<ul>
+																		<li><a href="javascript:void(0);">Multilevel 2.2.1</a></li>
+																		<li><a href="javascript:void(0);">Multilevel 2.2.2</a></li>
+																	</ul>
+																</li>
+															</ul>
+														</li>
+														<li><a href="javascript:void(0);">Multilevel 3</a></li>
+													</ul>
+												</li>
+											</ul>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+						<!-- /Horizontal Single -->
+
+						<div class="d-flex align-items-center">
+							<div class="me-1">
+								<a href="#" class="btn btn-menubar btnFullscreen">
+									<i class="ti ti-maximize"></i>
+								</a>
+							</div>
+							
+							
+							
+							
+							<div class="dropdown profile-dropdown">
+								<a class="dropdown-toggle d-flex align-items-center"
+								   data-bs-toggle="dropdown">
+									<span class="avatar avatar-sm online">
+										<img src="html/template/assets/img/profiles/avatar-02.jpg" alt="Img" class="img-fluid rounded-circle">
+									</span>
+								</a>
+								<div class="dropdown-menu shadow-none">
+									<div class="card mb-0">
+										<div class="card-header">
+											<div class="d-flex align-items-center">
+												<span class="avatar avatar-lg me-2 avatar-rounded">
+													<img src="html/template/assets/img/profiles/avatar-02.jpg" alt="img">
+												</span>
+												<div>
+													<h5 class="mb-0">Kevin Larry</h5>
+													<p class="fs-12 fw-medium mb-0">warren@example.com</p>
+												</div>
+											</div>
+										</div>
+										<div class="card-body">
+											<a class="dropdown-item d-inline-flex align-items-center p-0 py-2" href="html/template/employee-details.html">
+												<i class="ti ti-user-circle me-1"></i>My Profile
+											</a>
+											
+											<a class="dropdown-item d-inline-flex align-items-center p-0 py-2" href="html/template/knowledgebase.html">
+												<i class="ti ti-question-mark me-1"></i>Knowledge Base
+											</a>
+										</div>
+										<div class="dropdown-item d-inline-flex align-items-center p-0 py-2">
+											<a href="html/template/login.html" class="btn btn text-danger">
+													<i class="ti ti-power"></i> Logout
+												</a>
+
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Mobile Menu -->
+				<div class="dropdown mobile-user-menu">
+					<a href="javascript:void(0);" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+						<i class="fa fa-ellipsis-v"></i>
+					</a>
+					<div class="dropdown-menu dropdown-menu-end">
+						<a class="dropdown-item" href="html/template/profile.html">My Profile</a>
+						<a class="dropdown-item" href="html/template/profile-settings.html">Settings</a>
+						<a class="dropdown-item" href="html/template/login.html">Logout</a>
+					</div>
+				</div>
+				<!-- /Mobile Menu -->
+
+			</div>
+
+		</div>
+		<!-- /Header -->
+		<!-- Sidebar -->
+		<div class="sidebar" id="sidebar">
+			<!-- Logo -->
+			<div class="sidebar-logo">
+				<a href="html/template/index.html" class="logo logo-normal">
+					<img src="html/template/assets/img/logo.svg" alt="Pic">
+				</a>
+				<a href="html/template/index.html" class="logo-small">
+					<img src="html/template/assets/img/logo-small.svg" alt="Logo">
+				</a>
+				<a href="html/template/index.html" class="dark-logo">
+					<img src="html/template/assets/img/logo-white.svg" alt="Logo">
+				</a>
+			</div>
+			<!-- /Logo -->
+			<div class="modern-profile p-3 pb-0">
+				<div class="text-center rounded bg-light p-3 mb-4 user-profile">
+					<div class="avatar avatar-lg online mb-3">
+						<img src="html/template/assets/img/profiles/avatar-02.jpg" alt="Img" class="img-fluid rounded-circle">
+					</div>
+					<h6 class="fs-12 fw-normal mb-1">Adrian Herman</h6>
+					<p class="fs-10">System Admin</p>
+				</div>
+				<div class="sidebar-nav mb-3">
+					<ul class="nav nav-tabs nav-tabs-solid nav-tabs-rounded nav-justified bg-transparent" role="tablist">
+						<li class="nav-item"><a class="nav-link active border-0" href="#">Menu</a></li>
+						<li class="nav-item"><a class="nav-link border-0" href="html/template/chat.html">Chats</a></li>
+						<li class="nav-item"><a class="nav-link border-0" href="html/template/email.html">Inbox</a></li>
+					</ul>
+				</div>
+			</div>
+			<div class="sidebar-header p-3 pb-0 pt-2">
+				<div class="text-center rounded bg-light p-2 mb-4 sidebar-profile d-flex align-items-center">
+					<div class="avatar avatar-md onlin">
+						<img src="html/template/assets/img/profiles/avatar-02.jpg" alt="Img" class="img-fluid rounded-circle">
+					</div>
+					<div class="text-start sidebar-profile-info ms-2">
+						<h6 class="fs-12 fw-normal mb-1">Adrian Herman</h6>
+						<p class="fs-10">System Admin</p>
+					</div>
+				</div>
+				<div class="input-group input-group-flat d-inline-flex mb-4">
+					<span class="input-icon-addon">
+						<i class="ti ti-search"></i>
+					</span>
+					<input type="text" class="form-control" placeholder="Search in HRMS">
+					<span class="input-group-text">
+						<kbd>CTRL + / </kbd>
+					</span>
+				</div>
+				<div class="d-flex align-items-center justify-content-between menu-item mb-3">
+					<div class="me-3">
+						<a href="html/template/calendar.html" class="btn btn-menubar">
+							<i class="ti ti-layout-grid-remove"></i>
+						</a>
+					</div>
+					<div class="me-3">
+						<a href="html/template/chat.html" class="btn btn-menubar position-relative">
+							<i class="ti ti-brand-hipchat"></i>
+							<span class="badge bg-info rounded-pill d-flex align-items-center justify-content-center header-badge">5</span>
+						</a>
+					</div>
+					<div class="me-3 notification-item">
+						<a href="html/template/activity.html" class="btn btn-menubar position-relative me-1">
+							<i class="ti ti-bell"></i>
+							<span class="notification-status-dot"></span>
+						</a>
+					</div>
+					<div class="me-0">
+						<a href="html/template/email.html" class="btn btn-menubar">
+							<i class="ti ti-message"></i>
+						</a>
+					</div>
+
+
+				</div>
+			</div>
+			<div class="sidebar-inner slimscroll">
+				<div id="sidebar-menu" class="sidebar-menu">
+					<ul>
+						<li class="menu-title"><span>MAIN MENU</span></li>
+
+								<li class="submenu">
+									<a href="javascript:void(0);" class="active subdrop">
+										<i class="ti ti-smart-home"></i><span>Dashboard</span>
+										<span class="badge badge-danger fs-10 fw-medium text-white p-1">Hot</span>
+										<span class="menu-arrow"></span>
+									</a>
+									<ul>
+										<li><a href="employee.aspx">Employee Dashboard</a></li>
+									</ul>
+								</li>
+
+								<li class="submenu">
+									<a href="javascript:void(0);">
+										<i class="ti ti-users"></i><span>Employees</span>
+										<span class="menu-arrow"></span>
+									</a>
+									<ul>
+										<li><a href="html/template/employee-details.html">User Profile</a></li>
+										
+
+									</ul>
+									</li>
+
+								<li class="submenu">
+									<a href="javascript:void(0);">
+										<span><i class="ti ti-file-time"></i>Attendance</span>
+										<span class="menu-arrow"></span>
+									</a>
+									<ul>
+										<li class="submenu">
+											<a href="javascript:void(0);">Leaves<span class="menu-arrow"></span></a>
+											<ul>
+												
+												<li><a href="html/template/leaves-employee.html">Apply Leave</a></li>
+												<li><a>Leave Details</a></li>
+											</ul>
+										</li>
+										<li><a href="html/template/attendance-employee.html">Attendance (Employee)</a></li>
+										<li><a href="html/template/timesheets.html">Timesheet</a></li>
+										
+									</ul>
+								</li>
+
+								<li class="submenu">
+									<a href="javascript:void(0);">
+										<span><i class="ti ti-cash"></i>Payroll</span>
+										<span class="menu-arrow"></span>
+									</a>
+									<ul>
+										<li><a href="html/template/payslip.html">Payslip</a></li>
+									</ul>
+								</li>
+
+								<li class="submenu">
+									<a href="javascript:void(0);">
+										<i class=" ti ti-users "></i><span>Calender</span>
+										<span class="menu-arrow"></span>
+									</a>
+									<ul>
+										<li><a href="html/template/calendar.html">Events</a></li>
+
+									</ul>
+								</li>
+
+								<li class="submenu">
+									<a href="javascript:void(0);">
+										<i class=" ti ti-users "></i><span>Performance</span>
+										<span class="menu-arrow"></span>
+									</a>
+									<ul>
+										<li><a href="html/template/performance-review.html">Performance Review</a></li>
+
+									</ul>
+								</li>
+
+								<li class="submenu">
+									<a href="javascript:void(0);">
+										<i class="ti ti-file"></i><span>Documents</span>
+										<span class="menu-arrow"></span>
+									</a>
+									<ul>
+										<li><a>Company Letters</a></li>
+										<li><a>My Document</a></li>
+										<li><a>Upload Document</a></li>
+									</ul>
+								</li>
+
+								<li class="submenu">
+									<a href="javascript:void(0);">
+										<i class="ti ti-headset"></i><span>Help & Supports</span>
+										<span class="menu-arrow"></span>
+									</a>
+									<ul>
+										<li><a href="html/template/knowledgebase.html">Knowledge Base</a></li>
+										<li><a href="html/template/activity.html">Activities</a></li>
+									</ul>
+								</li>
+
+								
+
+						<li class="submenu">
+							<a href="javascript:void(0);">
+								<span><i class="ti ti-cash"></i>Tickets</span>
+								<span class="menu-arrow"></span>
+							</a>
+							<ul>
+								<li><a  href="html/template/tickets.html">Tickets</a></li>
+								<li><a href="html/template/ticket-details.html">Ticket Details</a></li>
+							</ul>
+						</li>
+						<li class="submenu">
+							<a href="html/template/login.html" class="btn btn text-danger">
+									<i class="ti ti-power"></i> Logout
+								</a>
+						</li>
+
+					</ul>
+				</div>
+			</div>
+
+		</div>
+
+        <div class="page-wrapper">
+            <form id="form1" runat="server" class="content">
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server" />
+            </form>
+        </div>
+    </div>
+
+	<!-- /Main Wrapper -->
+	<!-- jQuery -->
+	<script src="html/template/assets/js/jquery-3.7.1.min.js"></script>
+
+	<!-- Bootstrap Core JS -->
+	<script src="html/template/assets/js/bootstrap.bundle.min.js"></script>
+
+	<!-- Feather Icon JS -->
+	<script src="html/template/assets/js/feather.min.js"></script>
+
+	<!-- Slimscroll JS -->
+	<script src="html/template/assets/js/jquery.slimscroll.min.js"></script>
+
+	<!-- Chart JS -->
+	<script src="html/template/assets/plugins/apexchart/apexcharts.min.js"></script>
+	<script src="html/template/assets/plugins/apexchart/chart-data.js"></script>
+
+	<!-- Chart JS -->
+	<script src="html/template/assets/plugins/chartjs/chart.min.js"></script>
+	<script src="html/template/assets/plugins/chartjs/chart-data.js"></script>
+
+	<!-- Datetimepicker JS -->
+	<script src="html/template/assets/js/moment.js"></script>
+	<script src="html/template/assets/js/bootstrap-datetimepicker.min.js"></script>
+
+	<!-- Daterangepikcer JS -->
+	<script src="html/template/assets/plugins/daterangepicker/daterangepicker.js"></script>
+
+	<!-- Summernote JS -->
+	<script src="html/template/assets/plugins/summernote/summernote-lite.min.js"></script>
+
+	<!-- Bootstrap Tagsinput JS -->
+	<script src="html/template/assets/plugins/bootstrap-tagsinput/bootstrap-tagsinput.js"></script>
+
+	<!-- Select2 JS -->
+	<script src="html/template/assets/plugins/select2/js/select2.min.js"></script>
+
+	<!-- Color Picker JS -->
+	<script src="html/template/assets/plugins/@simonwep/pickr/pickr.es5.min.js"></script>
+
+	<!-- Custom JS -->
+	<script src="html/template/assets/js/todo.js"></script>
+	<script src="html/template/assets/js/theme-colorpicker.js"></script>
+	<script src="html/template/assets/js/script.js"></script>
+</body>
+</html>
