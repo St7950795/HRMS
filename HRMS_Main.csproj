@@ -69,6 +69,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="admin.aspx" />
+    <Content Include="employee.aspx" />
+    <Content Include="manager.aspx" />
     <Content Include="template\activity.html" />
     <Content Include="template\add-invoices.html" />
     <Content Include="template\add-language.html" />
@@ -2322,6 +2324,7 @@
     </Compile>
     <Compile Include="Admin.Master.cs">
       <DependentUpon>Admin.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Admin.Master.designer.cs">
       <DependentUpon>Admin.Master</DependentUpon>
@@ -2330,6 +2333,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Admin.Master" />
+    <Content Include="Manager.Master" />
+    <Content Include="Employee.Master" />
     <None Include="packages.config" />
     <Content Include="template\assets\css\bootstrap.min.css.map" />
     <Content Include="template\assets\css\bootstrap.rtl.min.css.map" />
