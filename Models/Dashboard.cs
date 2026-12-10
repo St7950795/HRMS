@@ -1,0 +1,97 @@
+using System;
+using System.Collections.Generic;
+
+namespace HRMS_Main.Models
+{
+    
+
+    public class Profile
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public string Email { get; set; }
+        public string Phone { get; set; }
+        public string Department { get; set; }
+        public string Designation { get; set; }
+        public DateTime Joined { get; set; }
+        public string Picture { get; set; }
+    }
+
+    public class AttendanceRow
+    {
+        public string Name { get; set; }
+        public DateTime Date { get; set; }
+        public DateTime? CheckIn { get; set; }
+        public DateTime? CheckOut { get; set; }
+        public decimal Hours { get; set; }
+        public string Status { get; set; }
+    }
+
+    public class LeaveRow
+    {
+        public int Id { get; set; }
+        public int UserId { get; set; }
+        public string Name { get; set; }
+        public string Type { get; set; }
+        public DateTime Start { get; set; }
+        public DateTime End { get; set; }
+        public int Days { get; set; }
+        public string Status { get; set; }
+    }
+
+    public class LeaveType
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+    }
+
+    public class LeaveForm
+    {
+        public int TypeId { get; set; }
+        public DateTime Start { get; set; }
+        public DateTime End { get; set; }
+        public string Reason { get; set; }
+    }
+
+    public class ProjectRow
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public string Manager { get; set; }
+        public DateTime Deadline { get; set; }
+        public string Status { get; set; }
+        public string Picture { get; set; }
+    }
+
+    public class ProjectForm
+    {
+        public string Name { get; set; }
+        public string Client { get; set; }
+        public string Description { get; set; }
+        public DateTime Start { get; set; }
+        public DateTime Deadline { get; set; }
+    }
+
+    public class TaskRow
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public string Project { get; set; }
+        public DateTime Deadline { get; set; }
+        public string Status { get; set; }
+    }
+    public class Dashboard
+    {
+        public Account Account { get; set; }
+        public Profile Profile { get; set; }
+        public List<Profile> People { get; set; }
+        public List<AttendanceRow> Attendance { get; set; }
+        public List<LeaveRow> Leaves { get; set; }
+        public List<LeaveType> LeaveTypes { get; set; }
+        public List<ProjectRow> Projects { get; set; }
+        public List<TaskRow> Tasks { get; set; }
+        public int TotalLeave { get; set; }
+        public int UsedLeave { get; set; }
+        public int Year { get; set; }
+    }
+}

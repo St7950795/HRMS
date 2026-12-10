@@ -58,6 +58,10 @@
     <Reference Include="System.Drawing" />
     <Reference Include="System.Web" />
     <Reference Include="System.Xml" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="PdfSharp">
+      <HintPath>packages\PDFsharp.1.50.5147\lib\net20\PdfSharp.dll</HintPath>
+    </Reference>
     <Reference Include="System.Configuration" />
     <Reference Include="System.Web.Services" />
     <Reference Include="System.EnterpriseServices" />
@@ -69,6 +73,11 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="admin.aspx" />
+    <Content Include="departments.aspx" />
+    <Content Include="Controls\HrmsSidebar.ascx" />
+    <Content Include="login.aspx" />
+    <None Include="Sql\HrmsProcedures.sql" />
+    <None Include="Sql\HashLegacyPasswords.ps1" />
     <Content Include="employee.aspx" />
     <Content Include="manager.aspx" />
     <Content Include="template\activity.html" />
@@ -2317,6 +2326,23 @@
   <ItemGroup>
     <Compile Include="admin.aspx.cs">
       <DependentUpon>admin.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controllers\DashboardPage.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controllers\HrmsController.cs" />
+    <Compile Include="Interfaces\IAuthService.cs" />
+    <Compile Include="Interfaces\IDashboardService.cs" />
+    <Compile Include="Models\Account.cs" />
+    <Compile Include="Models\DashboardForms.cs" />
+    <Compile Include="ViewModels\DashboardView.cs" />
+    <Compile Include="Services\AuthService.cs" />
+    <Compile Include="Services\DashboardService.cs" />
+    <Compile Include="Services\DashboardExportService.cs" />
+    <Compile Include="Services\Database.cs" />
+    <Compile Include="login.aspx.cs">
+      <DependentUpon>login.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="admin.aspx.designer.cs">

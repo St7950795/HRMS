@@ -1,7 +1,9 @@
-<%@ Page Title="Admin Dashboard" Language="C#" MasterPageFile="~/Admin.Master" %>
+<%@ Page Title="Admin Dashboard" Language="C#" MasterPageFile="~/Admin.Master" Inherits="HRMS_Main.Controllers.DashboardPage" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+<% if (Preview) { %>
+<div class="alert bg-secondary-transparent">Local preview with template sample data. <a href="login.aspx">Sign in</a> to load your dashboard.</div>
 				<!-- Breadcrumb -->
 				<div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3">
 					<div class="my-auto mb-2">
@@ -59,8 +61,8 @@
 								<img src="html/template/assets/img/profiles/avatar-31.jpg" class="rounded-circle" alt="img">
 							</span>
 							<div class="ms-3">
-								<h3 class="mb-2">Welcome Back, Adrian <a href="javascript:void(0);" class="edit-icon"><i class="ti ti-edit fs-14"></i></a></h3>
-								<p>You have <span class="text-primary text-decoration-underline">21</span> Pending Approvals & <span class="text-primary text-decoration-underline">14</span> Leave Requests</p>
+								<h3 class="mb-2">Welcome Back, Adrian</h3>
+
 							</div>
 						</div>
 						<div class="d-flex align-items-center flex-wrap mb-1">
@@ -83,7 +85,7 @@
 											<i class="ti ti-calendar-share fs-16"></i>
 										</span>
 										<h6 class="fs-13 fw-medium text-default mb-1">Attendance Overview</h6>
-										<h3 class="mb-3">120/154 <span class="fs-12 fw-medium text-success"><i class="fa-solid fa-caret-up me-1"></i>+2.1%</span></h3>
+										<h3 class="mb-3">120/154</h3>
 										<a href="html/template/attendance-employee.html" class="link-default">View Details</a>
 									</div>
 								</div>
@@ -95,7 +97,7 @@
 											<i class="ti ti-browser fs-16"></i>
 										</span>
 										<h6 class="fs-13 fw-medium text-default mb-1">Total No of Project's</h6>
-										<h3 class="mb-3">90/125 <span class="fs-12 fw-medium text-danger"><i class="fa-solid fa-caret-down me-1"></i>-2.1%</span></h3>
+										<h3 class="mb-3">90/125</h3>
 										<a href="html/template/projects.html" class="link-default">View All</a>
 									</div>
 								</div>
@@ -107,7 +109,7 @@
 											<i class="ti ti-users-group fs-16"></i>
 										</span>
 										<h6 class="fs-13 fw-medium text-default mb-1">Total No of Clients</h6>
-										<h3 class="mb-3">69/86 <span class="fs-12 fw-medium text-danger"><i class="fa-solid fa-caret-down me-1"></i>-11.2%</span></h3>
+										<h3 class="mb-3">69/86</h3>
 										<a href="html/template/clients.html" class="link-default">View All</a>
 									</div>
 								</div>
@@ -119,7 +121,7 @@
 											<i class="ti ti-checklist fs-16"></i>
 										</span>
 										<h6 class="fs-13 fw-medium text-default mb-1">Total No of Tasks</h6>
-										<h3 class="mb-3">225/28 <span class="fs-12 fw-medium text-success"><i class="fa-solid fa-caret-down me-1"></i>+11.2%</span></h3>
+										<h3 class="mb-3">225/28</h3>
 										<a href="html/template/tasks.html" class="link-default">View All</a>
 									</div>
 								</div>
@@ -131,7 +133,7 @@
 											<i class="ti ti-moneybag fs-16"></i>
 										</span>
 										<h6 class="fs-13 fw-medium text-default mb-1">Earnings</h6>
-										<h3 class="mb-3">$21445 <span class="fs-12 fw-medium text-success"><i class="fa-solid fa-caret-up me-1"></i>+10.2%</span></h3>
+										<h3 class="mb-3">$21445</h3>
 										<a href="html/template/expenses.html" class="link-default">View All</a>
 									</div>
 								</div>
@@ -143,7 +145,7 @@
 											<i class="ti ti-browser fs-16"></i>
 										</span>
 										<h6 class="fs-13 fw-medium text-default mb-1">Profit This Week</h6>
-										<h3 class="mb-3">$5,544 <span class="fs-12 fw-medium text-success"><i class="fa-solid fa-caret-up me-1"></i>+2.1%</span></h3>
+										<h3 class="mb-3">$5,544</h3>
 										<a href="html/template/purchase-transaction.html" class="link-default">View All</a>
 									</div>
 								</div>
@@ -155,7 +157,7 @@
 											<i class="ti ti-users-group fs-16"></i>
 										</span>
 										<h6 class="fs-13 fw-medium text-default mb-1">Job Applicants</h6>
-										<h3 class="mb-3">98 <span class="fs-12 fw-medium text-success"><i class="fa-solid fa-caret-up me-1"></i>+2.1%</span></h3>
+										<h3 class="mb-3">98</h3>
 										<a href="html/template/job-list.html" class="link-default">View All</a>
 									</div>
 								</div>
@@ -167,7 +169,7 @@
 											<i class="ti ti-user-star fs-16"></i>
 										</span>
 										<h6 class="fs-13 fw-medium text-default mb-1">New Hire</h6>
-										<h3 class="mb-3">45/48 <span class="fs-12 fw-medium text-danger"><i class="fa-solid fa-caret-down me-1"></i>-11.2%</span></h3>
+										<h3 class="mb-3">45/48</h3>
 										<a href="html/template/candidates.html" class="link-default">View All</a>
 									</div>
 								</div>
@@ -1963,4 +1965,462 @@
 			</div>
 		</div>
 		<!-- /Add Leaves -->
+    <% } else if (Dashboard != null) { %>
+        <% var summary = Dashboard.AdminSummary; %>
+        <asp:HiddenField ID="DashboardToken" runat="server" />
+        <div class="d-md-flex align-items-center justify-content-between page-breadcrumb mb-3">
+                        <div class="my-auto mb-2">
+                <h2 class="mb-1">Admin Dashboard</h2>
+                <nav aria-label="Breadcrumb"><ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="admin.aspx" aria-label="Dashboard"><i class="ti ti-smart-home"></i></a></li>
+                    <li class="breadcrumb-item">Dashboard</li>
+                    <li class="breadcrumb-item active" aria-current="page">Admin Dashboard</li>
+                </ol></nav>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <asp:DropDownList ID="YearFilter" runat="server" CssClass="form-select" aria-label="Attendance and leave year" AutoPostBack="true" OnSelectedIndexChanged="Filter_Click" />
+                <div class="dropdown">
+                    <button type="button" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="ti ti-file-export me-1"></i>Export
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end p-3">
+                        <li>
+                            <asp:LinkButton ID="ExportPdfButton" runat="server" CssClass="dropdown-item rounded-1" OnClick="ExportPdf_Click">
+                                <i class="ti ti-file-type-pdf me-1"></i>Export as PDF
+                            </asp:LinkButton>
+                        </li>
+                        <li>
+                            <asp:LinkButton ID="ExportExcelButton" runat="server" CssClass="dropdown-item rounded-1" OnClick="ExportExcel_Click">
+                                <i class="ti ti-file-type-xls me-1"></i>Export as Excel
+                            </asp:LinkButton>
+                        </li>
+                    </ul>
+                </div>
+                <asp:Button ID="DashboardLogout" runat="server" ClientIDMode="Static" Text="Sign Out" CssClass="btn btn-white" OnClick="SignOut_Click" />
+            </div>
+        </div>
+        <% if (!String.IsNullOrEmpty(DashboardMessage)) { %>
+            <div class="alert bg-secondary-transparent" role="status"><%: DashboardMessage %></div>
+        <% } %>
+
+        <div class="card border-0" id="my-profile">
+            <div class="card-body d-flex align-items-center justify-content-between flex-wrap pb-1">
+                <div class="d-flex align-items-center mb-3">
+                    <span class="avatar avatar-xl flex-shrink-0"><img src="?photo=<%: Dashboard.Profile.Id %>" class="rounded-circle" alt=""></span>
+                    <div class="ms-3"><h3 class="mb-2">Welcome Back, <%: Dashboard.Profile.Name %></h3></div>
+                </div>
+                <div class="d-flex align-items-center flex-wrap mb-1">
+                    <button type="button" class="btn btn-secondary btn-md me-2 mb-2" data-bs-toggle="modal" data-bs-target="#new-project"><i class="ti ti-square-rounded-plus me-1"></i>Add Project</button>
+                    <% if (Dashboard.LeaveTypes.Count > 0) { %>
+                        <button type="button" class="btn btn-primary btn-md mb-2" data-bs-toggle="modal" data-bs-target="#request-leave"><i class="ti ti-square-rounded-plus me-1"></i>Add Requests</button>
+                    <% } else { %>
+                        <a class="btn btn-primary btn-md mb-2" href="#leave">View Requests</a>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xxl-8 d-flex">
+			<div class="row flex-fill">
+				<div class="col-md-3 d-flex">
+					<div class="card flex-fill">
+						<div class="card-body">
+							<span class="avatar rounded-circle bg-primary mb-2">
+								<i class="ti ti-calendar-share fs-16"></i>
+							</span>
+							<h6 class="fs-13 fw-medium text-default mb-1">Attendance Overview</h6>
+							<h3 class="mb-3"><%: summary.Present %>/<%: summary.AttendanceRecords %></h3>
+							<a class="link-default" href="#attendance">View Details</a>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-3 d-flex">
+					<div class="card flex-fill">
+						<div class="card-body">
+							<span class="avatar rounded-circle bg-secondary mb-2">
+								<i class="ti ti-browser fs-16"></i>
+							</span>
+							<h6 class="fs-13 fw-medium text-default mb-1">Total No of Project's</h6>
+							<h3 class="mb-3"><%: summary.Projects %></h3>
+							<a class="link-default" href="#projects">View All</a>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-3 d-flex">
+					<div class="card flex-fill">
+						<div class="card-body">
+							<span class="avatar rounded-circle bg-info mb-2">
+								<i class="ti ti-users-group fs-16"></i>
+							</span>
+							<h6 class="fs-13 fw-medium text-default mb-1">Total No of Clients</h6>
+							<h3 class="mb-3"><%: summary.Clients %></h3>
+							<a class="link-default" href="#projects">View All</a>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-3 d-flex">
+					<div class="card flex-fill">
+						<div class="card-body">
+							<span class="avatar rounded-circle bg-pink mb-2">
+								<i class="ti ti-checklist fs-16"></i>
+							</span>
+							<h6 class="fs-13 fw-medium text-default mb-1">Total No of Tasks</h6>
+							<h3 class="mb-3"><%: summary.Tasks %></h3>
+							<a class="link-default" href="#tasks">View All</a>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-3 d-flex">
+					<div class="card flex-fill">
+						<div class="card-body">
+							<span class="avatar rounded-circle bg-purple mb-2">
+								<i class="ti ti-moneybag fs-16"></i>
+							</span>
+							<h6 class="fs-13 fw-medium text-default mb-1">Earnings</h6>
+							<h3 class="mb-3">—</h3>
+							<span class="text-muted">Data unavailable</span>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-3 d-flex">
+					<div class="card flex-fill">
+						<div class="card-body">
+							<span class="avatar rounded-circle bg-danger mb-2">
+								<i class="ti ti-browser fs-16"></i>
+							</span>
+							<h6 class="fs-13 fw-medium text-default mb-1">Profit This Week</h6>
+							<h3 class="mb-3">—</h3>
+							<span class="text-muted">Data unavailable</span>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-3 d-flex">
+					<div class="card flex-fill">
+						<div class="card-body">
+							<span class="avatar rounded-circle bg-success mb-2">
+								<i class="ti ti-users-group fs-16"></i>
+							</span>
+							<h6 class="fs-13 fw-medium text-default mb-1">Job Applicants</h6>
+							<h3 class="mb-3">—</h3>
+							<a class="link-default" href="#job-applicants">View All</a>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-3 d-flex">
+					<div class="card flex-fill">
+						<div class="card-body">
+							<span class="avatar rounded-circle bg-dark mb-2">
+								<i class="ti ti-user-star fs-16"></i>
+							</span>
+							<h6 class="fs-13 fw-medium text-default mb-1">New Hire</h6>
+							<h3 class="mb-3"><%: summary.NewHires %></h3>
+							<a class="link-default" href="#team-members">View All</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+            <div class="col-xxl-4 d-flex">
+                <section class="card flex-fill">
+                    <div class="card-header"><h5 class="mb-2">Employees By Department</h5></div>
+                    <div class="card-body" data-admin-chart="bar">
+                        <canvas height="240" role="img" aria-label="Employees by department"></canvas>
+                        <ul class="list-unstyled mb-0">
+                            <% foreach (var department in Dashboard.People.GroupBy(person => String.IsNullOrEmpty(person.Department) ? "Unassigned" : person.Department)) { %>
+                                <li data-label="<%: department.Key %>" data-count="<%: department.Count() %>"><%: department.Key %> (<%: department.Count() %>)</li>
+                            <% } %>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xxl-4 d-flex">
+                <section class="card flex-fill">
+                    <div class="card-header"><h5 class="mb-2">Employee Status</h5></div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-3"><span>Total Employees</span><h3><%: Dashboard.People.Count %></h3></div>
+                        <div class="progress emp-stack mb-3"><div class="progress-bar bg-primary" style="width: 100%"></div></div>
+                        <div class="row g-0 border mb-3">
+                            <div class="col-6 p-2 border-end border-bottom"><p class="fs-13">Production Hours</p><h2><%: summary.ProductionHours.ToString("0.##") %></h2></div>
+                            <div class="col-6 p-2 border-bottom text-end"><p class="fs-13">Overtime Hours</p><h2><%: summary.OvertimeHours.ToString("0.##") %></h2></div>
+                            <div class="col-6 p-2 border-end"><p class="fs-13">Break Hours</p><h2><%: summary.BreakHours.ToString("0.##") %></h2></div>
+                            <div class="col-6 p-2 text-end"><p class="fs-13">Working Hours</p><h2><%: summary.WorkingHours.ToString("0.##") %></h2></div>
+                        </div>
+                        <a href="#team-members" class="btn btn-light w-100">View All Employees</a>
+                    </div>
+                </section>
+            </div>
+            <div class="col-xxl-4 col-xl-6 d-flex">
+                <section class="card flex-fill">
+                    <div class="card-header"><h5 class="mb-2">Attendance Overview</h5></div>
+                    <div class="card-body" data-admin-chart="doughnut">
+                        <% if (summary.AttendanceRecords > 0) { %><canvas height="180" role="img" aria-label="Attendance status"></canvas><% } %>
+                        <h3 class="mb-3"><%: summary.AttendanceRecords %></h3>
+                        <ul class="list-unstyled mb-0">
+                            <li data-label="Present" data-count="<%: summary.Present %>">Present (<%: summary.Present %>)</li>
+                            <li data-label="Absent" data-count="<%: summary.Absent %>">Absent (<%: summary.Absent %>)</li>
+                            <li data-label="Other" data-count="<%: summary.AttendanceRecords - summary.Present - summary.Absent %>">Other (<%: summary.AttendanceRecords - summary.Present - summary.Absent %>)</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+            <div class="col-xxl-4 col-xl-6 d-flex"><div class="card flex-fill">
+            <div id="attendance" class="card-header"><h5>Clock-In/Out</h5></div>
+            <div class="card-body pb-0"><asp:Button ID="CheckInButton" runat="server" ClientIDMode="Static" Text="Check In" CssClass="btn btn-primary mb-2" OnClick="CheckIn_Click" /> <asp:Button ID="CheckOutButton" runat="server" ClientIDMode="Static" Text="Check Out" CssClass="btn btn-white mb-2" OnClick="CheckOut_Click" /></div>
+<div class="table-responsive">
+                <table class="table">
+                    <thead><tr><th>Employee</th><th>Date</th><th>Check In</th><th>Check Out</th><th>Hours</th><th>Status</th></tr></thead>
+                    <tbody>
+                        <% if (Dashboard.Attendance.Count == 0) { %><tr><td colspan="6">No attendance for this year.</td></tr><% } %>
+                        <% foreach (var row in Dashboard.Attendance) { %>
+                            <tr><td><%: row.Name %></td><td><%: row.Date.ToString("dd MMM yyyy") %></td>
+                                <td><%: row.CheckIn?.ToString("HH:mm") %></td><td><%: row.CheckOut?.ToString("HH:mm") %></td>
+                                <td><%: row.Hours.ToString("0.##") %></td><td><%: row.Status %></td></tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div></div>
+        </div>
+
+        <div class="row">
+            <div class="col-xxl-4 d-flex"><section id="job-applicants" class="card flex-fill"><div class="card-header"><h5 class="mb-2">Jobs Applicants</h5></div><div class="card-body"><p class="text-muted mb-0">Data unavailable.</p></div></section></div>
+            <div class="col-xxl-4 col-xl-6 d-flex"><div class="card flex-fill">
+                <div id="team-members" class="card-header"><h5>Employees</h5></div>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Designation</th></tr></thead>
+                        <tbody>
+                            <% foreach (var person in Dashboard.People) { %>
+                                <tr><td><span class="avatar avatar-sm avatar-rounded me-2"><img src="?photo=<%: person.Id %>" alt=""></span><%: person.Name %></td>
+                                    <td><%: person.Email %></td><td><%: person.Department %></td><td><%: person.Designation %></td></tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div></div>
+            <div class="col-xxl-4 col-xl-6 d-flex"><section id="todo" class="card flex-fill"><div class="card-header"><h5 class="mb-2">Todo</h5></div><div class="card-body"><p class="text-muted mb-0">Data unavailable.</p></div></section></div>
+        </div>
+
+        <div class="row">
+            <div class="col-xl-7 d-flex"><section id="sales" class="card flex-fill"><div class="card-header"><h5 class="mb-2">Sales Overview</h5></div><div class="card-body"><p class="text-muted mb-0">Data unavailable.</p></div></section></div>
+            <div class="col-xl-5 d-flex"><section id="invoices" class="card flex-fill"><div class="card-header"><h5 class="mb-2">Invoices</h5></div><div class="card-body"><p class="text-muted mb-0">Data unavailable.</p></div></section></div>
+        </div>
+
+        <div class="row">
+            <div class="col-xxl-8 col-xl-7 d-flex"><div class="card flex-fill">
+            <div id="projects" class="card-header d-flex align-items-center justify-content-between">
+                <h5>Projects</h5>
+                <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#new-project">Add Project</button>
+            </div>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead><tr><th>Project</th><th>Manager</th><th>Deadline</th><th>Status</th></tr></thead>
+                    <tbody>
+                        <% if (Dashboard.Projects.Count == 0) { %><tr><td colspan="4">No projects to display.</td></tr><% } %>
+                        <% foreach (var row in Dashboard.Projects) { %>
+                            <tr><td><span class="avatar avatar-sm me-2"><img src="?projectPhoto=<%: row.Id %>" alt=""></span><%: row.Name %></td><td><%: row.Manager %></td>
+                                <td><%: row.Deadline.ToString("dd MMM yyyy") %></td><td><%: row.Status %></td></tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div></div>
+            <div class="col-xxl-4 col-xl-5 d-flex">
+                <section class="card flex-fill">
+                    <div class="card-header"><h5 class="mb-2">Tasks Statistics</h5></div>
+                    <div class="card-body" data-admin-chart="half-doughnut">
+                        <% if (summary.Tasks > 0) { %><canvas height="190" role="img" aria-label="Task status"></canvas><% } %>
+                        <h3 class="mb-3"><%: summary.Completed %>/<%: summary.Tasks %></h3>
+                        <ul class="list-unstyled mb-3">
+                            <li data-label="Completed" data-count="<%: summary.Completed %>">Completed (<%: summary.Completed %>)</li>
+                            <li data-label="On Hold" data-count="<%: summary.OnHold %>">On Hold (<%: summary.OnHold %>)</li>
+                            <li data-label="In Progress" data-count="<%: summary.InProgress %>">In Progress (<%: summary.InProgress %>)</li>
+                            <li data-label="Pending" data-count="<%: summary.Pending %>">Pending (<%: summary.Pending %>)</li>
+                            <% var otherTasks = summary.Tasks - summary.Completed - summary.OnHold - summary.InProgress - summary.Pending; %>
+                            <% if (otherTasks > 0) { %><li data-label="Other" data-count="<%: otherTasks %>">Other (<%: otherTasks %>)</li><% } %>
+                        </ul>
+                        <a class="btn btn-light w-100" href="#tasks">View Tasks</a>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xxl-4 d-flex"><section id="schedules" class="card flex-fill">
+    <div class="card-header"><h5 class="mb-2">Schedules</h5></div>
+    <div class="card-body">
+        <% var schedulesItems = summary.Items.Where(item => item.Category == "Schedules").ToList(); %>
+        <% if (schedulesItems.Count == 0) { %><p class="text-muted mb-0">No schedules to display.</p><% } %>
+        <% foreach (var item in schedulesItems) { %>
+            <div class="d-flex align-items-center gap-2 border-bottom py-2">
+                <span class="avatar avatar-sm bg-primary-transparent"><i class="ti ti-calendar"></i></span>
+                <div><h6 class="mb-1"><%: item.Title %></h6><p class="text-muted fs-13 mb-0"><%: item.Date.ToString("dd MMM yyyy") %></p></div>
+            </div>
+        <% } %>
+    </div>
+</section></div>
+            <div class="col-xxl-4 col-xl-6 d-flex"><section id="recent-activities" class="card flex-fill">
+    <div class="card-header"><h5 class="mb-2">Recent Activities</h5></div>
+    <div class="card-body">
+        <% var recentactivitiesItems = summary.Items.Where(item => item.Category == "Recent Activities").ToList(); %>
+        <% if (recentactivitiesItems.Count == 0) { %><p class="text-muted mb-0">No recent activities to display.</p><% } %>
+        <% foreach (var item in recentactivitiesItems) { %>
+            <div class="d-flex align-items-center gap-2 border-bottom py-2">
+                <span class="avatar avatar-sm bg-primary-transparent"><i class="ti ti-calendar"></i></span>
+                <div><h6 class="mb-1"><%: item.Title %></h6><p class="text-muted fs-13 mb-0"><%: item.Date.ToString("dd MMM yyyy") %></p></div>
+            </div>
+        <% } %>
+    </div>
+</section></div>
+            <div class="col-xxl-4 col-xl-6 d-flex"><section id="birthdays" class="card flex-fill">
+    <div class="card-header"><h5 class="mb-2">Birthdays</h5></div>
+    <div class="card-body">
+        <% var birthdaysItems = summary.Items.Where(item => item.Category == "Birthdays").ToList(); %>
+        <% if (birthdaysItems.Count == 0) { %><p class="text-muted mb-0">No birthdays to display.</p><% } %>
+        <% foreach (var item in birthdaysItems) { %>
+            <div class="d-flex align-items-center gap-2 border-bottom py-2">
+                <span class="avatar avatar-sm bg-primary-transparent"><i class="ti ti-calendar"></i></span>
+                <div><h6 class="mb-1"><%: item.Title %></h6><p class="text-muted fs-13 mb-0"><%: item.Date.ToString("dd MMM yyyy") %></p></div>
+            </div>
+        <% } %>
+    </div>
+</section></div>
+        </div>
+
+        <div class="card flex-fill">
+            <div id="tasks" class="card-header"><h5>Tasks</h5></div>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead><tr><th>Task</th><th>Project</th><th>Deadline</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody>
+                        <% if (Dashboard.Tasks.Count == 0) { %><tr><td colspan="5">No tasks to display.</td></tr><% } %>
+                        <asp:Repeater ID="TaskRows" runat="server" ItemType="HRMS_Main.ViewModels.TaskRow" OnItemCommand="TaskRows_ItemCommand">
+                            <ItemTemplate>
+                                <tr>
+                                    <td><%#: Item.Name %></td><td><%#: Item.Project %></td>
+                                    <td><%#: Item.Deadline.ToString("dd MMM yyyy") %></td><td><%#: Item.Status %></td>
+                                    <td><asp:Button ID="CompleteButton" runat="server" Text="Mark Complete" CssClass="btn btn-sm btn-white"
+                                        CommandName="Complete" CommandArgument="<%# Item.Id %>" Visible='<%# Item.Status != "Completed" %>' /></td>
+                                </tr>
+                            </ItemTemplate>
+                        </asp:Repeater>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card flex-fill">
+            <div id="leave" class="card-header"><h5>Leave Requests</h5></div>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead><tr><th>Employee</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody>
+                        <% if (Dashboard.Leaves.Count == 0) { %><tr><td colspan="7">No leave requests for this year.</td></tr><% } %>
+                        <asp:Repeater ID="LeaveRows" runat="server" ItemType="HRMS_Main.ViewModels.LeaveRow" OnItemCommand="LeaveRows_ItemCommand">
+                            <ItemTemplate>
+                                <tr>
+                                    <td><%#: Item.Name %></td><td><%#: Item.Type %></td>
+                                    <td><%#: Item.Start.ToString("dd MMM yyyy") %></td><td><%#: Item.End.ToString("dd MMM yyyy") %></td>
+                                    <td><%#: Item.Days %></td><td><%#: Item.Status %></td>
+                                    <td>
+                                        <asp:Button ID="ApproveButton" runat="server" Text="Approve" CssClass="btn btn-sm btn-success" CommandName="Approve" CommandArgument="<%# Item.Id %>" Visible="<%# CanReviewLeave(Item) %>" />
+                                        <asp:Button ID="RejectButton" runat="server" Text="Reject" CssClass="btn btn-sm btn-outline-danger" CommandName="Reject" CommandArgument="<%# Item.Id %>" Visible="<%# CanReviewLeave(Item) %>" />
+                                    </td>
+                                </tr>
+                            </ItemTemplate>
+                        </asp:Repeater>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                if (!window.Chart) return;
+                const colors = ['#f26522', '#03c95a', '#1b84ff', '#ffc107', '#e70d0d'];
+                document.querySelectorAll('[data-admin-chart]').forEach(function (card) {
+                    const canvas = card.querySelector('canvas');
+                    const rows = Array.from(card.querySelectorAll('[data-count]'));
+                    if (!canvas || rows.length === 0) return;
+                    const type = card.dataset.adminChart;
+                    const bar = type === 'bar';
+                    const half = type === 'half-doughnut';
+                    const options = { plugins: { legend: { display: false } } };
+                    if (bar) options.scales = { y: { beginAtZero: true, ticks: { precision: 0 } } };
+                    if (half) {
+                        options.rotation = -90;
+                        options.circumference = 180;
+                    }
+                    new Chart(canvas, {
+                        type: bar ? 'bar' : 'doughnut',
+                        data: {
+                            labels: rows.map(row => row.dataset.label),
+                            datasets: [{
+                                data: rows.map(row => Number(row.dataset.count)),
+                                backgroundColor: bar ? colors[0] : colors,
+                                borderWidth: 0
+                            }]
+                        },
+                        options: options
+                    });
+                });
+            });
+        </script>
+        <div class="modal fade" id="new-project" tabindex="-1" aria-labelledby="new-project-title">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 id="new-project-title">Add Project</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <label for="ProjectName" class="form-label">Project Name</label>
+                        <asp:TextBox ID="ProjectName" runat="server" ClientIDMode="Static" CssClass="form-control mb-3" MaxLength="150" />
+                        <label for="ProjectClient" class="form-label">Client</label>
+                        <asp:TextBox ID="ProjectClient" runat="server" ClientIDMode="Static" CssClass="form-control mb-3" MaxLength="150" />
+                        <label for="ProjectStart" class="form-label">Start Date</label>
+                        <asp:TextBox ID="ProjectStart" runat="server" ClientIDMode="Static" CssClass="form-control mb-3" TextMode="Date" />
+                        <label for="ProjectEnd" class="form-label">Deadline</label>
+                        <asp:TextBox ID="ProjectEnd" runat="server" ClientIDMode="Static" CssClass="form-control mb-3" TextMode="Date" />
+                        <label for="ProjectDescription" class="form-label">Description</label>
+                        <asp:TextBox ID="ProjectDescription" runat="server" ClientIDMode="Static" CssClass="form-control" TextMode="MultiLine" Rows="3" maxlength="1000" />
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-white" data-bs-dismiss="modal">Cancel</button>
+                        <asp:Button ID="AddProjectButton" runat="server" ClientIDMode="Static" Text="Add Project" CssClass="btn btn-primary" OnClick="AddProject_Click" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="request-leave" tabindex="-1" aria-labelledby="request-leave-title">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 id="request-leave-title">Apply New Leave</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <label class="form-label" for="LeaveType">Leave Type</label>
+                        <asp:DropDownList ID="LeaveType" runat="server" ClientIDMode="Static" CssClass="form-select mb-3" DataTextField="Name" DataValueField="Id" />
+                        <label class="form-label" for="LeaveStart">Start Date</label>
+                        <asp:TextBox ID="LeaveStart" runat="server" ClientIDMode="Static" CssClass="form-control mb-3" TextMode="Date" />
+                        <label class="form-label" for="LeaveEnd">End Date</label>
+                        <asp:TextBox ID="LeaveEnd" runat="server" ClientIDMode="Static" CssClass="form-control mb-3" TextMode="Date" />
+                        <label class="form-label" for="LeaveReason">Reason</label>
+                        <asp:TextBox ID="LeaveReason" runat="server" ClientIDMode="Static" CssClass="form-control" TextMode="MultiLine" Rows="3" maxlength="1000" />
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-white" data-bs-dismiss="modal">Cancel</button>
+                        <asp:Button ID="RequestLeaveButton" runat="server" ClientIDMode="Static" Text="Submit Request" CssClass="btn btn-primary" OnClick="RequestLeave_Click" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    <% } else if (!String.IsNullOrEmpty(DashboardMessage)) { %>
+        <div class="alert alert-danger" role="alert"><%: DashboardMessage %></div>
+    <% } %>
 </asp:Content>
