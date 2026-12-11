@@ -1,4 +1,89 @@
-# HRMS
+﻿# HRMS
 
-Group 3 - Project 1
+ASP.NET Web Forms application for Admin, Manager, and Employee users.
 
+## Set up a development copy
+
+1. Clone the repository on Windows. Open **HRMS_Main.slnx** in Visual Studio 2026 with the **ASP.NET and web development** workload, IIS Express, and the **.NET Framework 4.7.2** targeting pack installed. Restore NuGet packages if prompted.
+2. Install SQL Server LocalDB or use a local SQL Server instance. Obtain an approved development backup or equivalent schema and seed data from the project owner. Restore a working data copy and a separate credentials copy from the same source so user IDs and emails match. The repository contains the HRMS stored procedures. The Pulse360 tables and development accounts come from the backup or seed data.
+3. Copy the example settings file per checkout.
+
+   ~~~powershell
+   Copy-Item .\Web.Local.example.config .\Web.Local.config
+   ~~~
+
+   Edit **Web.Local.config**. Set **Data Source** to your instance (for example, **(localdb)\MSSQLLocalDB** or **.\SQLEXPRESS**) and **Initial Catalog** to the database you restored. With Windows authentication, grant your Windows user access to both databases. Everyone can use the same database names on separate local instances. When the local settings file is absent, the app uses the LocalDB defaults in **Web.config**. If you have Pulse360 uploads locally, set **Pulse360ImageRoot** to the Pulse360 wwwroot folder. The app otherwise uses its bundled fallback images.
+
+   | Setting | Database | Example name |
+   | --- | --- | --- |
+   | HrmsConnectionString | Organization data, users, roles, and dashboard records | Pulse360_FinalDb |
+   | HrmsCredentialsConnectionString | Matching accounts with password hashes | HRMS_Pulse360 |
+
+4. Install **Sql/HrmsProcedures.sql** in both databases. Open the script in SQL Server Management Studio, select each database in turn, and execute it. With sqlcmd, substitute your server and database names below.
+
+   ~~~powershell
+   sqlcmd -b -S '(localdb)\MSSQLLocalDB' -E -d Pulse360_FinalDb -i .\Sql\HrmsProcedures.sql
+   sqlcmd -b -S '(localdb)\MSSQLLocalDB' -E -d HRMS_Pulse360 -i .\Sql\HrmsProcedures.sql
+   ~~~
+
+5. Build the solution. If the credentials copy came from the supported legacy development backup with plaintext passwords, run the migration against the **credentials copy** in Windows PowerShell. An existing PBKDF2-SHA256 credentials copy is ready after step 4.
+
+   ~~~powershell
+   .\Sql\HashLegacyPasswords.ps1 -Server '(localdb)\MSSQLLocalDB' -Database HRMS_Pulse360
+   ~~~
+
+   Password sign-in requires an active account in the working data copy and a matching user ID and email with a supported hash in the credentials copy.
+
+6. Start **IIS Express** and open **https://localhost:44344/login.aspx**, or use the HTTPS URL Visual Studio opens. Sign in with a development account and check the dashboard matches its role.
+
+For optional Google sign-in, set **HRMS_GOOGLE_CLIENT_ID** and **HRMS_GOOGLE_CLIENT_SECRET** in the IIS Express process environment. Register the HTTPS callback in Google and override **GoogleRedirectUri** in Web.Local.config if you use a different HTTPS port. The verified Google email must match an active account.
+
+## Add a protected Web Forms page
+
+1. In Visual Studio, right-click **HRMS_Main** and choose **Add → New Item → Web Form with Master Page**. Add the page at the project root so existing master assets resolve. Choose the master that matches the intended role.
+
+   | Role | Master page |
+   | --- | --- |
+   | Admin | Admin.Master |
+   | Manager | Manager.Master |
+   | Employee | Employee.Master |
+
+2. Keep the generated Page directive and designer file. In the code-behind, inherit from **HRMS_Main.Controllers.DashboardPage** and override **RequiredRole**. For example, in **Training.aspx.cs** for an Admin page:
+
+   ~~~csharp
+   namespace HRMS_Main
+   {
+       public partial class Training : Controllers.DashboardPage
+       {
+           protected override string RequiredRole => "Admin";
+       }
+   }
+   ~~~
+
+   DashboardPage checks the account and role before the page's load and postback handlers run. Keep the token and sign-out button in **ContentPlaceHolder1** so the master page menu can sign out. Add your feature controls alongside them.
+
+   ~~~aspx
+   <asp:Content ID="MainContent" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+       <asp:HiddenField ID="ContentPageToken" runat="server" />
+       <asp:Button ID="DashboardLogout" runat="server" ClientIDMode="Static"
+           Text="Sign out" OnClick="SignOut_Click" />
+       <h2>Training</h2>
+   </asp:Content>
+   ~~~
+
+3. Add the link under the matching role in **Controls/HrmsSidebar.ascx**.
+
+   ~~~aspx
+   <a href="<%: ResolveUrl("~/Training.aspx") %>">Training</a>
+   ~~~
+
+   Keep database calls in a service. Use **Database.Open()** so the service picks up the developer's local connection. Check in any SQL changes as a script teammates can apply locally.
+4. Build and open the new page directly. Try its assigned role, a different role, and a signed-out session. Verify the page's postback actions and logout.
+
+## Work together on GitHub
+
+The repository owner invites the five teammates from the GitHub repository's **Settings → Collaborators** page. Each teammate accepts the invitation, clones **https://github.com/St7950795/HRMS**, and completes the local setup above.
+
+Start each feature from the latest default branch. Create a feature branch with a command such as **git switch -c feature/training**. Commit the new .aspx, .aspx.cs, .aspx.designer.cs, project file changes, and any SQL scripts. Push the branch and open a pull request. After merging, teammates pull the latest default branch and apply any new SQL scripts to their local databases.
+
+Share approved development data separately from Git. Web.Local.config, Visual Studio user settings, and common database backup and data files are ignored. Check **git status** before committing.

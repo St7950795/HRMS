@@ -5,3 +5,8 @@
 packages/
 *.user
 *.suo
+
+/Web.Local.config
+*.bak
+*.mdf
+*.ldf

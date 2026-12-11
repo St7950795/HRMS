@@ -1,0 +1,21 @@
+using System;
+
+namespace HRMS_Main.Models
+{
+    public class LeaveForm
+    {
+        public int TypeId { get; set; }
+        public DateTime Start { get; set; }
+        public DateTime End { get; set; }
+        public string Reason { get; set; }
+    }
+
+    public class ProjectForm
+    {
+        public string Name { get; set; }
+        public string Client { get; set; }
+        public string Description { get; set; }
+        public DateTime Start { get; set; }
+        public DateTime Deadline { get; set; }
+    }
+}
