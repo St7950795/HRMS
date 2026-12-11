@@ -2332,6 +2332,8 @@
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Controllers\HrmsController.cs" />
+    <Compile Include="Controllers\HrmsRequestController.cs" />
+    <Compile Include="Controllers\LoginController.cs" />
     <Compile Include="Interfaces\IAuthService.cs" />
     <Compile Include="Interfaces\IDashboardService.cs" />
     <Compile Include="Models\Account.cs" />

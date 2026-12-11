@@ -1,12 +1,5 @@
 <%@ Master Language="C#" %>
 <%@ Register Src="~/Controls/HrmsSidebar.ascx" TagPrefix="hrms" TagName="Sidebar" %>
-<script runat="server">
-    protected override void OnInit(EventArgs e)
-    {
-        base.OnInit(e);
-        new HRMS_Main.Controllers.HrmsController(Context).RequireMasterSession("Admin");
-    }
-</script>
 
 <!DOCTYPE html>
 <html lang="en">

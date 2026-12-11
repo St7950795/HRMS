@@ -9,17 +9,21 @@ namespace HRMS_Main.Controllers
     public class DashboardPage : Page
     {
         protected Dashboard Dashboard { get; private set; }
-        public Profile SignedInProfile => Dashboard?.Profile;
-        public bool IsAdmin => Dashboard?.Account.Role == "Admin";
-        public string SidebarRole => Dashboard?.Account.Role ?? "Employee";
-        public string DashboardUrl => ResolveUrl(Dashboard == null
-            ? AppRelativeVirtualPath : "~/" + HrmsController.DashboardPage(Dashboard.Account.Role));
+        protected virtual string RequiredRole => null;
+        private Profile contentProfile;
+        public Profile SignedInProfile => Dashboard?.Profile ?? contentProfile;
+        public bool IsAdmin => SidebarRole == "Admin";
+        public string SidebarRole => Dashboard?.Account.Role ?? (contentProfile != null ? RequiredRole : "Employee");
+        public string DashboardUrl => ResolveUrl(Dashboard == null && contentProfile == null
+            ? AppRelativeVirtualPath : "~/" + HrmsController.DashboardPage(SidebarRole));
         protected TextBox DepartmentName;
         protected Repeater DepartmentRows;
         protected string DashboardMessage => Controller.Message;
         protected bool Preview => false;
         private HrmsController Controller { get; set; }
         protected HiddenField DashboardToken;
+        private HiddenField ContentPageToken =>
+            Master.FindControl("ContentPlaceHolder1").FindControl("ContentPageToken") as HiddenField;
         protected DropDownList YearFilter;
         protected DropDownList LeaveType;
         protected TextBox LeaveStart;
@@ -37,14 +41,34 @@ namespace HRMS_Main.Controllers
         {
             Controller = new HrmsController(Context);
             ViewStateUserKey = Controller.Token;
+            if (RequiredRole == null)
+            {
+                base.OnInit(e);
+                Dashboard = Controller.HandleDashboard(Path.GetFileName(AppRelativeVirtualPath));
+                return;
+            }
+
+            if (RequiredRole != "Admin" && RequiredRole != "Manager" && RequiredRole != "Employee")
+                throw new InvalidOperationException("RequiredRole must be Admin, Manager, or Employee.");
+
+            contentProfile = Controller.HandleContentPage(RequiredRole);
+            if (contentProfile == null)
+                Response.End();
+
             base.OnInit(e);
-            Dashboard = Controller.HandleDashboard(Path.GetFileName(AppRelativeVirtualPath));
         }
 
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
-            if (IsPostBack || Dashboard == null) return;
+            if (IsPostBack || SignedInProfile == null) return;
+
+            if (Dashboard == null)
+            {
+                var token = ContentPageToken;
+                if (token != null) token.Value = Controller.Token;
+                return;
+            }
 
             DashboardToken.Value = Controller.Token;
             if (DepartmentRows != null)
@@ -83,7 +107,7 @@ namespace HRMS_Main.Controllers
             Controller.AddDepartment(DashboardToken.Value, DepartmentName.Text);
 
         protected void SignOut_Click(object sender, EventArgs e) =>
-            Controller.SignOut(DashboardToken.Value);
+            Controller.SignOut(RequiredRole == null ? DashboardToken.Value : ContentPageToken?.Value);
 
         protected void CheckIn_Click(object sender, EventArgs e) =>
             Controller.RecordAttendance(DashboardToken.Value, false);

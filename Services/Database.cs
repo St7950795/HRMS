@@ -8,7 +8,14 @@ namespace HRMS_Main.Services
     {
         public static SqlConnection Open(string connectionName = "Hrms")
         {
-            var connection = new SqlConnection(ConfigurationManager.ConnectionStrings[connectionName].ConnectionString);
+            string localConnection = ConfigurationManager.AppSettings[connectionName + "ConnectionString"];
+            string connectionString = string.IsNullOrWhiteSpace(localConnection)
+                ? ConfigurationManager.ConnectionStrings[connectionName]?.ConnectionString
+                : localConnection;
+            if (string.IsNullOrWhiteSpace(connectionString))
+                throw new ConfigurationErrorsException($"Configure the {connectionName} connection string.");
+
+            var connection = new SqlConnection(connectionString);
             connection.Open();
             return connection;
         }
