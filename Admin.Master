@@ -11,7 +11,7 @@
 	<link rel="shortcut icon" href="~/html/template/assets/img/favicon.png" type="image/x-icon">
 
 	<!-- Theme Script js -->
-	<script src="html/template/assets/js/theme-script.js"></script>
+	<script src="/template/assets/js/theme-script.js"></script>
 
 	<!-- Bootstrap CSS -->
 	<link rel="stylesheet" href="~/html/template/assets/css/bootstrap.min.css">
