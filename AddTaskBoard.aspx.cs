@@ -1,4 +1,4 @@
-﻿using HRMS_Main.Service;
+using HRMS_Main.Service;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -11,8 +11,10 @@ using System.Web.UI.WebControls;
 
 namespace HRMS_Main
 {
-    public partial class AddTaskBoard : System.Web.UI.Page
+    public partial class AddTaskBoard : HRMS_Main.Controllers.DashboardPage
     {
+        protected override string RequiredRole => "Admin";
+
         
             private readonly TaskService taskService = new TaskService();
 

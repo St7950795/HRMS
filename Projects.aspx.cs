@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data.SqlClient;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -7,8 +7,10 @@ using HRMS_Main.Service;
 
 namespace HRMS_Main.WebForms
 {
-    public partial class Projects : Page
+    public partial class Projects : HRMS_Main.Controllers.DashboardPage
     {
+        protected override string RequiredRole => "Admin";
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)

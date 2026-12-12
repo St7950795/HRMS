@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AddTaskBoard.aspx.cs" Inherits="HRMS_Main.AddTaskBoard" %>
+<%@ Page Title="" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AddTaskBoard.aspx.cs" Inherits="HRMS_Main.AddTaskBoard" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
@@ -7,6 +7,9 @@
 
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <asp:HiddenField ID="ContentPageToken" runat="server" />
+    <asp:Button ID="DashboardLogout" runat="server" ClientIDMode="Static" Text="Sign out"
+        CssClass="d-none" CausesValidation="false" OnClick="SignOut_Click" />
 
     <h2 class="mb-4">Add New Board</h2>
 

@@ -1,9 +1,12 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AddTask.aspx.cs" Inherits="HRMS_Main.AddTask" %>
+<%@ Page Title="" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AddTask.aspx.cs" Inherits="HRMS_Main.AddTask" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <asp:HiddenField ID="ContentPageToken" runat="server" />
+    <asp:Button ID="DashboardLogout" runat="server" ClientIDMode="Static" Text="Sign out"
+        CssClass="d-none" CausesValidation="false" OnClick="SignOut_Click" />
     <div class="card">
     <div class="card-body">
         <h4 class="mb-3">Add New Task</h4>

@@ -1,4 +1,4 @@
-﻿using HRMS_Main.Controller;
+using HRMS_Main.Controller;
 using HRMS_Main.Models;
 using HRMS_Main.Service;
 using System;
@@ -14,8 +14,10 @@ using System.IO;
 
 namespace HRMS_Main
 {
-    public partial class AddProject : System.Web.UI.Page
+    public partial class AddProject : HRMS_Main.Controllers.DashboardPage
     {
+        protected override string RequiredRole => "Admin";
+
         protected void Page_Load(object sender, EventArgs e)
         {
             int? projectId;

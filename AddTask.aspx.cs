@@ -1,4 +1,4 @@
-﻿using HRMS_Main.Controller;
+using HRMS_Main.Controller;
 using HRMS_Main.Service;
 using System;
 using System.Collections.Generic;
@@ -12,8 +12,10 @@ using System.Web.UI.WebControls;
 
 namespace HRMS_Main
 {
-    public partial class AddTask : System.Web.UI.Page
+    public partial class AddTask : HRMS_Main.Controllers.DashboardPage
     {
+        protected override string RequiredRole => "Admin";
+
         protected void Page_Load(object sender, EventArgs e)
         {
             Page.Form.Enctype = "multipart/form-data";

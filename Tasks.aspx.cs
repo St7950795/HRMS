@@ -1,4 +1,4 @@
-﻿using HRMS_Main.Controller;
+using HRMS_Main.Controller;
 using HRMS_Main.Service;
 using System;
 using System.Collections.Generic;
@@ -10,8 +10,10 @@ using System.Web.UI.WebControls;
 
 namespace HRMS_Main
 {
-    public partial class Tasks : System.Web.UI.Page
+    public partial class Tasks : HRMS_Main.Controllers.DashboardPage
     {
+        protected override string RequiredRole => "Admin";
+
         private string SelectedPriority
         {
             get { return (string)(ViewState["SelectedPriority"] ?? "All"); }

@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true"
+<%@ Page Language="C#" AutoEventWireup="true"
     CodeBehind="Projects.aspx.cs"
     Inherits="HRMS_Main.WebForms.Projects"
     MasterPageFile="~/Admin.Master"
@@ -84,6 +84,9 @@
 </asp:Content>  
 
 <asp:Content ID="ProjectsBody" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <asp:HiddenField ID="ContentPageToken" runat="server" />
+    <asp:Button ID="DashboardLogout" runat="server" ClientIDMode="Static" Text="Sign out"
+        CssClass="d-none" CausesValidation="false" OnClick="SignOut_Click" />
     <div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3">
         <div class="my-auto mb-2">
             <h2 class="mb-1">Projects</h2>

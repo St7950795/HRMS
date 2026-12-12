@@ -1,4 +1,4 @@
-﻿<%--<%@ Page Title="" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="Tasks.aspx.cs" Inherits="HRMS_Main.Tasks" %>--%>
+<%@ Page Title="" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="Tasks.aspx.cs" Inherits="HRMS_Main.Tasks" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style>
@@ -63,6 +63,9 @@
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <asp:HiddenField ID="ContentPageToken" runat="server" />
+    <asp:Button ID="DashboardLogout" runat="server" ClientIDMode="Static" Text="Sign out"
+        CssClass="d-none" CausesValidation="false" OnClick="SignOut_Click" />
      <div class="tasks-page container-fluid">
     <div class="tasks-header">
         <div>
@@ -106,7 +109,7 @@
 
     <div class="row">
         <section class="col-lg-4 tasks-panel" aria-label="Project cards" tabindex="0">
-            <asp:Repeater ID="rptProjects" runat="server" ItemType="">
+            <asp:Repeater ID="rptProjects" runat="server">
                 <ItemTemplate>
                     <article class="tasks-card">
                         <div class="tasks-project-heading">
