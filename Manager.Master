@@ -11,8 +11,6 @@
 	<link rel="icon" href="~/html/template/assets/img/favicon.png" type="image/x-icon">
 	<link rel="shortcut icon" href="~/html/template/assets/img/favicon.png" type="image/x-icon">
 
-	<!-- Theme Script js -->
-
 	<!-- Bootstrap CSS -->
 	<link rel="stylesheet" href="~/html/template/assets/css/bootstrap.min.css">
 
@@ -50,7 +48,11 @@
     <asp:ContentPlaceHolder ID="head" runat="server" />
 </head>
 <body>
-<% var signedInProfile = (Page as HRMS_Main.Controllers.DashboardPage)?.SignedInProfile; %>
+<%
+    var dashboardPage = Page as HRMS_Main.Controllers.DashboardPage;
+    var signedInProfile = dashboardPage?.SignedInProfile;
+    var dashboardHref = dashboardPage?.DashboardUrl ?? ResolveUrl("~/manager.aspx");
+%>
 	<div id="global-loader">
 		<div class="page-loader"></div>
 	</div>
@@ -63,11 +65,11 @@
 			<div class="main-header">
 
 				<div class="header-left">
-					<a href="manager.aspx" class="logo">
-						<img src="html/template/assets/img/logo.svg" alt="pic">
+					<a href="<%= dashboardHref %>" class="logo">
+						<img src="<%= ResolveUrl("~/html/template/assets/img/logo.svg") %>" alt="pic">
 					</a>
-					<a href="manager.aspx" class="dark-logo">
-						<img src="html/template/assets/img/logo-white.svg" alt="Logo">
+					<a href="<%= dashboardHref %>" class="dark-logo">
+						<img src="<%= ResolveUrl("~/html/template/assets/img/logo-white.svg") %>" alt="Logo">
 					</a>
 				</div>
 
@@ -158,23 +160,18 @@
 							</a>
 						</div>
 
-						
-
 						<div class="d-flex align-items-center">
 							<div class="me-1">
 								<a href="#" class="btn btn-menubar btnFullscreen">
 									<i class="ti ti-maximize"></i>
 								</a>
 							</div>
-							
-							
-							
-							
+
 							<div class="dropdown profile-dropdown">
 								<a class="dropdown-toggle d-flex align-items-center"
 								   data-bs-toggle="dropdown">
 									<span class="avatar avatar-sm online">
-										<img src="<%: signedInProfile == null ? "html/template/assets/img/profiles/avatar-02.jpg" : "?photo=" + signedInProfile.Id %>" alt="Img" class="img-fluid rounded-circle">
+										<img src="<%: signedInProfile == null ? ResolveUrl("~/html/template/assets/img/profiles/avatar-02.jpg") : dashboardHref + "?photo=" + signedInProfile.Id %>" alt="Img" class="img-fluid rounded-circle">
 									</span>
 								</a>
 								<div class="dropdown-menu shadow-none">
@@ -182,28 +179,26 @@
 										<div class="card-header">
 											<div class="d-flex align-items-center">
 												<span class="avatar avatar-lg me-2 avatar-rounded">
-													<img src="<%: signedInProfile == null ? "html/template/assets/img/profiles/avatar-02.jpg" : "?photo=" + signedInProfile.Id %>" alt="img">
+													<img src="<%: signedInProfile == null ? ResolveUrl("~/html/template/assets/img/profiles/avatar-02.jpg") : dashboardHref + "?photo=" + signedInProfile.Id %>" alt="img">
 												</span>
 												<div>
-													<h5 class="mb-0"><%: signedInProfile?.Name ?? "Kevin Larry" %></h5>
-													<p class="fs-12 fw-medium mb-0"><%: signedInProfile?.Email ?? "warren@example.com" %></p>
+													<h5 class="mb-0"><%: signedInProfile?.Name ?? "Manager" %></h5>
+													<p class="fs-12 fw-medium mb-0"><%: signedInProfile?.Email ?? "" %></p>
 												</div>
 											</div>
 										</div>
 										<div class="card-body">
-											<a class="dropdown-item d-inline-flex align-items-center p-0 py-2">
+											<a class="dropdown-item d-inline-flex align-items-center p-0 py-2" href="<%: dashboardHref %>#my-profile">
 												<i class="ti ti-user-circle me-1"></i>My Profile
 											</a>
-											
 											<a class="dropdown-item d-inline-flex align-items-center p-0 py-2">
 												<i class="ti ti-question-mark me-1"></i>Knowledge Base
 											</a>
 										</div>
 										<div class="dropdown-item d-inline-flex align-items-center p-0 py-2">
-											<% if (signedInProfile != null) { %><button type="button" onclick="document.getElementById('DashboardLogout').click()" class="btn btn text-danger">
+											<% if (signedInProfile != null) { %><button type="button" onclick="var b=document.getElementById('DashboardLogout');if(b)b.click();" class="btn btn text-danger">
 													<i class="ti ti-power"></i> Logout
-												</button><% } else { %><a href="login.aspx" class="btn btn text-danger"><i class="ti ti-power"></i> Sign in</a><% } %>
-
+												</button><% } else { %><a href="<%= ResolveUrl("~/login.aspx") %>" class="btn btn text-danger"><i class="ti ti-power"></i> Sign in</a><% } %>
 										</div>
 									</div>
 								</div>
@@ -218,9 +213,9 @@
 						<i class="fa fa-ellipsis-v"></i>
 					</a>
 					<div class="dropdown-menu dropdown-menu-end">
-						<a class="dropdown-item">My Profile</a>
+						<a class="dropdown-item" href="<%: dashboardHref %>#my-profile">My Profile</a>
 						<a class="dropdown-item">Settings</a>
-						<% if (signedInProfile != null) { %><button type="button" onclick="document.getElementById('DashboardLogout').click()" class="dropdown-item">Logout</button><% } else { %><a href="login.aspx" class="dropdown-item">Sign in</a><% } %>
+						<% if (signedInProfile != null) { %><button type="button" onclick="var b=document.getElementById('DashboardLogout');if(b)b.click();" class="dropdown-item">Logout</button><% } else { %><a href="<%= ResolveUrl("~/login.aspx") %>" class="dropdown-item">Sign in</a><% } %>
 					</div>
 				</div>
 				<!-- /Mobile Menu -->
@@ -240,47 +235,47 @@
 
 	<!-- /Main Wrapper -->
 	<!-- jQuery -->
-	<script src="html/template/assets/js/jquery-3.7.1.min.js"></script>
+	<script src="<%= ResolveUrl("~/html/template/assets/js/jquery-3.7.1.min.js") %>"></script>
 
 	<!-- Bootstrap Core JS -->
-	<script src="html/template/assets/js/bootstrap.bundle.min.js"></script>
+	<script src="<%= ResolveUrl("~/html/template/assets/js/bootstrap.bundle.min.js") %>"></script>
 
 	<!-- Feather Icon JS -->
-	<script src="html/template/assets/js/feather.min.js"></script>
+	<script src="<%= ResolveUrl("~/html/template/assets/js/feather.min.js") %>"></script>
 
 	<!-- Slimscroll JS -->
-	<script src="html/template/assets/js/jquery.slimscroll.min.js"></script>
+	<script src="<%= ResolveUrl("~/html/template/assets/js/jquery.slimscroll.min.js") %>"></script>
 
 	<!-- Chart JS -->
-	<script src="html/template/assets/plugins/apexchart/apexcharts.min.js"></script>
-	<script src="html/template/assets/plugins/apexchart/chart-data.js"></script>
+	<script src="<%= ResolveUrl("~/html/template/assets/plugins/apexchart/apexcharts.min.js") %>"></script>
+	<script src="<%= ResolveUrl("~/html/template/assets/plugins/apexchart/chart-data.js") %>"></script>
 
 	<!-- Chart JS -->
-	<script src="html/template/assets/plugins/chartjs/chart.min.js"></script>
-	<script src="html/template/assets/plugins/chartjs/chart-data.js"></script>
+	<script src="<%= ResolveUrl("~/html/template/assets/plugins/chartjs/chart.min.js") %>"></script>
+	<script src="<%= ResolveUrl("~/html/template/assets/plugins/chartjs/chart-data.js") %>"></script>
 
 	<!-- Datetimepicker JS -->
-	<script src="html/template/assets/js/moment.js"></script>
-	<script src="html/template/assets/js/bootstrap-datetimepicker.min.js"></script>
+	<script src="<%= ResolveUrl("~/html/template/assets/js/moment.js") %>"></script>
+	<script src="<%= ResolveUrl("~/html/template/assets/js/bootstrap-datetimepicker.min.js") %>"></script>
 
 	<!-- Daterangepikcer JS -->
-	<script src="html/template/assets/plugins/daterangepicker/daterangepicker.js"></script>
+	<script src="<%= ResolveUrl("~/html/template/assets/plugins/daterangepicker/daterangepicker.js") %>"></script>
 
 	<!-- Summernote JS -->
-	<script src="html/template/assets/plugins/summernote/summernote-lite.min.js"></script>
+	<script src="<%= ResolveUrl("~/html/template/assets/plugins/summernote/summernote-lite.min.js") %>"></script>
 
 	<!-- Bootstrap Tagsinput JS -->
-	<script src="html/template/assets/plugins/bootstrap-tagsinput/bootstrap-tagsinput.js"></script>
+	<script src="<%= ResolveUrl("~/html/template/assets/plugins/bootstrap-tagsinput/bootstrap-tagsinput.js") %>"></script>
 
 	<!-- Select2 JS -->
-	<script src="html/template/assets/plugins/select2/js/select2.min.js"></script>
+	<script src="<%= ResolveUrl("~/html/template/assets/plugins/select2/js/select2.min.js") %>"></script>
 
 	<!-- Color Picker JS -->
-	<script src="html/template/assets/plugins/@simonwep/pickr/pickr.es5.min.js"></script>
+	<script src="<%= ResolveUrl("~/html/template/assets/plugins/@simonwep/pickr/pickr.es5.min.js") %>"></script>
 
 	<!-- Custom JS -->
-	<script src="template/assets/js/circle-progress.js"></script>
-	<script src="html/template/assets/js/todo.js"></script>
-	<script src="html/template/assets/js/script.js"></script>
+	<script src="<%= ResolveUrl("~/template/assets/js/circle-progress.js") %>"></script>
+	<script src="<%= ResolveUrl("~/html/template/assets/js/todo.js") %>"></script>
+	<script src="<%= ResolveUrl("~/html/template/assets/js/script.js") %>"></script>
 </body>
 </html>

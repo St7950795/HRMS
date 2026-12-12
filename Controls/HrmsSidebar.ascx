@@ -5,9 +5,9 @@
 %>
 <div class="sidebar" id="sidebar">
     <div class="sidebar-logo">
-        <a href="<%: dashboard %>" class="logo logo-normal"><img src="html/template/assets/img/logo.svg" alt="HRMS"></a>
-        <a href="<%: dashboard %>" class="logo-small"><img src="html/template/assets/img/logo-small.svg" alt="HRMS"></a>
-        <a href="<%: dashboard %>" class="dark-logo"><img src="html/template/assets/img/logo-white.svg" alt="HRMS"></a>
+        <a href="<%: dashboard %>" class="logo logo-normal"><img src="/html/template/assets/img/logo.svg" alt="HRMS"></a>
+        <a href="<%: dashboard %>" class="logo-small"><img src="/html/template/assets/img/logo-small.svg" alt="HRMS"></a>
+        <a href="<%: dashboard %>" class="dark-logo"><img src="/html/template/assets/img/logo-white.svg" alt="HRMS"></a>
     </div>
     <div class="sidebar-inner slimscroll">
         <nav id="sidebar-menu" class="sidebar-menu" aria-label="Main menu">
@@ -31,14 +31,14 @@
 							<span class="menu-arrow"></span>
 						</a>
 						<ul>
-							<li><a href="<%: ResolveUrl("~/departments.aspx") %>">Add Department</a></li>
+							<li><a href="/departments.aspx">Add Department</a></li>
 							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Add Role</a></li>
 							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Add Designation</a></li>
 							<li><a href="<%: dashboard %>#team-members">Employee List</a></li>
 							<li><a href="<%: dashboard %>#team-members">Employee Grid</a></li>
 							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Employee Details</a></li>
-
 						</ul>
+					</li>
 
 					<li class="submenu">
 						<a href="javascript:void(0);">
@@ -49,11 +49,9 @@
 							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Add  Event</a></li>
 							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Add Master Event</a></li>
 							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Event List</a></li>
-
 						</ul>
 					</li>
 
-					</li>
 					<li class="submenu">
 						<a href="javascript:void(0);">
 							<i class="ti ti-edit"></i><span>Training</span>
@@ -68,7 +66,7 @@
 
 					<li class="submenu">
 						<a href="javascript:void(0);">
-							<i class="ti ti-file"></i><span>Performance & Goal</span>
+							<i class="ti ti-file"></i><span>Performance &amp; Goal</span>
 							<span class="menu-arrow"></span>
 						</a>
 						<ul>
@@ -91,37 +89,36 @@
 						</ul>
 					</li>
 
-						<li class="submenu">
-							<a href="javascript:void(0);">
+					<li class="submenu">
+						<a href="javascript:void(0);">
 							<i class="ti ti-file"></i><span>Master Documents</span>
 							<span class="menu-arrow"></span>
-							</a>
-							<ul>
-								<li class="submenu">
-							    <a href="javascript:void(0);">Add Master Documents <span class="menu-arrow"></span></a>
-							 <ul>
-								 <li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Add Document Name(Admin)</a></li>
-								 <li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Add Document Name(Employee)</a></li>
-									</ul>
-								</li>
-
-								<li class="submenu">
-									<a href="javascript:void(0);">Master Document List <span class="menu-arrow"></span></a>
-									<ul>
-										<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Admin Document List</a></li>
-										<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Employee Document List</a></li>
-									</ul>
-								</li>
-							</ul>
-						</li>
-
+						</a>
+						<ul>
+							<li class="submenu">
+								<a href="javascript:void(0);">Add Master Documents <span class="menu-arrow"></span></a>
+								<ul>
+									<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Add Document Name(Admin)</a></li>
+									<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Add Document Name(Employee)</a></li>
+								</ul>
+							</li>
 
 							<li class="submenu">
-							<a href="javascript:void(0);">
+								<a href="javascript:void(0);">Master Document List <span class="menu-arrow"></span></a>
+								<ul>
+									<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Admin Document List</a></li>
+									<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Employee Document List</a></li>
+								</ul>
+							</li>
+						</ul>
+					</li>
+
+					<li class="submenu">
+						<a href="javascript:void(0);">
 							<i class="ti ti-file"></i><span>Documents</span>
 							<span class="menu-arrow"></span>
-							</a>
-							<ul>
+						</a>
+						<ul>
 							<li class="submenu">
 								<a href="javascript:void(0);">Upload Documents <span class="menu-arrow"></span></a>
 								<ul>
@@ -139,19 +136,19 @@
 								</ul>
 							</li>
 						</ul>
-						</li>
+					</li>
 							
-						<li class="submenu">
-							<a href="javascript:void(0);">
-						<i class="ti ti-box"></i><span>Projects</span>
-								<span class="menu-arrow"></span>
-							</a>
-							<ul>
-								<li><a href="<%: dashboard %>#projects">Project</a></li>
-								<li><a href="<%: dashboard %>#tasks">Task</a></li>
+					<li class="submenu">
+						<a href="javascript:void(0);">
+							<i class="ti ti-box"></i><span>Projects</span>
+							<span class="menu-arrow"></span>
+						</a>
+						<ul>
+							<li><a href="<%: dashboard %>#projects">Project</a></li>
+							<li><a href="<%: dashboard %>#tasks">Task</a></li>
 							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">TaskBoard</a></li>
-							</ul>
-						</li>
+						</ul>
+					</li>
 
 					<li class="submenu">
 						<a href="javascript:void(0);">
@@ -168,6 +165,7 @@
 							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Daily Report</a></li>
 						</ul>
 					</li>
+
 					<li class="submenu">
 						<a href="javascript:void(0);">
 							<span><i class="ti ti-file-time"></i>Attendance</span>
@@ -177,41 +175,38 @@
 							<li class="submenu">
 								<a href="javascript:void(0);">Leaves<span class="menu-arrow"></span></a>
 								<ul>
-									<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Add Leave Type</a></li>
-									<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Add Leave</a></li>
-									<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Department Leave Deatils</a></li>
-									<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Leave Setting</a></li>
+									<li><a href="/Controllers/AdminAddLeaveType.aspx">Add Leave Type</a></li>
+									<li><a href="/Controllers/AdminAddLeavesDeptwise.aspx">Add Leave</a></li>
+									<li><a href="/Controllers/AdminDepartmentLeaveDetails.aspx">Department Leave Details</a></li>
+									<li><a href="/Controllers/AdminManageLeaveSettings.aspx">Leave Setting</a></li>
 								</ul>
 							</li>
-
-							<li><a href="<%: dashboard %>#attendance">Attendance (Admin)</a></li>
-							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Timesheet</a></li>
-							
+							<li><a href="/Controllers/AdminAttendance.aspx">Attendance (Admin)</a></li>
+							<li><a href="/Controllers/AdminTimesheet.aspx">Timesheet</a></li>
 						</ul>
 					</li>
+
 					<li class="submenu">
 						<a href="javascript:void(0);">
 							<span><i class="ti ti-cash"></i>Payroll</span>
 							<span class="menu-arrow"></span>
 						</a>
 						<ul>
-							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Add Employee Salary</a></li>
-							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Master Payroll</a></li>
-							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Employee Salary List</a></li>
-							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Generate Payslip Monthly</a></li>
-							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Transaction History</a></li>
+							<li><a href="/Controllers/AdminAddEmployeeSalary.aspx">Add Employee Salary</a></li>
+							<li><a href="/Controllers/AdminMasterPayroll.aspx">Master Payroll</a></li>
+							<li><a href="/Controllers/AdminEmployeeSalaryList.aspx">Employee Salary List</a></li>
+							<li><a href="/Controllers/AdminGeneratePayslips.aspx">Generate Payslip Monthly</a></li>
+							<li><a href="/Controllers/AdminTransactionHistory.aspx">Transaction History</a></li>
 						</ul>
 					</li>
 
-					<li ><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS"><span><i class="ti ti-speakerphone"></i>Promotion</span></a></li>
+					<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS"><span><i class="ti ti-speakerphone"></i>Promotion</span></a></li>
 					<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS"><span><i class="ti ti-external-link"></i>Resignation</span></a></li>
 					<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS"><span><i class="ti ti-circle-x"></i>Termination</span></a></li>
 
-
-
 					<li class="submenu">
 						<a href="javascript:void(0);">
-							<i class="ti ti-headset"></i><span>Help & Supports</span>
+							<i class="ti ti-headset"></i><span>Help &amp; Supports</span>
 							<span class="menu-arrow"></span>
 						</a>
 						<ul>
@@ -242,9 +237,9 @@
 							<li class="submenu">
 								<a href="javascript:void(0);">Leaves<span class="menu-arrow"></span></a>
 								<ul>
-									<li><a href="<%: dashboard %>#leave">Leave Approval</a></li>
-									<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Timesheet Approval</a></li>
-									<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Leave Allocation</a></li>
+									<li><a href="/Controllers/ViewLeaveRequests.aspx">Leave Approval</a></li>
+									<li><a href="/Controllers/ManagerTimesheet.aspx">Timesheet Approval</a></li>
+									<li><a href="/Controllers/LeaveAllocation.aspx">Leave Allocation</a></li>
 								</ul>
 							</li>
 						</ul>
@@ -268,10 +263,8 @@
 						</a>
 						<ul>
 							<li><a href="<%: dashboard %>#my-profile">User Profile</a></li>
-							
-
 						</ul>
-						</li>
+					</li>
 
 					<li class="submenu">
 						<a href="javascript:void(0);">
@@ -282,14 +275,12 @@
 							<li class="submenu">
 								<a href="javascript:void(0);">Leaves<span class="menu-arrow"></span></a>
 								<ul>
-									
-									<li><a href="<%: dashboard %>#leave">Apply Leave</a></li>
-									<li><a href="<%: dashboard %>#leave-details">Leave Details</a></li>
+									<li><a href="/Controllers/EmployeeLeaveApply.aspx">Apply Leave</a></li>
+									<li><a href="/Controllers/EmployeeViewMyLeaveRequests.aspx">Leave Details</a></li>
 								</ul>
 							</li>
-							<li><a href="<%: dashboard %>#attendance">Attendance (Employee)</a></li>
-							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Timesheet</a></li>
-							
+							<li><a href="/Controllers/AttendanceEmployee.aspx">Attendance (Employee)</a></li>
+							<li><a href="/Controllers/EmployeeTimeSheet.aspx">Timesheet</a></li>
 						</ul>
 					</li>
 
@@ -299,7 +290,7 @@
 							<span class="menu-arrow"></span>
 						</a>
 						<ul>
-							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Payslip</a></li>
+							<li><a href="/Controllers/EmployeePayslip.aspx">Payslip</a></li>
 						</ul>
 					</li>
 
@@ -310,7 +301,6 @@
 						</a>
 						<ul>
 							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Events</a></li>
-
 						</ul>
 					</li>
 
@@ -321,7 +311,6 @@
 						</a>
 						<ul>
 							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Performance Review</a></li>
-
 						</ul>
 					</li>
 
@@ -339,7 +328,7 @@
 
 					<li class="submenu">
 						<a href="javascript:void(0);">
-							<i class="ti ti-headset"></i><span>Help & Supports</span>
+							<i class="ti ti-headset"></i><span>Help &amp; Supports</span>
 							<span class="menu-arrow"></span>
 						</a>
 						<ul>
@@ -349,17 +338,17 @@
 					</li>
                 <% } %>
                 <li class="submenu">
-				<a href="javascript:void(0);">
-					<span><i class="ti ti-cash"></i>Tickets</span>
-					<span class="menu-arrow"></span>
-				</a>
-				<ul>
-					<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Tickets</a></li>
-					<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Ticket Details</a></li>
-				</ul>
-			</li>
+					<a href="javascript:void(0);">
+						<span><i class="ti ti-cash"></i>Tickets</span>
+						<span class="menu-arrow"></span>
+					</a>
+					<ul>
+						<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Tickets</a></li>
+						<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Ticket Details</a></li>
+					</ul>
+				</li>
                 <% if (page.SignedInProfile != null) { %>
-                    <li><button type="button" class="btn btn text-danger" onclick="document.getElementById('DashboardLogout').click()"><i class="ti ti-power"></i> Logout</button></li>
+                    <li><button type="button" class="btn btn text-danger" onclick="var b=document.getElementById('DashboardLogout');if(b)b.click();"><i class="ti ti-power"></i> Logout</button></li>
                 <% } %>
             </ul>
         </nav>

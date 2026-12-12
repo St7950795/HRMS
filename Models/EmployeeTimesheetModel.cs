@@ -1,0 +1,23 @@
+﻿using System;
+
+namespace HRMS_Main.Model
+{
+    public class EmployeeTimesheetModel
+    {
+        public int TimesheetId { get; set; }
+        public int UserId { get; set; }
+        public int ProjectId { get; set; }
+        public string EmployeeName { get; set; }
+        public string ProjectName { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public decimal WorkHours { get; set; }
+        public string Status { get; set; }
+        public int TotalRecords { get; set; }
+    }
+
+    public class TimesheetProjectModel
+    {
+        public int ProjectId { get; set; }
+        public string ProjectName { get; set; }
+    }
+}
