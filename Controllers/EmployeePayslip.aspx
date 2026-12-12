@@ -213,6 +213,9 @@
 
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <asp:HiddenField ID="ContentPageToken" runat="server" />
+    <asp:Button ID="DashboardLogout" runat="server" ClientIDMode="Static" Text="Sign out"
+        CssClass="d-none" CausesValidation="false" OnClick="SignOut_Click" />
 
     <div class="container-fluid payslip-page">
 

@@ -51,8 +51,14 @@ namespace HRMS_Main.Controller
 
             using (SqlConnection con = new SqlConnection(cs))
             {
-                string query = "SELECT DISTINCT ProjectName FROM Timesheets WHERE ProjectName IS NOT NULL AND LTRIM(RTRIM(ProjectName)) <> '' ORDER BY ProjectName";
+                string query = @"SELECT DISTINCT p.ProjectName
+                    FROM dbo.Timesheets t
+                    JOIN dbo.[User] u ON u.UserId = t.UserId
+                    JOIN dbo.AllProjects p ON p.ProjectId = t.ProjectId
+                    WHERE u.DepartmentId = @DepartmentId
+                    ORDER BY p.ProjectName";
                 SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.Add("@DepartmentId", SqlDbType.Int).Value = (object)SignedInDepartmentId ?? DBNull.Value;
                 con.Open();
 
                 using (SqlDataReader dr = cmd.ExecuteReader())
@@ -74,17 +80,20 @@ namespace HRMS_Main.Controller
             {
                 string query = @"
                     SELECT t.TimesheetId,
-                           ISNULL(u.FullName, 'Employee') AS EmployeeName,
-                           ISNULL(u.ProfileImage, '') AS EmployeeImage,
+                           CONCAT(u.FirstName, ' ', u.LastName) AS EmployeeName,
+                           ISNULL(u.ProfilePicture, '') AS EmployeeImage,
                            t.CreatedAt,
-                           t.ProjectName,
+                           p.ProjectName,
                            t.WorkHours,
                            ISNULL(t.Status, 'Pending') AS Status
-                    FROM Timesheets t
-                    LEFT JOIN Users u ON t.UserId = u.UserId
+                    FROM dbo.Timesheets t
+                    JOIN dbo.[User] u ON t.UserId = u.UserId
+                    LEFT JOIN dbo.AllProjects p ON t.ProjectId = p.ProjectId
+                    WHERE u.DepartmentId = @DepartmentId
                     ORDER BY t.CreatedAt DESC, t.TimesheetId DESC";
 
                 SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.Add("@DepartmentId", SqlDbType.Int).Value = (object)SignedInDepartmentId ?? DBNull.Value;
                 con.Open();
 
                 using (SqlDataReader dr = cmd.ExecuteReader())
@@ -144,20 +153,27 @@ namespace HRMS_Main.Controller
                 return;
             }
 
+            int updated = 0;
             using (SqlConnection con = new SqlConnection(cs))
             {
                 con.Open();
                 foreach (int id in selectedIds)
                 {
-                    SqlCommand cmd = new SqlCommand("UPDATE Timesheets SET Status = @Status WHERE TimesheetId = @TimesheetId", con);
-                    cmd.Parameters.AddWithValue("@Status", newStatus);
-                    cmd.Parameters.AddWithValue("@TimesheetId", id);
-                    cmd.ExecuteNonQuery();
+                    using (var cmd = new SqlCommand(@"UPDATE t SET Status = @Status
+                        FROM dbo.Timesheets t
+                        JOIN dbo.[User] u ON u.UserId = t.UserId
+                        WHERE t.TimesheetId = @TimesheetId AND u.DepartmentId = @DepartmentId", con))
+                    {
+                        cmd.Parameters.AddWithValue("@Status", newStatus);
+                        cmd.Parameters.AddWithValue("@TimesheetId", id);
+                        cmd.Parameters.Add("@DepartmentId", SqlDbType.Int).Value = (object)SignedInDepartmentId ?? DBNull.Value;
+                        updated += cmd.ExecuteNonQuery();
+                    }
                 }
             }
 
             BindTimesheetsGrid();
-            ShowMessage(selectedIds.Count + " timesheet(s) marked as " + newStatus + ".", "alert-success");
+            ShowMessage(updated + " timesheet(s) marked as " + newStatus + ".", "alert-success");
         }
 
         protected string GetEmployeeImageUrl(object imageObj)

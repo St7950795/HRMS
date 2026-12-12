@@ -25,26 +25,6 @@ namespace HRMS_Main.Controller
             }
         }
 
-        // GET DEPARTMENT ID FROM URL OR SESSION (0 = ALL DEPARTMENTS)
-        private int GetDepartmentId()
-        {
-            int departmentId;
-
-            if (int.TryParse(Request.QueryString["DepartmentId"], out departmentId) && departmentId > 0)
-            {
-                return departmentId;
-            }
-
-            if (Session["DepartmentId"] != null &&
-                int.TryParse(Session["DepartmentId"].ToString(), out departmentId) &&
-                departmentId > 0)
-            {
-                return departmentId;
-            }
-
-            return 0;
-        }
-
         // SHOW MESSAGE
         private void ShowMessage(string message)
         {
@@ -57,13 +37,17 @@ namespace HRMS_Main.Controller
         // BIND DEPARTMENT LEAVE DETAILS
         private void BindDepartmentLeaveDetails()
         {
-            int departmentId = GetDepartmentId();
+            if (!SignedInDepartmentId.HasValue || SignedInDepartmentId.Value <= 0)
+            {
+                ShowMessage("Your account is missing a department.");
+                return;
+            }
 
             try
             {
                 List<ManagerLeaveModel> list =
                     leaveService.GetDepartmentLeaveDetails(
-                        departmentId, "");
+                        SignedInDepartmentId.Value, "");
 
                 rptDepartmentLeave.DataSource = list;
                 rptDepartmentLeave.DataBind();

@@ -1,10 +1,9 @@
 ﻿<%@ Page Title="Manage Leave Settings" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AdminManageLeaveSettings.aspx.cs" Inherits="HRMS_Main.Controller.AdminManageLeaveSettings" %>
 
-<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder2" runat="server">
-    Manage Leave Settings
-</asp:Content>
-
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <asp:HiddenField ID="ContentPageToken" runat="server" />
+    <asp:Button ID="DashboardLogout" runat="server" ClientIDMode="Static" Text="Sign out"
+        CssClass="d-none" CausesValidation="false" OnClick="SignOut_Click" />
 
     <style>
         .leave-setting-switch:checked {

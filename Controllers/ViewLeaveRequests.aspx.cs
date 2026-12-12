@@ -8,22 +8,13 @@ using HRMS_Main.IService;
 
 namespace HRMS_Main.Controller
 {
-    public partial class ViewLeaveRequests : System.Web.UI.Page
+    public partial class ViewLeaveRequests : HRMS_Main.Controllers.DashboardPage
     {
         IManagerLeaveService leaveService = new ManagerLeaveService();
 
-        private string ManagerName
-        {
-            get
-            {
-                if (Session["ManagerName"] == null)
-                {
-                    Session["ManagerName"] = "Krish";
-                }
+        protected override string RequiredRole => "Manager";
 
-                return Session["ManagerName"].ToString().Trim();
-            }
-        }
+        private string ManagerName => SignedInProfile?.Name;
 
         protected void Page_Load(object sender, EventArgs e)
         {

@@ -1,10 +1,9 @@
 ﻿<%@ Page Title="Add Leave Type" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AdminAddLeaveType.aspx.cs" Inherits="HRMS_Main.Controller.AdminAddLeaveType" %>
 
-<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder2" runat="server">
-    Add Leave Type
-</asp:Content>
-
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <asp:HiddenField ID="ContentPageToken" runat="server" />
+    <asp:Button ID="DashboardLogout" runat="server" ClientIDMode="Static" Text="Sign out"
+        CssClass="d-none" CausesValidation="false" OnClick="SignOut_Click" />
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" />
 
     <style>

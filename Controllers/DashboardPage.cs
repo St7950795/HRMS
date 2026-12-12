@@ -10,6 +10,7 @@ namespace HRMS_Main.Controllers
     {
         protected Dashboard Dashboard { get; private set; }
         protected virtual string RequiredRole => null;
+        protected int? SignedInDepartmentId => Controller?.SignedInDepartmentId;
         private Profile contentProfile;
         public Profile SignedInProfile => Dashboard?.Profile ?? contentProfile;
         public bool IsAdmin => SidebarRole == "Admin";

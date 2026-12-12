@@ -19,6 +19,8 @@ namespace HRMS_Main.Controllers
         private string dashboardPage;
         private int dashboardYear;
 
+        internal int? SignedInDepartmentId => (contentAccount ?? dashboardAccount)?.DepartmentId;
+
         public HrmsController(HttpContext context) : base(context)
         {
         }
