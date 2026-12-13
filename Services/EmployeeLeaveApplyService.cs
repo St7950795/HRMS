@@ -1,7 +1,7 @@
-﻿
+using HRMS_Main.Services;
+
 using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 
@@ -12,8 +12,7 @@ namespace HRMS_Main.Service
 {
     public class EmployeeLeaveService : IEmployeeLeaveService
     {
-        string cs = ConfigurationManager
-            .ConnectionStrings["dbconn"].ConnectionString;
+        string cs = Database.ConnectionString;
 
 
         // 1. Get Leave Summary Cards

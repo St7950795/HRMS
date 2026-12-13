@@ -1,6 +1,6 @@
-﻿using System;
+using HRMS_Main.Services;
+using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
@@ -11,8 +11,7 @@ namespace HRMS_Main.Service
 {
     public class AdminEmployeeSalaryService : IAdminEmployeeSalaryService
     {
-        string cs = ConfigurationManager
-            .ConnectionStrings["dbconn"].ConnectionString;
+        string cs = Database.ConnectionString;
 
         // 1. Get All Users/Employees for Dropdown
         public List<PayrollEmployeeDropdownModel> GetEmployees()

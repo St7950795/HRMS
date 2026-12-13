@@ -1,6 +1,6 @@
-﻿using System;
+using HRMS_Main.Services;
+using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
@@ -24,7 +24,7 @@ namespace HRMS_Main.Controller
     {
         protected override string RequiredRole => "Manager";
 
-        private readonly string cs = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
+        private readonly string cs = Database.ConnectionString;
 
         protected void Page_Load(object sender, EventArgs e)
         {

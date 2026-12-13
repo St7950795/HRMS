@@ -1,6 +1,6 @@
-﻿using System;
+using HRMS_Main.Services;
+using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using HRMS_Main.IService;
@@ -10,8 +10,7 @@ namespace HRMS_Main.Service
 {
     public class EmployeeDepartmentLeaveService : IEmployeeDepartmentLeaveService
     {
-        private string cs = ConfigurationManager
-            .ConnectionStrings["dbconn"].ConnectionString;
+        private string cs = Database.ConnectionString;
 
         // Get Department Leave Details
         public List<EmployeeDepartmentLeaveModel> GetDepartmentLeaveDetails(int userId)

@@ -1,4 +1,5 @@
-﻿using HRMS_Main.Interface;
+using HRMS_Main.Services;
+using HRMS_Main.Interface;
 using HRMS_Main.Models;
 using System;
 using System.Collections.Generic;
@@ -17,7 +18,7 @@ namespace HRMS_Main.Service
         {
             var projects = new List<ProjectListItem>();
             string connectionString =
-                ConfigurationManager.ConnectionStrings["HRMSConnection"].ConnectionString;
+                Database.ConnectionString;
 
             var conn = new SqlConnection(connectionString);
 
@@ -82,7 +83,7 @@ namespace HRMS_Main.Service
         public void AddProject(NewProject project)
         {
             string connectionString =
-                ConfigurationManager.ConnectionStrings["HRMSConnection"].ConnectionString;
+                Database.ConnectionString;
 
             using (var connection = new SqlConnection(connectionString))
             using (var command = new SqlCommand("dbo.AddProject", connection))
@@ -121,7 +122,7 @@ namespace HRMS_Main.Service
         {
             var employees = new DataTable();
             string connectionString =
-                ConfigurationManager.ConnectionStrings["HRMSConnection"].ConnectionString;
+                Database.ConnectionString;
 
             using (var connection = new SqlConnection(connectionString))
             using (var command = new SqlCommand("dbo.GetProjectTeamOptions", connection))
@@ -140,7 +141,7 @@ namespace HRMS_Main.Service
         public NewProject GetProjectForEdit(int projectId)
         {
             string connectionString =
-                ConfigurationManager.ConnectionStrings["HRMSConnection"].ConnectionString;
+                Database.ConnectionString;
 
             using (var connection = new SqlConnection(connectionString))
             using (var command = new SqlCommand("dbo.GetProjectForEdit", connection))
@@ -177,7 +178,7 @@ namespace HRMS_Main.Service
         public bool DeleteProject(int projectId)
         {
             string connectionString =
-                ConfigurationManager.ConnectionStrings["HRMSConnection"].ConnectionString;
+                Database.ConnectionString;
 
             using (var connection = new SqlConnection(connectionString))
             using (var command = new SqlCommand("dbo.DeleteProject", connection))

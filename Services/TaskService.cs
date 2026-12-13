@@ -1,9 +1,9 @@
-﻿using HRMS_Main.Interface;
+using HRMS_Main.Services;
+using HRMS_Main.Interface;
 using HRMS_Main.Models;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Configuration;
 using System.Data;
 using System.Data.Common;
 using System.Data.SqlClient;
@@ -20,7 +20,7 @@ namespace HRMS_Main.Service
         {
             var tasks = new List<TaskList>();
             var connectionString =
-                ConfigurationManager.ConnectionStrings["HRMSConnection"].ConnectionString;
+                Database.ConnectionString;
 
             using (var conn = new SqlConnection(connectionString))
             using (var cmd = new SqlCommand("dbo.GetTasks", conn))
@@ -58,7 +58,7 @@ namespace HRMS_Main.Service
         {
             var projects = new List<TaskDashboardItem>();
             string connectionString =
-                ConfigurationManager.ConnectionStrings["HRMSConnection"].ConnectionString;
+                Database.ConnectionString;
 
             var conn = new SqlConnection(connectionString);
             SqlCommand cmd = null;
@@ -109,8 +109,7 @@ namespace HRMS_Main.Service
         public int AddTask(int projectId, string title, string description,
          string status, string priority, DateTime deadline, string filePath)
         {
-            string connectionString = ConfigurationManager
-                .ConnectionStrings["HRMSConnection"].ConnectionString;
+            string connectionString = Database.ConnectionString;
 
             var conn = new SqlConnection(connectionString);
             SqlCommand cmd = null;
@@ -143,7 +142,7 @@ namespace HRMS_Main.Service
         {
             var projects = new DataTable();
             string connectionString =
-                ConfigurationManager.ConnectionStrings["HRMSConnection"].ConnectionString;
+                Database.ConnectionString;
 
             using (var connection = new SqlConnection(connectionString))
             using (var command = new SqlCommand("dbo.GetActiveTaskBoardProjects", connection))
@@ -160,7 +159,7 @@ namespace HRMS_Main.Service
             int projectId, int taskId, int percentage, DateTime dueDate)
         {
             string connectionString =
-                ConfigurationManager.ConnectionStrings["HRMSConnection"].ConnectionString;
+                Database.ConnectionString;
 
             using (var connection = new SqlConnection(connectionString))
             using (var command = new SqlCommand("dbo.SaveTaskBoardProgress", connection))

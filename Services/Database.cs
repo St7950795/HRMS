@@ -6,16 +6,20 @@ namespace HRMS_Main.Services
 {
     internal static class Database
     {
-        public static SqlConnection Open(string connectionName = "Hrms")
+        public static string ConnectionString
         {
-            string localConnection = ConfigurationManager.AppSettings[connectionName + "ConnectionString"];
-            string connectionString = string.IsNullOrWhiteSpace(localConnection)
-                ? ConfigurationManager.ConnectionStrings[connectionName]?.ConnectionString
-                : localConnection;
-            if (string.IsNullOrWhiteSpace(connectionString))
-                throw new ConfigurationErrorsException($"Configure the {connectionName} connection string.");
+            get
+            {
+                string localConnection = ConfigurationManager.AppSettings["HrmsConnectionString"];
+                if (!string.IsNullOrWhiteSpace(localConnection)) return localConnection;
+                return ConfigurationManager.ConnectionStrings["Hrms"]?.ConnectionString
+                    ?? throw new ConfigurationErrorsException("Configure the Hrms connection string.");
+            }
+        }
 
-            var connection = new SqlConnection(connectionString);
+        public static SqlConnection Open()
+        {
+            var connection = new SqlConnection(ConnectionString);
             connection.Open();
             return connection;
         }

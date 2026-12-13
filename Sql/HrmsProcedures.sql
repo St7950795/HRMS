@@ -1,5 +1,16 @@
 -- Install in the Pulse360 schema database configured by the Hrms connection string.
 
+IF OBJECT_ID(N'dbo.HrmsPasswordCredentials', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.HrmsPasswordCredentials
+    (
+        UserId int NOT NULL PRIMARY KEY REFERENCES dbo.[User](UserId) ON DELETE CASCADE,
+        Email nvarchar(256) NOT NULL,
+        PasswordHash nvarchar(512) NOT NULL
+    );
+END;
+GO
+
 CREATE OR ALTER PROCEDURE dbo.Hrms_FindIdentity
     @email nvarchar(256), @id int
 AS
@@ -17,8 +28,10 @@ CREATE OR ALTER PROCEDURE dbo.Hrms_FindPasswordHash
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT PasswordHash FROM dbo.[User]
-    WHERE UserId = @id AND Email = @email AND PasswordHash LIKE 'pbkdf2-sha256:%';
+    SELECT c.PasswordHash
+    FROM dbo.HrmsPasswordCredentials c
+    JOIN dbo.[User] u ON u.UserId = c.UserId AND u.Email = c.Email
+    WHERE c.UserId = @id AND c.Email = @email AND u.Status = 'Active';
 END;
 GO
 
@@ -27,8 +40,9 @@ CREATE OR ALTER PROCEDURE dbo.Hrms_UpgradePassword
 AS
 BEGIN
     SET NOCOUNT ON;
-    UPDATE dbo.[User] SET PasswordHash=@hash
-    WHERE UserId=@id AND CONVERT(varbinary(max),PasswordHash)=CONVERT(varbinary(max),@old);
+    UPDATE dbo.HrmsPasswordCredentials SET PasswordHash=@hash
+    WHERE UserId=@id AND @hash LIKE 'pbkdf2-sha256:%'
+        AND CONVERT(varbinary(max),PasswordHash)=CONVERT(varbinary(max),@old);
 END;
 GO
 

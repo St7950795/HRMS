@@ -1,6 +1,6 @@
-﻿using System;
+using HRMS_Main.Services;
+using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Web.UI;
@@ -28,7 +28,7 @@ namespace HRMS_Main.Controller
         protected override string RequiredRole => "Admin";
 
         IMasterPayrollService payrollService = new MasterPayrollService();
-        string cs = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
+        string cs = Database.ConnectionString;
 
         protected global::System.Web.UI.HtmlControls.HtmlButton btnEarningGroup;
         protected global::System.Web.UI.HtmlControls.HtmlButton btnDeductionGroup;

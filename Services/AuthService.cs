@@ -113,7 +113,7 @@ namespace HRMS_Main.Services
 
         private static string ReadPasswordHash(Account account)
         {
-            using (var connection = Database.Open("HrmsCredentials"))
+            using (var connection = Database.Open())
             using (var command = Database.Procedure("dbo.Hrms_FindPasswordHash", connection))
             {
                 command.Parameters.Add("@id", SqlDbType.Int).Value = account.Id;

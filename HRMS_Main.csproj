@@ -478,6 +478,7 @@
     <Content Include="Controls\HrmsSidebar.ascx" />
     <Content Include="login.aspx" />
     <None Include="Sql\HrmsProcedures.sql" />
+    <None Include="Sql\ImportHrmsCredentials.sql" />
     <None Include="Sql\HashLegacyPasswords.ps1" />
     <None Include="Sql\SQL(nishant).sql" />
     <None Include="Sql\sql2(nishant).sql" />

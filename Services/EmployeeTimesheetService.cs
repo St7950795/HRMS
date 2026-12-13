@@ -1,6 +1,6 @@
-﻿using System;
+using HRMS_Main.Services;
+using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using HRMS_Main.IService;
@@ -10,8 +10,7 @@ namespace HRMS_Main.Service
 {
     public class EmployeeTimesheetService : IEmployeeTimesheetService
     {
-        private readonly string cs = ConfigurationManager
-            .ConnectionStrings["dbconn"].ConnectionString;
+        private readonly string cs = Database.ConnectionString;
 
         public List<TimesheetProjectModel> GetProjects()
         {

@@ -1,6 +1,6 @@
-﻿using System;
+using HRMS_Main.Services;
+using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using HRMS_Main.Model;
@@ -10,8 +10,7 @@ namespace HRMS_Main.Service
 {
     public class ManagerLeaveService : IManagerLeaveService
     {
-        string cs = ConfigurationManager
-            .ConnectionStrings["dbconn"].ConnectionString;
+        string cs = Database.ConnectionString;
 
         // Get Leave Types
         public List<ManagerLeaveTypeModel> GetLeaveTypes()
