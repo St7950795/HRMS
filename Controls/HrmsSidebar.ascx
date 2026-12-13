@@ -46,9 +46,10 @@
 							<span class="menu-arrow"></span>
 						</a>
 						<ul>
-							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Add  Event</a></li>
-							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Add Master Event</a></li>
-							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Event List</a></li>
+							<li><a href="<%: ResolveUrl("~/Addevent.aspx") %>">Add  Event</a></li>
+							<li><a href="<%: ResolveUrl("~/Eventtype.aspx") %>">Add Master Event</a></li>
+							<li><a href="<%: ResolveUrl("~/Eventlist.aspx") %>">Event List</a></li>
+                            <li><a href="<%: ResolveUrl("~/Events.aspx") %>">Event Calendar</a></li>
 						</ul>
 					</li>
 
@@ -58,9 +59,9 @@
 							<span class="menu-arrow"></span>
 						</a>
 						<ul>
-							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Training List</a></li>
-							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS"> Trainers</a></li>
-							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Training Type</a></li>
+							<li><a href="<%: ResolveUrl("~/AddTraining.aspx") %>">Training List</a></li>
+							<li><a href="<%: ResolveUrl("~/Trainers.aspx") %>">Trainers</a></li>
+							<li><a href="<%: ResolveUrl("~/Addtrainingtype.aspx") %>">Training Type</a></li>
 						</ul>
 					</li>
 
@@ -122,8 +123,8 @@
 							<li class="submenu">
 								<a href="javascript:void(0);">Upload Documents <span class="menu-arrow"></span></a>
 								<ul>
-									<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Upload Document</a></li>
-									<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Document List</a></li>
+									<li><a href="<%: ResolveUrl("~/AdminFileUpload.aspx") %>">Upload Document</a></li>
+									<li><a href="<%: ResolveUrl("~/uploadeddocument.aspx") %>">Document List</a></li>
 								</ul>
 							</li>
 
@@ -300,7 +301,7 @@
 							<span class="menu-arrow"></span>
 						</a>
 						<ul>
-							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Events</a></li>
+							<li><a href="<%: ResolveUrl("~/EVENTS1.aspx") %>">Events</a></li>
 						</ul>
 					</li>
 
@@ -321,8 +322,8 @@
 						</a>
 						<ul>
 							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Company Letters</a></li>
-							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">My Document</a></li>
-							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Upload Document</a></li>
+							<li><a href="<%: ResolveUrl("~/Empuploadeddoc.aspx") %>">My Document</a></li>
+							<li><a href="<%: ResolveUrl("~/EmpFileupload1.aspx") %>">Upload Document</a></li>
 						</ul>
 					</li>
 

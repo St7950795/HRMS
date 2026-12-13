@@ -38,6 +38,16 @@ ASP.NET Web Forms application for Admin, Manager, and Employee users.
 
 For optional Google sign-in, set **HRMS_GOOGLE_CLIENT_ID** and **HRMS_GOOGLE_CLIENT_SECRET** in the IIS Express process environment. Register the HTTPS callback in Google and override **GoogleRedirectUri** in Web.Local.config if you use a different HTTPS port. The verified Google email must match an active account.
 
+## Events, training, and documents
+
+Install **Sql/MaithaliModules.sql** in the working Pulse360 database configured by **HrmsConnectionString**. The script creates the module tables and procedures and can be run again. It requires the existing Pulse360 user and role tables.
+
+~~~powershell
+sqlcmd -b -S '(localdb)\MSSQLLocalDB' -E -d Pulse360_FinalDb -i .\Sql\MaithaliModules.sql
+~~~
+
+Admins can manage events, trainers, training, and admin documents from the sidebar. Employees can check the event calendar and manage their own documents. Give the application identity write access to **App_Data** for local file uploads.
+
 ## Add a protected Web Forms page
 
 1. In Visual Studio, right-click **HRMS_Main** and choose **Add → New Item → Web Form with Master Page**. Add the page at the project root so existing master assets resolve. Choose the master that matches the intended role.
