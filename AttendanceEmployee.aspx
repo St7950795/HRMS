@@ -340,7 +340,7 @@
                         </h5>
 
                         <div class="emp-avatar-ring">
-                            <img src="../assets/img/profiles/avatar-27.jpg" alt="Employee" onerror="this.style.display='none';" />
+                            <img src="assets/varun/img/profiles/avatar-27.jpg" alt="Employee" onerror="this.style.display='none';" />
                         </div>
 
                         <div class="emp-prod-badge">

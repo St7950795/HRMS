@@ -175,14 +175,14 @@
 							<li class="submenu">
 								<a href="javascript:void(0);">Leaves<span class="menu-arrow"></span></a>
 								<ul>
-									<li><a href="/Controllers/AdminAddLeaveType.aspx">Add Leave Type</a></li>
-									<li><a href="/Controllers/AdminAddLeavesDeptwise.aspx">Add Leave</a></li>
-									<li><a href="/Controllers/AdminDepartmentLeaveDetails.aspx">Department Leave Details</a></li>
-									<li><a href="/Controllers/AdminManageLeaveSettings.aspx">Leave Setting</a></li>
+									<li><a href="<%: ResolveUrl("~/AdminAddLeaveType.aspx") %>">Add Leave Type</a></li>
+									<li><a href="<%: ResolveUrl("~/AdminAddLeavesDeptwise.aspx") %>">Add Leave</a></li>
+									<li><a href="<%: ResolveUrl("~/AdminDepartmentLeaveDetails.aspx") %>">Department Leave Details</a></li>
+									<li><a href="<%: ResolveUrl("~/AdminManageLeaveSettings.aspx") %>">Leave Setting</a></li>
 								</ul>
 							</li>
-							<li><a href="/Controllers/AdminAttendance.aspx">Attendance (Admin)</a></li>
-							<li><a href="/Controllers/AdminTimesheet.aspx">Timesheet</a></li>
+							<li><a href="<%: ResolveUrl("~/AdminAttendance.aspx") %>">Attendance (Admin)</a></li>
+							<li><a href="<%: ResolveUrl("~/AdminTimesheet.aspx") %>">Timesheet</a></li>
 						</ul>
 					</li>
 
@@ -192,11 +192,11 @@
 							<span class="menu-arrow"></span>
 						</a>
 						<ul>
-							<li><a href="/Controllers/AdminAddEmployeeSalary.aspx">Add Employee Salary</a></li>
-							<li><a href="/Controllers/AdminMasterPayroll.aspx">Master Payroll</a></li>
-							<li><a href="/Controllers/AdminEmployeeSalaryList.aspx">Employee Salary List</a></li>
-							<li><a href="/Controllers/AdminGeneratePayslips.aspx">Generate Payslip Monthly</a></li>
-							<li><a href="/Controllers/AdminTransactionHistory.aspx">Transaction History</a></li>
+							<li><a href="<%: ResolveUrl("~/AdminAddEmployeeSalary.aspx") %>">Add Employee Salary</a></li>
+							<li><a href="<%: ResolveUrl("~/AdminMasterPayroll.aspx") %>">Master Payroll</a></li>
+							<li><a href="<%: ResolveUrl("~/AdminEmployeeSalaryList.aspx") %>">Employee Salary List</a></li>
+							<li><a href="<%: ResolveUrl("~/AdminGeneratePayslips.aspx") %>">Generate Payslip Monthly</a></li>
+							<li><a href="<%: ResolveUrl("~/AdminTransactionHistory.aspx") %>">Transaction History</a></li>
 						</ul>
 					</li>
 
@@ -237,9 +237,9 @@
 							<li class="submenu">
 								<a href="javascript:void(0);">Leaves<span class="menu-arrow"></span></a>
 								<ul>
-									<li><a href="/Controllers/ViewLeaveRequests.aspx">Leave Approval</a></li>
-									<li><a href="/Controllers/ManagerTimesheet.aspx">Timesheet Approval</a></li>
-									<li><a href="/Controllers/LeaveAllocation.aspx">Leave Allocation</a></li>
+									<li><a href="<%: ResolveUrl("~/ViewLeaveRequests.aspx") %>">Leave Approval</a></li>
+									<li><a href="<%: ResolveUrl("~/ManagerTimesheet.aspx") %>">Timesheet Approval</a></li>
+									<li><a href="<%: ResolveUrl("~/LeaveAllocation.aspx") %>">Leave Allocation</a></li>
 								</ul>
 							</li>
 						</ul>
@@ -275,12 +275,12 @@
 							<li class="submenu">
 								<a href="javascript:void(0);">Leaves<span class="menu-arrow"></span></a>
 								<ul>
-									<li><a href="/Controllers/EmployeeLeaveApply.aspx">Apply Leave</a></li>
-									<li><a href="/Controllers/EmployeeViewMyLeaveRequests.aspx">Leave Details</a></li>
+									<li><a href="<%: ResolveUrl("~/EmployeeLeaveApply.aspx") %>">Apply Leave</a></li>
+									<li><a href="<%: ResolveUrl("~/EmployeeViewMyLeaveRequests.aspx") %>">Leave Details</a></li>
 								</ul>
 							</li>
-							<li><a href="/Controllers/AttendanceEmployee.aspx">Attendance (Employee)</a></li>
-							<li><a href="/Controllers/EmployeeTimeSheet.aspx">Timesheet</a></li>
+							<li><a href="<%: ResolveUrl("~/AttendanceEmployee.aspx") %>">Attendance (Employee)</a></li>
+							<li><a href="<%: ResolveUrl("~/EmployeeTimeSheet.aspx") %>">Timesheet</a></li>
 						</ul>
 					</li>
 
@@ -290,7 +290,7 @@
 							<span class="menu-arrow"></span>
 						</a>
 						<ul>
-							<li><a href="/Controllers/EmployeePayslip.aspx">Payslip</a></li>
+							<li><a href="<%: ResolveUrl("~/EmployeePayslip.aspx") %>">Payslip</a></li>
 						</ul>
 					</li>
 

@@ -230,9 +230,9 @@
                                             <td>
                                                 <div class="ts-emp-wrap">
                                                     <img src='<%# string.IsNullOrWhiteSpace(Convert.ToString(Eval("EmployeeImage"))) || Convert.ToString(Eval("EmployeeImage")).Contains("avatar-01.jpg")
-                                                        ? ResolveUrl("~/assets/img/profiles/avatar-01.jpg")
+                                                        ? ResolveUrl("~/assets/varun/img/profiles/avatar-01.jpg")
                                                         : ResolveUrl("~/Content/uploads/" + System.IO.Path.GetFileName(Convert.ToString(Eval("EmployeeImage")))) %>'
-                                                         onerror="this.onerror=null;this.src='<%= ResolveUrl("~/assets/img/profiles/avatar-01.jpg") %>';"
+                                                         onerror="this.onerror=null;this.src='<%= ResolveUrl("~/assets/varun/img/profiles/avatar-01.jpg") %>';"
                                                          alt="User Image"
                                                          class="ts-emp-avatar" />
                                                     <span class="fw-medium text-dark"><%# Eval("EmployeeName") %></span>
@@ -420,7 +420,7 @@
             }
 
             if (typeof window.jQuery === "undefined") {
-                loadScript('<%= ResolveUrl("~/assets/js/jquery-3.7.1.min.js") %>', ensureDataTables);
+                loadScript('<%= ResolveUrl("~/assets/varun/js/jquery-3.7.1.min.js") %>', ensureDataTables);
             } else {
                 ensureDataTables();
             }

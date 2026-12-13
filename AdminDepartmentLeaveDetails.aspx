@@ -305,7 +305,7 @@
             }
 
             if (typeof window.jQuery === "undefined") {
-                loadScript('<%= ResolveUrl("~/assets/js/jquery-3.7.1.min.js") %>', ensureDataTables);
+                loadScript('<%= ResolveUrl("~/assets/varun/js/jquery-3.7.1.min.js") %>', ensureDataTables);
             } else {
                 ensureDataTables();
             }

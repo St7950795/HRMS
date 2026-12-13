@@ -339,7 +339,7 @@
                                             <a href="javascript:void(0);" class="emp-avatar-wrap">
                                                 <img
                                                     src='<%# GetEmployeeImageUrl(Eval("EmployeeImage")) %>'
-                                                    data-fallback-src='<%# ResolveUrl("~/assets/img/users/user-32.jpg") %>'
+                                                    data-fallback-src='<%# ResolveUrl("~/assets/varun/img/users/user-32.jpg") %>'
                                                     onerror="handleAvatarError(this);"
                                                     alt='<%# Eval("EmployeeName") %>' />
                                                 <span class="emp-avatar-initials"><%# GetEmployeeInitials(Eval("EmployeeName")) %></span>

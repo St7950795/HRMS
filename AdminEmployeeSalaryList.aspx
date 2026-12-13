@@ -190,9 +190,9 @@
                                             <td data-empname='<%# Eval("EmployeeName") %>'>
                                                 <div class="esl-emp-wrap">
                                                     <img src='<%# string.IsNullOrWhiteSpace(Convert.ToString(Eval("ProfilePicture"))) || Convert.ToString(Eval("ProfilePicture")).Contains("avatar-01.jpg")
-                                                        ? ResolveUrl("~/assets/img/profiles/avatar-01.jpg")
+                                                        ? ResolveUrl("~/assets/varun/img/profiles/avatar-01.jpg")
                                                         : ResolveUrl("~/Content/uploads/" + System.IO.Path.GetFileName(Convert.ToString(Eval("ProfilePicture")))) %>'
-                                                         onerror="this.onerror=null;this.src='<%= ResolveUrl("~/assets/img/profiles/avatar-01.jpg") %>';"
+                                                         onerror="this.onerror=null;this.src='<%= ResolveUrl("~/assets/varun/img/profiles/avatar-01.jpg") %>';"
                                                          alt="Profile"
                                                          class="esl-avatar" />
                                                     <span class="fw-medium text-dark"><%# Eval("EmployeeName") %></span>

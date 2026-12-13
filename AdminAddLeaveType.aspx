@@ -280,7 +280,7 @@
 
             if (typeof window.jQuery === "undefined") {
                 var jqScript = document.createElement("script");
-                jqScript.src = '<%= ResolveUrl("~/assets/js/jquery-3.7.1.min.js") %>';
+                jqScript.src = '<%= ResolveUrl("~/assets/varun/js/jquery-3.7.1.min.js") %>';
                 jqScript.onload = loadDataTablesAndInit;
                 document.body.appendChild(jqScript);
             } else {

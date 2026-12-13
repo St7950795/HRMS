@@ -181,7 +181,7 @@ namespace HRMS_Main.Controller
             string img = imageObj == null ? "" : imageObj.ToString().Trim();
             if (string.IsNullOrEmpty(img))
             {
-                return ResolveUrl("~/assets/img/users/user-32.jpg");
+                return ResolveUrl("~/assets/varun/img/users/user-32.jpg");
             }
             if (img.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
                 img.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ||
