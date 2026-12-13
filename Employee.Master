@@ -50,7 +50,6 @@
     <asp:ContentPlaceHolder ID="head" runat="server" />
 </head>
 <body>
-<body>
 	<div id="global-loader">
 		<div class="page-loader"></div>
 	</div>
@@ -91,7 +90,7 @@
 								<span class="input-icon-addon">
 									<i class="ti ti-search"></i>
 								</span>
-								<input type="text" class="form-control" placeholder="Search in Pulse360">
+								<input type="text" class="form-control" placeholder="Search in SmartHR">
 								<span class="input-group-text">
 									<kbd>CTRL + / </kbd>
 								</span>
@@ -271,8 +270,8 @@
 								<span class="menu-arrow"></span>
 							</a>
 							<ul>
-								<li><a >Tickets</a></li>
-								<li><a>Ticket Details</a></li>
+								<li><a href="EmployeeTickets.aspx">Tickets</a></li>
+								<li><a href="EmployeeTicketDetails.aspx">Ticket Details</a></li>
 							</ul>
 						</li>
 
@@ -540,11 +539,10 @@
 								<span class="menu-arrow"></span>
 							</a>
 							<ul>
-								<li><a >Tickets</a></li>
-								<li><a>Ticket Details</a></li>
+								<li><a href="EmployeeTickets.aspx">Tickets</a></li>
+								<li><a href="EmployeeTicketDetails.aspx">Ticket Details</a></li>
 							</ul>
 						</li>
-
 
 </ul>
 				</div>

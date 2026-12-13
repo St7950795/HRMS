@@ -14,7 +14,7 @@ namespace HRMS_Main.Service
     {
         SqlConnection con;
 
-        // Constructor: runs once when the service object is created
+        
         public PromotionService()
         {
             string cs = ConfigurationManager.ConnectionStrings["Pulse360Connection"].ConnectionString;

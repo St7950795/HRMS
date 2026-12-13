@@ -1,6 +1,6 @@
 <Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="packages\Microsoft.TypeScript.MSBuild.7.0.1\build\Microsoft.TypeScript.MSBuild.props" Condition="Exists('packages\Microsoft.TypeScript.MSBuild.7.0.1\build\Microsoft.TypeScript.MSBuild.props')" />
   <Import Project="packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="packages\Microsoft.TypeScript.MSBuild.7.0.1\build\Microsoft.TypeScript.MSBuild.props" Condition="Exists('packages\Microsoft.TypeScript.MSBuild.7.0.1\build\Microsoft.TypeScript.MSBuild.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -44,6 +44,9 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=2.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
@@ -63,14 +66,22 @@
     <Reference Include="System.EnterpriseServices" />
   </ItemGroup>
   <ItemGroup>
-    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
-      <HintPath>packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
-    </Reference>
-  </ItemGroup>
-  <ItemGroup>
+    <Content Include="AddResignation.aspx" />
     <Content Include="admin.aspx" />
+    <Content Include="AdminTicketDetails.aspx" />
+    <Content Include="AdminTickets.aspx" />
     <Content Include="employee.aspx" />
+    <Content Include="EmployeeTicketDetails.aspx" />
+    <Content Include="EmployeeTickets.aspx" />
     <Content Include="manager.aspx" />
+    <Content Include="ManagerTicketDetails.aspx" />
+    <Content Include="ManagerTickets.aspx" />
+    <Content Include="PromotionList.aspx" />
+    <Content Include="ResignationList.aspx" />
+    <Content Include="Sql\Promotion.sql" />
+    <Content Include="Sql\Resignation.sql" />
+    <Content Include="Sql\Termination.sql" />
+    <Content Include="Sql\Tickets_Procedures.sql" />
     <Content Include="template\activity.html" />
     <Content Include="template\add-invoices.html" />
     <Content Include="template\add-language.html" />
@@ -2312,9 +2323,17 @@
     <Content Include="template\users.html" />
     <Content Include="template\video-call.html" />
     <Content Include="template\voice-call.html" />
-    <Content Include="Web.config" />
+    <Content Include="TerminationList.aspx" />
+    <Content Include="AppSettings.config..xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AddResignation.aspx.cs">
+      <DependentUpon>AddResignation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AddResignation.aspx.designer.cs">
+      <DependentUpon>AddResignation.aspx</DependentUpon>
+    </Compile>
     <Compile Include="admin.aspx.cs">
       <DependentUpon>admin.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2329,13 +2348,84 @@
     <Compile Include="Admin.Master.designer.cs">
       <DependentUpon>Admin.Master</DependentUpon>
     </Compile>
+    <Compile Include="AdminTicketDetails.aspx.cs">
+      <DependentUpon>AdminTicketDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminTicketDetails.aspx.designer.cs">
+      <DependentUpon>AdminTicketDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdminTickets.aspx.cs">
+      <DependentUpon>AdminTickets.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminTickets.aspx.designer.cs">
+      <DependentUpon>AdminTickets.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="EmployeeTicketDetails.aspx.cs">
+      <DependentUpon>EmployeeTicketDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EmployeeTicketDetails.aspx.designer.cs">
+      <DependentUpon>EmployeeTicketDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="EmployeeTickets.aspx.cs">
+      <DependentUpon>EmployeeTickets.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EmployeeTickets.aspx.designer.cs">
+      <DependentUpon>EmployeeTickets.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Interface\IPromotionService.cs" />
+    <Compile Include="Interface\IResignationService.cs" />
+    <Compile Include="Interface\ITerminationService.cs" />
+    <Compile Include="Interface\ITicketService.cs" />
+    <Compile Include="ManagerTicketDetails.aspx.cs">
+      <DependentUpon>ManagerTicketDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ManagerTicketDetails.aspx.designer.cs">
+      <DependentUpon>ManagerTicketDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ManagerTickets.aspx.cs">
+      <DependentUpon>ManagerTickets.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ManagerTickets.aspx.designer.cs">
+      <DependentUpon>ManagerTickets.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Promotion.cs" />
+    <Compile Include="Models\Resignation.cs" />
+    <Compile Include="Models\Termination.cs" />
+    <Compile Include="Models\Ticket.cs" />
+    <Compile Include="PromotionList.aspx.cs">
+      <DependentUpon>PromotionList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PromotionList.aspx.designer.cs">
+      <DependentUpon>PromotionList.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ResignationList.aspx.cs">
+      <DependentUpon>ResignationList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ResignationList.aspx.designer.cs">
+      <DependentUpon>ResignationList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Service\PromotionService.cs" />
+    <Compile Include="Service\ResignationService.cs" />
+    <Compile Include="Service\TerminationService.cs" />
+    <Compile Include="Service\TicketService.cs" />
+    <Compile Include="TerminationList.aspx.cs">
+      <DependentUpon>TerminationList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TerminationList.aspx.designer.cs">
+      <DependentUpon>TerminationList.aspx</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Admin.Master" />
-    <Content Include="Manager.Master" />
-    <Content Include="Employee.Master" />
-    <None Include="packages.config" />
     <Content Include="template\assets\css\bootstrap.min.css.map" />
     <Content Include="template\assets\css\bootstrap.rtl.min.css.map" />
     <Content Include="template\assets\css\style.css.map" />
@@ -11915,6 +12005,12 @@
     <Content Include="template\assets\scss\vendors\_datatables.scss" />
     <Content Include="template\assets\scss\vendors\_rangepicker-plugin.scss" />
     <Content Include="template\assets\scss\vendors\_select2.scss" />
+    <Content Include="Admin.Master" />
+    <Content Include="Employee.Master" />
+    <Content Include="Manager.Master" />
+    <None Include="packages.config" />
+    <Content Include="README.md" />
+    <Content Include="Web.config" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -12011,6 +12107,9 @@
   <ItemGroup>
     <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Content\uploads\" />
+  </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
@@ -12047,9 +12146,11 @@
     <PropertyGroup>
       <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
     </PropertyGroup>
-    <Error Condition="!Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
     <Error Condition="!Exists('packages\Microsoft.TypeScript.MSBuild.7.0.1\build\Microsoft.TypeScript.MSBuild.props')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.TypeScript.MSBuild.7.0.1\build\Microsoft.TypeScript.MSBuild.props'))" />
     <Error Condition="!Exists('packages\Microsoft.TypeScript.MSBuild.7.0.1\build\Microsoft.TypeScript.MSBuild.targets')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.TypeScript.MSBuild.7.0.1\build\Microsoft.TypeScript.MSBuild.targets'))" />
+    <Error Condition="!Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.BinFix.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.BinFix.targets')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.BinFix.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.BinFix.targets'))" />
+    <Error Condition="!Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
   </Target>
   <Import Project="packages\Microsoft.TypeScript.MSBuild.7.0.1\build\Microsoft.TypeScript.MSBuild.targets" Condition="Exists('packages\Microsoft.TypeScript.MSBuild.7.0.1\build\Microsoft.TypeScript.MSBuild.targets')" />
+  <Import Project="packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.BinFix.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.BinFix.targets" Condition="Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.BinFix.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.BinFix.targets')" />
 </Project>

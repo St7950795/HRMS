@@ -50,7 +50,6 @@
     <asp:ContentPlaceHolder ID="head" runat="server" />
 </head>
 <body>
-<body>
 	<div id="global-loader">
 		<div class="page-loader"></div>
 	</div>
@@ -91,7 +90,7 @@
 								<span class="input-icon-addon">
 									<i class="ti ti-search"></i>
 								</span>
-								<input type="text" class="form-control" placeholder="Search in Pulse360">
+								<input type="text" class="form-control" placeholder="Search in SmartHR">
 								<span class="input-group-text">
 									<kbd>CTRL + / </kbd>
 								</span>
@@ -402,9 +401,9 @@
 														<li><a href="html/template/training-type.html">Training Type</a></li>
 													</ul>
 												</li>
-												<li><a href="html/template/promotion.html"><span>Promotion</span></a></li>
-												<li><a href="html/template/resignation.html"><span>Resignation</span></a></li>
-												<li><a href="html/template/termination.html"><span>Termination</span></a></li>
+												<li><a href="javascript:void(0);"><span><i class="ti ti-speakerphone"></i>Promotion</span></a></li>
+												<li><a href="javascript:void(0);"><span><i class="ti ti-external-link"></i>Resignation</span></a></li>
+												<li><a href="javascript:void(0);"><span><i class="ti ti-circle-x"></i>Termination</span></a></li>
 											</ul>
 										</li>
 										<li class="submenu">
@@ -1367,9 +1366,9 @@
 									</ul>
 								</li>
 
-								<li ><a href="html/template/promotion.html"><span><i class="ti ti-speakerphone"></i>Promotion</span></a></li>
-								<li><a href="html/template/resignation.html"><span><i class="ti ti-external-link"></i>Resignation</span></a></li>
-								<li><a href="html/template/termination.html"><span><i class="ti ti-circle-x"></i>Termination</span></a></li>
+								<li><a href="PromotionList.aspx"><span><i class="ti ti-speakerphone"></i>Promotion</span></a></li>
+								<li><a href="ResignationList.aspx"><span><i class="ti ti-external-link"></i>Resignation</span></a></li>
+								<li><a href="TerminationList.aspx"><span><i class="ti ti-circle-x"></i>Termination</span></a></li>
 
 
 
@@ -1393,8 +1392,8 @@
 								<span class="menu-arrow"></span>
 							</a>
 							<ul>
-								<li><a  href="html/template/tickets.html">Tickets</a></li>
-								<li><a href="html/template/ticket-details.html">Ticket Details</a></li>
+								<li><a href="AdminTickets.aspx">Tickets</a></li>
+								<li><a href="AdminTicketDetails.aspx">Ticket Details</a></li>
 							</ul>
 						</li>
 						<li class="submenu">
@@ -1452,6 +1451,7 @@
 
 	<!-- Select2 JS -->
 	<script src="html/template/assets/plugins/select2/js/select2.min.js"></script>
+	<asp:ContentPlaceHolder ID="scripts" runat="server" />
 
 	<!-- Color Picker JS -->
 	<script src="html/template/assets/plugins/@simonwep/pickr/pickr.es5.min.js"></script>

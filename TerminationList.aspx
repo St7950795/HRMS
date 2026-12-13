@@ -513,7 +513,7 @@ $(window).on('load', function () {
             return days >= 0 && days <= 6;
         }
         if (selectedFilter == 'month') {
-            // the whole previous month
+            
             var lastMonth = new Date(today.getFullYear(), today.getMonth() - 1, 1);
             return rowDate.getMonth() == lastMonth.getMonth() && rowDate.getFullYear() == lastMonth.getFullYear();
         }
