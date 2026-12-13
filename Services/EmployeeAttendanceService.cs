@@ -1,18 +1,15 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using HRMS_Main.IService;
 using HRMS_Main.Model;
+using HRMS_Main.Services;
 
 namespace HRMS_Main.Service
 {
     public class EmployeeAttendanceService : IEmployeeAttendanceService
     {
-        private readonly string cs = ConfigurationManager
-            .ConnectionStrings["dbconn"].ConnectionString;
-
         public EmployeeAttendanceSummaryModel GetEmployeeSummary(int userId)
         {
             EmployeeAttendanceSummaryModel summary = new EmployeeAttendanceSummaryModel
@@ -25,13 +22,11 @@ namespace HRMS_Main.Service
                 TodayStatus = "Not Checked In"
             };
 
-            using (SqlConnection con = new SqlConnection(cs))
-            using (SqlCommand cmd = new SqlCommand("sp_Employee_GetAttendanceSummary", con))
+            using (var con = Database.Open())
+            using (var cmd = Database.Procedure("dbo.sp_Employee_GetAttendanceSummary", con))
             {
-                cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@UserId", userId);
 
-                con.Open();
                 using (SqlDataReader dr = cmd.ExecuteReader())
                 {
                     if (dr.Read())
@@ -112,10 +107,9 @@ namespace HRMS_Main.Service
         {
             List<EmployeeAttendanceModel> list = new List<EmployeeAttendanceModel>();
 
-            using (SqlConnection con = new SqlConnection(cs))
-            using (SqlCommand cmd = new SqlCommand("sp_Employee_GetAttendanceHistory", con))
+            using (var con = Database.Open())
+            using (var cmd = Database.Procedure("dbo.sp_Employee_GetAttendanceHistory", con))
             {
-                cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@UserId", userId);
                 cmd.Parameters.AddWithValue("@StartDate", (object)startDate ?? DBNull.Value);
                 cmd.Parameters.AddWithValue("@EndDate", (object)endDate ?? DBNull.Value);
@@ -132,7 +126,6 @@ namespace HRMS_Main.Service
                 cmd.Parameters.AddWithValue("@PageNumber", 1);
                 cmd.Parameters.AddWithValue("@PageSize", 10000);
 
-                con.Open();
                 using (SqlDataReader dr = cmd.ExecuteReader())
                 {
                     while (dr.Read())
@@ -178,13 +171,11 @@ namespace HRMS_Main.Service
 
         public string CheckIn(int userId)
         {
-            using (SqlConnection con = new SqlConnection(cs))
-            using (SqlCommand cmd = new SqlCommand("sp_Employee_CheckIn", con))
+            using (var con = Database.Open())
+            using (var cmd = Database.Procedure("dbo.sp_Employee_CheckIn", con))
             {
-                cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@UserId", userId);
 
-                con.Open();
                 object result = cmd.ExecuteScalar();
                 return result == null ? "Check-In processed." : result.ToString();
             }
@@ -192,13 +183,11 @@ namespace HRMS_Main.Service
 
         public string CheckOut(int userId)
         {
-            using (SqlConnection con = new SqlConnection(cs))
-            using (SqlCommand cmd = new SqlCommand("sp_Employee_CheckOut", con))
+            using (var con = Database.Open())
+            using (var cmd = Database.Procedure("dbo.sp_Employee_CheckOut", con))
             {
-                cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@UserId", userId);
 
-                con.Open();
                 object result = cmd.ExecuteScalar();
                 return result == null ? "Check-Out processed." : result.ToString();
             }

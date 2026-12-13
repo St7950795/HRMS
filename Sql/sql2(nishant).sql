@@ -1,4 +1,8 @@
-  --For Task..
+-- Install in the working Pulse360 database. Original submissions are in Sql/Submitted/Nishant.
+
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
 
 CREATE OR ALTER PROCEDURE dbo.GetTasks
 AS
@@ -28,12 +32,7 @@ BEGIN
         ORDER BY tb.TaskBoardId DESC
     ) AS latest;
 END;
-
-
-EXEC dbo.GetTasks;
-
-
-
+GO
 
 CREATE OR ALTER PROCEDURE dbo.AllTaks
     @Priority nvarchar(50) = N'All',
@@ -62,10 +61,7 @@ BEGIN
       AND (@DueDate IS NULL OR CAST(p.EndDate AS date) = @DueDate)
     ORDER BY p.ProjectId;
 END;
-  
-  exec dbo.AllTaks
-
-
+GO
 
 CREATE OR ALTER PROCEDURE dbo.AddTask
     @ProjectId  int,
@@ -106,65 +102,6 @@ BEGIN
 
     SELECT CAST(SCOPE_IDENTITY() AS int) AS TaskId;
 END;
-
-exec dbo.AddTask
-    @ProjectId = 15,
-    @Title = N'Test Hospital Task',
-    @Description = N'Check the task creation flow',
-    @Status = N'Pending',
-    @Priority = N'High',
-    @Deadline = '2026-12-31',
-    @FilePath = N'/uploads/test.pdf';
-
-
-
-  select * from Task
-  select * from TaskBoards
-  select * from AllProjects
-
-
-
-
-
-CREATE OR ALTER PROCEDURE dbo.SaveTaskBoardProgress
-    @ProjectId  int,
-    @TaskId     int,
-    @Percentage int,
-    @DueDate    date
-AS
-BEGIN
-    SET NOCOUNT ON;
-
-    IF @Percentage IS NULL OR @Percentage NOT BETWEEN 0 AND 100
-        THROW 50001, 'Percentage must be between 0 and 100.', 1;
-
-    IF @DueDate IS NULL
-        THROW 50002, 'Due date is required.', 1;
-
-    INSERT INTO dbo.TaskBoards (ProjectId, TaskId, Percentage, DueDate)
-    SELECT t.ProjectId, t.TaskId, @Percentage, @DueDate
-    FROM dbo.Task AS t
-    WHERE t.ProjectId = @ProjectId
-      AND t.TaskId = @TaskId;
-
-    IF @@ROWCOUNT = 0
-        THROW 50003, 'The selected task does not belong to the selected project.', 1;
-END;
-
-CREATE OR ALTER PROCEDURE dbo.GetActiveTaskBoardProjects
-AS
-BEGIN
-    SET NOCOUNT ON;
-
-    SELECT ProjectId, ProjectName
-    FROM dbo.AllProjects
-    WHERE Status = 'Active'
-    ORDER BY ProjectName, ProjectId;
-END;
-
-    exec dbo.GetActiveTaskBoardProjects
-
-
 GO
 
 CREATE OR ALTER PROCEDURE dbo.SaveTaskBoardProgress
@@ -191,11 +128,16 @@ BEGIN
     IF @@ROWCOUNT = 0
         THROW 50003, 'The selected task does not belong to the selected project.', 1;
 END;
+GO
 
-SELECT
-    session_id,
-    wait_type,
-    blocking_session_id
-FROM sys.dm_exec_requests
-WHERE database_id = DB_ID(N'Pulse360_FinalDb')
-  AND session_id <> @@SPID;
+CREATE OR ALTER PROCEDURE dbo.GetActiveTaskBoardProjects
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT ProjectId, ProjectName
+    FROM dbo.AllProjects
+    WHERE Status = 'Active'
+    ORDER BY ProjectName, ProjectId;
+END;
+GO

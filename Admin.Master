@@ -213,5 +213,6 @@
 	<!-- Custom JS -->
 	<script src="<%= ResolveUrl("~/html/template/assets/js/todo.js") %>"></script>
 	<script src="<%= ResolveUrl("~/html/template/assets/js/script.js") %>"></script>
+    <asp:ContentPlaceHolder ID="scripts" runat="server" />
 </body>
 </html>

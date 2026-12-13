@@ -168,7 +168,7 @@
                     <nav>
                         <ol class="breadcrumb mb-0">
                             <li class="breadcrumb-item">
-                                <a href="Dashboard.aspx">
+                                <a href="<%: DashboardUrl %>">
                                     <i class="ti ti-smart-home"></i>
                                 </a>
                             </li>
@@ -209,10 +209,10 @@
                         </div>
                     </div>
 
-                    <!-- Report Button -->
+                    <!-- Dashboard attendance -->
                     <div class="mb-2">
-                        <a href="AdminAttendanceReport.aspx" class="btn btn-primary d-flex align-items-center">
-                            <i class="ti ti-file-analytics me-2"></i>Report
+                        <a href="<%: DashboardUrl %>#attendance" class="btn btn-primary d-flex align-items-center">
+                            <i class="ti ti-file-analytics me-2"></i>Dashboard Attendance
                         </a>
                     </div>
 

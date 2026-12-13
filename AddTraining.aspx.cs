@@ -43,8 +43,6 @@ namespace HRMS_Main
                 ShowFmMessage(service.DeleteTraining(id));
                 BindTraining();
             }
-            else if (e.CommandName == "EditTraining")
-                Response.Redirect(ResolveUrl("~/EditTraining.aspx?id=" + id));
         }
     }
 }

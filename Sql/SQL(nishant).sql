@@ -1,6 +1,10 @@
-USE [Pulse360_FinalDb];
+-- Install in the working Pulse360 database. Original submissions are in Sql/Submitted/Nishant.
 
-ALTER PROCEDURE dbo.GetProjectList
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
+CREATE OR ALTER PROCEDURE dbo.GetProjectList
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -20,7 +24,7 @@ BEGIN
         ) AS MemberCount,
         taskCounts.CompletedTasks,
         taskCounts.TotalTasks
-    FROM dbo.AllProjects AS 
+    FROM dbo.AllProjects AS p
     CROSS APPLY
     (
         SELECT
@@ -41,21 +45,6 @@ ORDER BY ProjectId, u.UserId;
 END;
 GO
 
-EXEC dbo.GetProjectList;
-
-    
-
-
-
-EXEC sys.sp_helptext N'dbo.GetProjectList';
-
-EXEC sys.sp_help N'dbo.AllProjects';
-
-EXEC sys.sp_help N'dbo.AllProjects';
-
-
-
---For Adding projects
 CREATE OR ALTER PROCEDURE dbo.AddProject
     @ProjectName  nvarchar(255),
     @ClientName   nvarchar(255),
@@ -141,8 +130,7 @@ BEGIN
         THROW;
     END CATCH;
 END;
-
---ADD project: EMP list Dropdown
+GO
 
 CREATE OR ALTER PROCEDURE dbo.GetProjectTeamOptions
     @ProjectId int = NULL
@@ -160,10 +148,7 @@ BEGIN
        AND pu.ProjectsProjectId = @ProjectId
     ORDER BY u.FirstName, u.LastName, u.UserId;
 END;
-
-
-
---SQL query for Edit and Delete
+GO
 
 CREATE OR ALTER PROCEDURE dbo.GetProjectForEdit
     @ProjectId int
@@ -177,7 +162,6 @@ BEGIN
     WHERE ProjectId = @ProjectId;
 END;
 GO
-
 
 CREATE OR ALTER PROCEDURE dbo.DeleteProject
     @ProjectId int
@@ -207,44 +191,3 @@ BEGIN
     SELECT @@ROWCOUNT;
 END;
 GO
-
-
-EXEC sys.sp_help N'dbo.ProjectsUser';
-
-EXEC sys.sp_help N'dbo.User';
-
-SELECT
-    s.name AS SchemaName,
-    t.name AS TableName,
-    c.name AS ColumnName,
-    TYPE_NAME(c.user_type_id) AS DataType
-FROM sys.tables AS t
-JOIN sys.schemas AS s ON s.schema_id = t.schema_id
-JOIN sys.columns AS c ON c.object_id = t.object_id
-WHERE t.object_id = OBJECT_ID(N'dbo.[User]')
-   OR c.name LIKE '%photo%'
-   OR c.name LIKE '%image%'
-   OR c.name LIKE '%avatar%'
-   OR c.name LIKE '%picture%'
-   OR c.name LIKE '%profile%'
-ORDER BY
-    CASE WHEN t.object_id = OBJECT_ID(N'dbo.[User]') THEN 0 ELSE 1 END,
-    s.name, t.name, c.column_id;
-
-    SELECT pu.UsersUserId, u.FirstName, u.LastName
-FROM dbo.ProjectsUser AS pu
-JOIN dbo.[User] AS u ON u.UserId = pu.UsersUserId
-WHERE pu.ProjectsProjectId = 27;
-
-
-SELECT name
-FROM sys.parameters
-WHERE object_id = OBJECT_ID(N'dbo.AddProject')
-  AND name = N'@TeamMembers';
-
-
-
-
-
-
-

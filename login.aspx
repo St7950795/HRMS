@@ -58,14 +58,6 @@
 					<div class="col-lg-7 col-md-12 col-sm-12">
 						<div class="row justify-content-center align-items-center vh-100 overflow-auto flex-wrap">
 							<div class="col-md-7 mx-auto vh-100">
-								<% if (!string.IsNullOrEmpty(LoginDestination)) { %>
-									<div class="text-center p-4">
-										<a id="dashboardLink" href="<%: LoginDestination %>" class="btn btn-primary">Continue to dashboard</a>
-									</div>
-									<script>
-										window.location.replace(document.getElementById("dashboardLink").href);
-									</script>
-								<% } else { %>
 								<form id="LoginForm" runat="server" action="login.aspx" defaultbutton="SignInButton" class="vh-100">
 <asp:HiddenField ID="LoginToken" runat="server" />
 									<div class="vh-100 d-flex flex-column justify-content-between p-4 pb-0">
@@ -104,9 +96,6 @@
 														<label for="RememberMe" class="form-check-label mt-0">Remember Me</label>
 													</div>
 												</div>
-												<div class="text-end">
-													<a href="template/forgot-password-2.html" class="link-danger">Forgot Password?</a>
-												</div>
 											</div>
 											<div class="mb-3">
 												<asp:Button ID="SignInButton" runat="server" Text="Sign In" CssClass="btn btn-primary w-100" OnClick="SignIn_Click" />
@@ -128,7 +117,6 @@
 										</div>
 									</div>
 								</form>
-								<% } %>
 							</div>
 
 						</div>

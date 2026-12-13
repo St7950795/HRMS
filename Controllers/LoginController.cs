@@ -18,7 +18,6 @@ namespace HRMS_Main.Controllers
         }
 
         public OrganizationBrand Brand { get; private set; }
-        public string LoginDestination { get; private set; }
 
 
         public async Task HandleLogin()
@@ -106,7 +105,7 @@ namespace HRMS_Main.Controllers
             if (account == null) { Message = "The sign-in details don't match an active HRMS account."; return; }
 
             AuthenticatedSession.Create(context, account, rememberMe);
-            LoginDestination = PageUrl(DashboardPage(account.Role));
+            Redirect(PageUrl(DashboardPage(account.Role)));
         }
     }
 }

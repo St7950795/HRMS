@@ -21,7 +21,6 @@ namespace HRMS_Main
             (string.IsNullOrWhiteSpace(controller.Brand?.Logo) ? "template/assets/img/logo.svg" : "login.aspx?organizationLogo=1");
         protected string OrganizationName => ConfigurationManager.AppSettings["LoginOrganizationName"] ?? controller.Brand?.Name ?? "Pulse360";
         protected string LoginError => controller.Message;
-        protected string LoginDestination => controller.LoginDestination;
         protected override void OnInit(EventArgs e)
         {
             controller = new LoginController(Context);

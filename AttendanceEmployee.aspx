@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Employee.Master" AutoEventWireup="true" CodeBehind="AttendanceEmployee.aspx.cs" Inherits="HRMS_Main.Controller.AttendanceEmployee" EnableEventValidation="false" %>
+﻿<%@ Page Title="Employee Attendance" Language="C#" MasterPageFile="~/Employee.Master" AutoEventWireup="true" CodeBehind="AttendanceEmployee.aspx.cs" Inherits="HRMS_Main.Controller.AttendanceEmployee" EnableEventValidation="false" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     Employee Attendance
@@ -10,6 +10,7 @@
         CssClass="d-none" CausesValidation="false" OnClick="SignOut_Click" />
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css" />
     <style>
+        #attendance-sheet { scroll-margin-top: 90px; }
         .emp-att-wrapper {
             width: 100%;
             max-width: 100%;
@@ -464,10 +465,9 @@
             </div>
         </div>
 
-        <!-- Attendance Table Card -->
-        <div class="emp-card">
+        <section id="attendance-sheet" class="emp-card" aria-labelledby="attendance-sheet-heading">
             <div class="p-3 border-bottom d-flex align-items-center justify-content-between flex-wrap gap-3">
-                <h5 class="fw-bold mb-0 text-dark">Employee Attendance</h5>
+                <h3 id="attendance-sheet-heading" class="h5 fw-bold mb-0 text-dark">My Attendance Sheet</h3>
 
                 <div class="emp-filter-bar">
                     <asp:TextBox ID="txtStartDate" runat="server" TextMode="Date" CssClass="emp-filter-control" AutoPostBack="true" OnTextChanged="FilterChanged" ToolTip="Start Date"></asp:TextBox>
@@ -487,8 +487,11 @@
                 </div>
             </div>
 
-            <div class="p-3">
-                <table id="empAttendanceTable" class="display table table-hover mb-0">
+            <div class="p-3 table-responsive">
+                <% if (rptEmployeeAttendance.Items.Count == 0) { %>
+                    <p class="mb-0 text-muted" role="status">No attendance records match the selected filters.</p>
+                <% } else { %>
+                <table id="empAttendanceTable" class="display table table-hover mb-0" aria-labelledby="attendance-sheet-heading">
                     <thead>
                         <tr>
                             <th>Date</th>
@@ -528,8 +531,9 @@
                         </asp:Repeater>
                     </tbody>
                 </table>
+                <% } %>
             </div>
-        </div>
+        </section>
 
     </div>
 
@@ -600,6 +604,7 @@ function initAttEmployeeDataTable() {
 
 function bootAttEmployeePage() {
     var startTable = function () {
+        if (!document.getElementById("empAttendanceTable")) return;
         if (!window.jQuery.fn.DataTable) {
             attLoadScriptDynamic("https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js", initAttEmployeeDataTable);
         } else {

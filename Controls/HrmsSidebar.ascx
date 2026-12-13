@@ -13,6 +13,9 @@
         <nav id="sidebar-menu" class="sidebar-menu" aria-label="Main menu">
             <ul>
                 <li class="menu-title"><span>MAIN MENU</span></li>
+                <% if (page.SidebarRole == "Admin" || page.SidebarRole == "Manager") { %>
+                <li><a href="<%: ResolveUrl(page.SidebarRole == "Admin" ? "~/AdminTickets.aspx" : "~/ManagerTickets.aspx") %>"><i class="ti ti-ticket"></i><span>Tickets</span></a></li>
+                <% } %>
                 <% if (page.SidebarRole == "Admin") { %>
                     <li class="submenu">
 						<a href="javascript:void(0);" >
@@ -31,7 +34,7 @@
 							<span class="menu-arrow"></span>
 						</a>
 						<ul>
-							<li><a href="/departments.aspx">Add Department</a></li>
+							<li><a href="<%: ResolveUrl("~/departments.aspx") %>">Add Department</a></li>
 							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Add Role</a></li>
 							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Add Designation</a></li>
 							<li><a href="<%: dashboard %>#team-members">Employee List</a></li>
@@ -49,7 +52,8 @@
 							<li><a href="<%: ResolveUrl("~/Addevent.aspx") %>">Add  Event</a></li>
 							<li><a href="<%: ResolveUrl("~/Eventtype.aspx") %>">Add Master Event</a></li>
 							<li><a href="<%: ResolveUrl("~/Eventlist.aspx") %>">Event List</a></li>
-                            <li><a href="<%: ResolveUrl("~/Events.aspx") %>">Event Calendar</a></li>
+							<li><a href="<%: ResolveUrl("~/Events.aspx") %>">Event Calendar</a></li>
+							<li><a href="<%: ResolveUrl("~/FmEventCalendar.aspx") %>">Compact Event Calendar</a></li>
 						</ul>
 					</li>
 
@@ -138,16 +142,16 @@
 							</li>
 						</ul>
 					</li>
-							
+
 					<li class="submenu">
 						<a href="javascript:void(0);">
 							<i class="ti ti-box"></i><span>Projects</span>
 							<span class="menu-arrow"></span>
 						</a>
 						<ul>
-							<li><a href="<%: dashboard %>#projects">Project</a></li>
-							<li><a href="<%: dashboard %>#tasks">Task</a></li>
-							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">TaskBoard</a></li>
+							<li><a href="<%: ResolveUrl("~/Projects.aspx") %>">Projects</a></li>
+							<li><a href="<%: ResolveUrl("~/Tasks.aspx") %>">Tasks</a></li>
+							<li><a href="<%: ResolveUrl("~/TaskBoard.aspx") %>">Task Board</a></li>
 						</ul>
 					</li>
 
@@ -158,7 +162,7 @@
 						</a>
 						<ul>
 							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Employee Report</a></li>
-							<li><a href="<%: dashboard %>#attendance">Attendance Report</a></li>
+							<li><a href="<%: ResolveUrl("~/AdminAttendance.aspx") %>">Attendance Report</a></li>
 							<li><a href="<%: dashboard %>#leave">Leave Report</a></li>
 							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">PaySlip Report</a></li>
 							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Project Report</a></li>
@@ -201,9 +205,9 @@
 						</ul>
 					</li>
 
-					<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS"><span><i class="ti ti-speakerphone"></i>Promotion</span></a></li>
-					<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS"><span><i class="ti ti-external-link"></i>Resignation</span></a></li>
-					<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS"><span><i class="ti ti-circle-x"></i>Termination</span></a></li>
+					<li><a href="<%: ResolveUrl("~/PromotionList.aspx") %>"><span><i class="ti ti-speakerphone"></i>Promotion</span></a></li>
+					<li><a href="<%: ResolveUrl("~/ResignationList.aspx") %>"><span><i class="ti ti-external-link"></i>Resignation</span></a></li>
+					<li><a href="<%: ResolveUrl("~/TerminationList.aspx") %>"><span><i class="ti ti-circle-x"></i>Termination</span></a></li>
 
 					<li class="submenu">
 						<a href="javascript:void(0);">
@@ -280,7 +284,7 @@
 									<li><a href="<%: ResolveUrl("~/EmployeeViewMyLeaveRequests.aspx") %>">Leave Details</a></li>
 								</ul>
 							</li>
-							<li><a href="<%: ResolveUrl("~/AttendanceEmployee.aspx") %>">Attendance (Employee)</a></li>
+							<li><a href="<%: ResolveUrl("~/AttendanceEmployee.aspx") %>#attendance-sheet">Attendance (Employee)</a></li>
 							<li><a href="<%: ResolveUrl("~/EmployeeTimeSheet.aspx") %>">Timesheet</a></li>
 						</ul>
 					</li>
@@ -337,17 +341,16 @@
 							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Activities</a></li>
 						</ul>
 					</li>
-                <% } %>
                 <li class="submenu">
 					<a href="javascript:void(0);">
 						<span><i class="ti ti-cash"></i>Tickets</span>
 						<span class="menu-arrow"></span>
 					</a>
 					<ul>
-						<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Tickets</a></li>
-						<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Ticket Details</a></li>
+						<li><a href="<%: ResolveUrl("~/EmployeeTickets.aspx") %>">Tickets</a></li>
 					</ul>
 				</li>
+                <% } %>
                 <% if (page.SignedInProfile != null) { %>
                     <li><button type="button" class="btn btn text-danger" onclick="var b=document.getElementById('DashboardLogout');if(b)b.click();"><i class="ti ti-power"></i> Logout</button></li>
                 <% } %>

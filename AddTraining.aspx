@@ -108,19 +108,16 @@
                 <td><%#: Eval("startDate") %></td>
                 <td><%#: Eval("EndDate") %></td>
                 <td>
-                    <asp:LinkButton ID="btnEdit" runat="server"
-    CommandName="EditTrainer"
-    CommandArgument='<%#: Eval("trainingid") %>'
-    CausesValidation="false"
-    CssClass="btn btn-sm btn-primary">
-    <i class="bi bi-pencil-square"></i>
-</asp:LinkButton>
+                    <a class="btn btn-sm btn-primary" aria-label="Edit training"
+                       href='<%#: ResolveUrl(Eval("trainingid", "~/EditTraining.aspx?id={0}")) %>'>
+                        <i class="bi bi-pencil-square" aria-hidden="true"></i>
+                    </a>
                     <asp:LinkButton ID="btnDelete" runat="server"
-    CommandName="DeleteTrainer"
+    CommandName="DeleteTraining"
     CommandArgument='<%#: Eval("trainingid") %>'
     CausesValidation="false"
     CssClass="btn btn-sm btn-danger"
-    OnClientClick="return confirm('Are you sure you want to delete this trainer?');">
+    OnClientClick="return confirm('Are you sure you want to delete this training?');">
     <i class="bi bi-trash"></i>
 </asp:LinkButton>
                 </td>

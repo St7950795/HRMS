@@ -44,6 +44,95 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="Models\Promotion.cs" />
+    <Compile Include="Models\Resignation.cs" />
+    <Compile Include="Models\Termination.cs" />
+    <Compile Include="Models\Ticket.cs" />
+    <Compile Include="Interfaces\IPromotionService.cs" />
+    <Compile Include="Interfaces\IResignationService.cs" />
+    <Compile Include="Interfaces\ITerminationService.cs" />
+    <Compile Include="Interfaces\ITicketService.cs" />
+    <Compile Include="Services\PromotionService.cs" />
+    <Compile Include="Services\ResignationService.cs" />
+    <Compile Include="Services\TerminationService.cs" />
+    <Compile Include="Services\TicketService.cs" />
+    <Compile Include="Controllers\TicketPage.cs" />
+    <None Include="Sql\Promotion.sql" />
+    <None Include="Sql\Resignation.sql" />
+    <None Include="Sql\Termination.sql" />
+    <None Include="Sql\Tickets_Procedures.sql" />
+    <Content Include="AddResignation.aspx" />
+    <Compile Include="AddResignation.aspx.cs">
+      <DependentUpon>AddResignation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AddResignation.aspx.designer.cs">
+      <DependentUpon>AddResignation.aspx</DependentUpon>
+    </Compile>
+    <Content Include="AdminTicketDetails.aspx" />
+    <Compile Include="AdminTicketDetails.aspx.cs">
+      <DependentUpon>AdminTicketDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdminTicketDetails.aspx.designer.cs">
+      <DependentUpon>AdminTicketDetails.aspx</DependentUpon>
+    </Compile>
+    <Content Include="AdminTickets.aspx" />
+    <Compile Include="AdminTickets.aspx.cs">
+      <DependentUpon>AdminTickets.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdminTickets.aspx.designer.cs">
+      <DependentUpon>AdminTickets.aspx</DependentUpon>
+    </Compile>
+    <Content Include="EmployeeTicketDetails.aspx" />
+    <Compile Include="EmployeeTicketDetails.aspx.cs">
+      <DependentUpon>EmployeeTicketDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="EmployeeTicketDetails.aspx.designer.cs">
+      <DependentUpon>EmployeeTicketDetails.aspx</DependentUpon>
+    </Compile>
+    <Content Include="EmployeeTickets.aspx" />
+    <Compile Include="EmployeeTickets.aspx.cs">
+      <DependentUpon>EmployeeTickets.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="EmployeeTickets.aspx.designer.cs">
+      <DependentUpon>EmployeeTickets.aspx</DependentUpon>
+    </Compile>
+    <Content Include="ManagerTicketDetails.aspx" />
+    <Compile Include="ManagerTicketDetails.aspx.cs">
+      <DependentUpon>ManagerTicketDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ManagerTicketDetails.aspx.designer.cs">
+      <DependentUpon>ManagerTicketDetails.aspx</DependentUpon>
+    </Compile>
+    <Content Include="ManagerTickets.aspx" />
+    <Compile Include="ManagerTickets.aspx.cs">
+      <DependentUpon>ManagerTickets.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ManagerTickets.aspx.designer.cs">
+      <DependentUpon>ManagerTickets.aspx</DependentUpon>
+    </Compile>
+    <Content Include="PromotionList.aspx" />
+    <Compile Include="PromotionList.aspx.cs">
+      <DependentUpon>PromotionList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PromotionList.aspx.designer.cs">
+      <DependentUpon>PromotionList.aspx</DependentUpon>
+    </Compile>
+    <Content Include="ResignationList.aspx" />
+    <Compile Include="ResignationList.aspx.cs">
+      <DependentUpon>ResignationList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ResignationList.aspx.designer.cs">
+      <DependentUpon>ResignationList.aspx</DependentUpon>
+    </Compile>
+    <Content Include="TerminationList.aspx" />
+    <Compile Include="TerminationList.aspx.cs">
+      <DependentUpon>TerminationList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TerminationList.aspx.designer.cs">
+      <DependentUpon>TerminationList.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
     <Compile Include="Models\AddEvent.cs" />
     <Compile Include="Models\AddEventtype.cs" />
     <Compile Include="Models\AdminFileUpload.cs" />
@@ -390,6 +479,9 @@
     <Content Include="login.aspx" />
     <None Include="Sql\HrmsProcedures.sql" />
     <None Include="Sql\HashLegacyPasswords.ps1" />
+    <None Include="Sql\SQL(nishant).sql" />
+    <None Include="Sql\sql2(nishant).sql" />
+    <None Include="Sql\VarunModules.sql" />
     <Content Include="employee.aspx" />
     <Content Include="manager.aspx" />
     <Content Include="ProjectGrid.aspx" />

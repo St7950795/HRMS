@@ -96,7 +96,7 @@
                     <nav>
                         <ol class="breadcrumb mb-0">
                             <li class="breadcrumb-item">
-                                <a href="Dashboard.aspx">
+                                <a href="<%: DashboardUrl %>">
                                     <i class="ti ti-smart-home"></i>
                                 </a>
                             </li>

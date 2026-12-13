@@ -48,6 +48,36 @@ sqlcmd -b -S '(localdb)\MSSQLLocalDB' -E -d Pulse360_FinalDb -i .\Sql\MaithaliMo
 
 Admins can manage events, trainers, training, and admin documents from the sidebar. Employees can check the event calendar and manage their own documents. Give the application identity write access to **App_Data** for local file uploads.
 
+## Tickets and personnel records
+
+Install the following scripts in the working Pulse360 database configured by **HrmsConnectionString**. The ticket script adds workflow columns to the restored **Tickets** table and preserves existing records.
+
+~~~powershell
+$server = '(localdb)\MSSQLLocalDB'
+$database = 'Pulse360_FinalDb'
+foreach ($script in 'Tickets_Procedures.sql', 'Promotion.sql', 'Resignation.sql', 'Termination.sql') {
+    sqlcmd -b -S $server -E -d $database -i (Join-Path .\Sql $script)
+    if ($LASTEXITCODE -ne 0) { throw "Failed to install $script." }
+}
+~~~
+
+Admins can manage tickets, promotions, resignations, and terminations in the sidebar. Managers see tickets in their department according to ticket visibility. Employees see tickets they raised or were assigned. Attachments are stored under **App_Data** and served through the protected ticket page. Optional personnel notifications require **HRMS_SMTP_EMAIL** and **HRMS_SMTP_PASSWORD** in the IIS process environment.
+
+## Projects, tasks, attendance, leave, and payroll
+
+Install Nishant’s project and task procedures and Varun’s attendance, leave, timesheet, and payroll procedures in the working Pulse360 database.
+
+~~~powershell
+$server = '(localdb)\MSSQLLocalDB'
+$database = 'Pulse360_FinalDb'
+foreach ($script in 'SQL(nishant).sql', 'sql2(nishant).sql', 'VarunModules.sql') {
+    sqlcmd -b -S $server -E -d $database -i (Join-Path .\Sql $script)
+    if ($LASTEXITCODE -ne 0) { throw "Failed to install $script." }
+}
+~~~
+
+**Sql/Submitted** contains the original teammate submissions for reference. Use the installers in **Sql** for setup. They resolve duplicate definitions and omit sample commands that would change data.
+
 ## Add a protected Web Forms page
 
 1. In Visual Studio, right-click **HRMS_Main** and choose **Add → New Item → Web Form with Master Page**. Add the page at the project root so existing master assets resolve. Choose the master that matches the intended role.
