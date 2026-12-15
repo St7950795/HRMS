@@ -1,4 +1,4 @@
-<%@ Page Title="Resignation" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="ResignationList.aspx.cs" Inherits="HRMS_Main.ResignationList" %>
+﻿<%@ Page Title="Resignation" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="ResignationList.aspx.cs" Inherits="HRMS_Main.ResignationList" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style>
@@ -207,10 +207,6 @@
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <asp:HiddenField ID="ContentPageToken" runat="server" />
-    <asp:Button ID="DashboardLogout" runat="server" ClientIDMode="Static" Text="Sign out"
-        CssClass="d-none" CausesValidation="false" OnClick="SignOut_Click" />
-    <asp:PlaceHolder ID="FmStatus" runat="server" />
 
     
     <div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3">
@@ -294,24 +290,24 @@
                                 <td>
                                     <div class="d-flex align-items-center">
                                         <span class="avatar avatar-md me-2">
-                                            <img src='<%#: GetImage(Eval("UserId")) %>' class="img-fluid rounded-circle" alt="img" />
+                                            <img src='<%# GetImage(Eval("ProfilePicture")) %>' class="img-fluid rounded-circle" alt="img" />
                                         </span>
-                                        <%#: Eval("EmployeeName") %>
+                                        <%# Eval("EmployeeName") %>
                                     </div>
                                 </td>
-                                <td><%#: Eval("DepartmentName") %></td>
-                                <td><%#: Eval("Reason") %></td>
-                                <td><%#: Eval("NoticeDate", "{0:yyyy-MM-dd}") %></td>
-                                <td><%#: Eval("ResignDate", "{0:yyyy-MM-dd}") %></td>
+                                <td><%# Eval("DepartmentName") %></td>
+                                <td><%# Eval("Reason") %></td>
+                                <td><%# Eval("NoticeDate", "{0:yyyy-MM-dd}") %></td>
+                                <td><%# Eval("ResignDate", "{0:yyyy-MM-dd}") %></td>
                                 <td>
                                     <asp:LinkButton ID="btnEdit" runat="server" CssClass="me-2"
                                         CommandName="Edit"
-                                        CommandArgument='<%#: Eval("ResignationId") %>'>
+                                        CommandArgument='<%# Eval("ResignationId") %>'>
                                         <i class="ti ti-edit"></i>
                                     </asp:LinkButton>
                                     <asp:LinkButton ID="btnDelete" runat="server"
                                         CommandName="Delete"
-                                        CommandArgument='<%#: Eval("ResignationId") %>'
+                                        CommandArgument='<%# Eval("ResignationId") %>'
                                         OnClientClick="return confirm('Are you sure you want to delete this resignation?');">
                                         <i class="ti ti-trash"></i>
                                     </asp:LinkButton>

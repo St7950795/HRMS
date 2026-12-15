@@ -13,7 +13,8 @@ namespace HRMS_Main.Controllers
     public abstract class TicketPage : FmPage
     {
         private ITicketService tickets;
-        protected ITicketService Tickets => tickets ?? (tickets = new TicketService(SignedInProfile.Id));
+        //protected ITicketService Tickets => tickets ?? (tickets = new TicketService(SignedInProfile.Id));
+        protected ITicketService Tickets => tickets ?? (tickets = new TicketService());
 
         protected int TicketId
         {

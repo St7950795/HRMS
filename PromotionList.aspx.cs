@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data;
 using System.Web.UI.WebControls;
 using HRMS_Main.Interface;
@@ -7,12 +7,13 @@ using HRMS_Main.Service;
 
 namespace HRMS_Main
 {
-    public partial class PromotionList : HRMS_Main.Controllers.FmPage
+    public partial class PromotionList : HRMS_Main.Controllers.DashboardPage
     {
         protected override string RequiredRole => "Admin";
         IPromotionService service = new PromotionService();
 
         protected void Page_Load(object sender, EventArgs e)
+
         {
             if (!IsPostBack)
             {
@@ -104,33 +105,40 @@ namespace HRMS_Main
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
             Promotion p = new Promotion();
-            if (!int.TryParse(ddlEmployee.SelectedValue, out int userId) ||
-                !TryFmDate(txtDate.Text, out DateTime date) || ddlDesignationTo.SelectedValue.Length == 0)
-            {
-                ShowFmMessage("Select an employee and designation, and enter a valid promotion date.");
-                return;
-            }
-            p.UserId = userId;
+            p.UserId = int.Parse(ddlEmployee.SelectedValue);
             p.DesignationFrom = ddlDesignationFrom.SelectedValue;
             p.DesignationTo = ddlDesignationTo.SelectedValue;
-            p.PromotionDate = date;
+            p.PromotionDate = DateTime.Parse(txtDate.Text);
 
             if (hfPromotionId.Value == "")
             {
                 
-                try { service.AddPromotion(p); }
-                catch (System.Data.SqlClient.SqlException ex) when (ex.Number == 51003)
-                {
-                    ShowFmMessage("Select a designation in the employee’s department.");
-                    return;
-                }
+                service.AddPromotion(p);
 
       
-                if (p.PromotionDate.Date == DateTime.Today)
+                DataTable dt = service.GetTodaysPromotions();
+
+                foreach (DataRow row in dt.Rows)
                 {
-                    string email = service.GetEmployeeEmail(p.UserId);
-                    if (!string.IsNullOrWhiteSpace(email))
-                        service.SendPromotionEmail(email, ddlEmployee.SelectedItem.Text, p.DesignationTo, p.PromotionDate);
+                    int userId = int.Parse(row["UserID"].ToString());
+
+                    string employeeName = row["EmployeeName"].ToString();
+                    string employeeEmail = row["Email"].ToString();
+                    string designationTo = row["DesignationTo"].ToString();
+
+                    DateTime promotionDate = DateTime.Parse(row["Date"].ToString());
+
+                    service.UpdateEmployeeDesignation(userId, designationTo);
+
+                    if (employeeEmail != "")
+                    {
+                        service.SendPromotionEmail(
+                            employeeEmail,
+                            employeeName,
+                            designationTo,
+                            promotionDate
+                        );
+                    }
                 }
 
                 Session["Message"] = "Promotion Added Successfully!!!";
@@ -148,7 +156,16 @@ namespace HRMS_Main
             Response.Redirect("PromotionList.aspx");
         }
 
-        protected string GetImage(object userId) =>
-            ResolveUrl("~/admin.aspx?photo=" + Convert.ToInt32(userId));
+        protected string GetImage(object picture)
+        {
+            if (picture == null || picture == DBNull.Value || picture.ToString() == "")
+            {
+                return "html/template/assets/img/profiles/avatar-02.jpg";
+            }
+            else
+            {
+                return picture.ToString();
+            }
+        }
     }
 }

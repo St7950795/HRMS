@@ -83,6 +83,8 @@ namespace HRMS_Main.Service
                             ? (DateTime?)null
                             : Convert.ToDateTime(dr["CheckInTime"]);
 
+                        summary.LunchInTime = dr["LunchInTime"] as DateTime?;
+                        summary.LunchOutTime = dr["LunchOutTime"] as DateTime?;
                         summary.CheckOutTime = dr["CheckOutTime"] == DBNull.Value
                             ? (DateTime?)null
                             : Convert.ToDateTime(dr["CheckOutTime"]);
@@ -178,6 +180,17 @@ namespace HRMS_Main.Service
 
                 object result = cmd.ExecuteScalar();
                 return result == null ? "Check-In processed." : result.ToString();
+            }
+        }
+
+        public string PunchLunch(int userId, bool lunchOut)
+        {
+            using (var con = Database.Open())
+            using (var cmd = Database.Procedure("dbo.sp_Employee_PunchLunch", con))
+            {
+                cmd.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
+                cmd.Parameters.Add("@LunchOut", SqlDbType.Bit).Value = lunchOut;
+                return (string)cmd.ExecuteScalar();
             }
         }
 

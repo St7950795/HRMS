@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Employee Salary Transaction History" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AdminTransactionHistory.aspx.cs" Inherits="HRMS_Main.Controller.AdminTransactionHistory" %>
+<%@ Page Title="Employee Salary Transaction History" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AdminTransactionHistory.aspx.cs" Inherits="HRMS_Main.Controller.AdminTransactionHistory" %>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <asp:HiddenField ID="ContentPageToken" runat="server" />
@@ -158,9 +158,10 @@
             margin: 0 6px;
         }
     </style>
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/admin-list-layout.css") %>" />
 
-    <div class="page-wrapper">
-        <div class="content">
+    <div class="admin-list-page">
+        <div>
 
             <!-- Page Title + Breadcrumb + Export Dropdown -->
             <div class="d-flex flex-wrap gy-2 justify-content-between align-items-center my-3">
@@ -243,7 +244,7 @@
 
                 <div class="card-body p-3">
                     <div class="table-responsive">
-                        <table class="table" id="transactionHistoryDt">
+                        <table class="table" id="transactionHistoryDt" style="width:100%">
                             <thead class="thead-light">
                                 <tr>
                                     <th>Emp ID</th>
@@ -461,6 +462,7 @@
                 });
 
                 var table = $("#transactionHistoryDt").DataTable({
+                    scrollX: true,
                     pageLength: 10,
                     order: [],
                     language: {

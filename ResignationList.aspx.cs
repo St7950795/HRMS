@@ -1,17 +1,17 @@
-using System;
+﻿using System;
 using System.Web.UI.WebControls;
 using HRMS_Main.Interface;
 using HRMS_Main.Models;
 using HRMS_Main.Service;
-
 namespace HRMS_Main
 {
-    public partial class ResignationList : HRMS_Main.Controllers.FmPage
+    public partial class ResignationList : HRMS_Main.Controllers.DashboardPage
     {
         protected override string RequiredRole => "Admin";
         IResignationService service = new ResignationService();
 
         protected void Page_Load(object sender, EventArgs e)
+
         {
             if (!IsPostBack)
             {
@@ -88,15 +88,7 @@ namespace HRMS_Main
       
         protected void btnSave_Click(object sender, EventArgs e)
         {
-            if (!int.TryParse(ddlEmployee.SelectedValue, out int selectedUserId) ||
-                !TryFmDate(txtNoticeDate.Text, out DateTime notice) ||
-                !TryFmDate(txtResignDate.Text, out DateTime endDate) || endDate < notice ||
-                string.IsNullOrWhiteSpace(txtReason.Text) || txtReason.Text.Length > 500)
-            {
-                ShowFmMessage("Select an employee and enter a reason and valid notice and end dates.");
-                return;
-            }
-            int userId = selectedUserId;
+            int userId = int.Parse(ddlEmployee.SelectedValue);
 
            
             int departmentId = service.GetDepartmentIdByUser(userId);
@@ -110,8 +102,8 @@ namespace HRMS_Main
             r.ResignationId = int.Parse(hfResignationId.Value);
             r.UserId = userId;
             r.DepartmentId = departmentId;
-            r.NoticeDate = notice;
-            r.ResignDate = endDate;
+            r.NoticeDate = DateTime.Parse(txtNoticeDate.Text);
+            r.ResignDate = DateTime.Parse(txtResignDate.Text);
             r.Reason = txtReason.Text;
 
             service.UpdateResignation(r);
@@ -120,7 +112,16 @@ namespace HRMS_Main
             Response.Redirect("ResignationList.aspx");
         }
 
-        protected string GetImage(object userId) =>
-            ResolveUrl("~/admin.aspx?photo=" + Convert.ToInt32(userId));
+        protected string GetImage(object picture)
+        {
+            if (picture.ToString() == "")
+            {
+                return "html/template/assets/img/profiles/avatar-02.jpg";
+            }
+            else
+            {
+                return ResolveUrl("~/" + picture.ToString());
+            }
+        }
     }
 }

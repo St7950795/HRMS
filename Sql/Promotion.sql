@@ -1,98 +1,100 @@
--- Install in the working Pulse360 database after restoring its schema.
+USE Pulse360_FinalDb;
 
-CREATE OR ALTER PROCEDURE dbo.HrmsFs_GetEmployees
-AS
-BEGIN
-    SELECT UserId, FirstName + ' ' + LastName AS FullName
-    FROM dbo.[User]
-END;
-GO
-
-CREATE OR ALTER PROCEDURE dbo.HrmsFs_GetDesignations
-AS
-
-BEGIN
-    SELECT DesignationId, Name
-    FROM dbo.Designations
-END;
-GO
-
-CREATE OR ALTER PROCEDURE dbo.HrmsFs_GetPromotions
+CREATE OR ALTER PROC GetPromotions
 AS
 BEGIN
     SELECT
-        Promotion.PromotionId, Promotion.UserID,
+        Promotion.PromotionId,
         [User].FirstName + ' ' + [User].LastName AS EmployeeName,
         [User].ProfilePicture AS ProfilePicture,
         Promotion.DesignationFrom,
         Promotion.DesignationTo,
         Promotion.Date
-    FROM dbo.Promotion
-    INNER JOIN dbo.[User]
-        ON Promotion.UserID = [User].UserId
-END;
-GO
+    FROM Promotion
+    INNER JOIN [User] ON Promotion.UserID = [User].UserId
+END
 
-CREATE OR ALTER PROCEDURE dbo.HrmsFs_InsertPromotion
-    @UserID int, @DesignationFrom nvarchar(100), @DesignationTo nvarchar(100), @Date datetime2
+
+
+CREATE OR ALTER PROC GetPromotionById
+@PromotionId INT
 AS
 BEGIN
-    SET NOCOUNT ON;
-    SET XACT_ABORT ON;
-    BEGIN TRANSACTION;
-
-    INSERT dbo.Promotion(UserID, DesignationFrom, DesignationTo, [Date])
-    VALUES (@UserID, @DesignationFrom, @DesignationTo, @Date);
-
-    IF CONVERT(date, @Date) = CONVERT(date, SYSDATETIME())
-    BEGIN
-        UPDATE u SET DesignationtId = d.DesignationId
-        FROM dbo.[User] u
-        CROSS APPLY
-        (
-            SELECT MIN(DesignationId) AS DesignationId
-            FROM dbo.Designations
-            WHERE DepartmentId = u.DepartmentId AND Name = @DesignationTo
-            HAVING COUNT(*) = 1
-        ) d
-        WHERE u.UserId = @UserID;
-        IF @@ROWCOUNT = 0
-            THROW 51003, 'Select a designation in the employee department.', 1;
-    END
-
-    COMMIT TRANSACTION;
-END;
-GO
-
-CREATE OR ALTER PROCEDURE dbo.HrmsFs_UpdatePromotion
-    @PromotionId INT,
-    @UserID INT,
-    @DesignationFrom NVARCHAR(100),
-    @DesignationTo NVARCHAR(100),
-    @Date DATETIME2
-AS
-BEGIN
-    UPDATE dbo.Promotion
-    SET
-        UserID = @UserID,
-        DesignationFrom = @DesignationFrom,
-        DesignationTo = @DesignationTo,
-        Date = @Date
+    SELECT * FROM Promotion
     WHERE PromotionId = @PromotionId
-END;
-GO
+END
 
-CREATE OR ALTER PROCEDURE dbo.HrmsFs_DeletePromotion
-    @PromotionId INT
+
+CREATE OR ALTER PROC InsertPromotion
+@UserID INT,
+@DesignationFrom NVARCHAR(100),
+@DesignationTo NVARCHAR(100),
+@Date DATETIME2
 AS
 BEGIN
-    DELETE FROM dbo.Promotion
-    WHERE PromotionId = @PromotionId
-END;
-GO
+    INSERT INTO Promotion(UserID, DesignationFrom, DesignationTo, Date)
+    VALUES(@UserID, @DesignationFrom, @DesignationTo, @Date)
+END
 
-CREATE OR ALTER PROCEDURE dbo.HrmsFs_GetPromotionById @PromotionId int
+
+CREATE OR ALTER PROC UpdatePromotion
+@PromotionId INT,
+@UserID INT,
+@DesignationFrom NVARCHAR(100),
+@DesignationTo NVARCHAR(100),
+@Date DATETIME2
 AS
-SELECT PromotionId, UserID, DesignationFrom, DesignationTo, [Date]
-FROM dbo.Promotion WHERE PromotionId = @PromotionId;
+BEGIN
+    UPDATE Promotion SET UserID = @UserID,DesignationFrom = @DesignationFrom,DesignationTo = @DesignationTo,Date = @Date
+    WHERE PromotionId = @PromotionId
+END
+
+
+CREATE OR ALTER PROC DeletePromotion
+@PromotionId INT
+AS
+BEGIN
+    DELETE FROM Promotion
+    WHERE PromotionId = @PromotionId
+END
+
+
+CREATE OR ALTER PROC GetEmployees
+AS
+BEGIN
+    SELECT UserId,FirstName + ' ' + LastName AS FullName
+    FROM [User]
+END
+
+
+
+CREATE OR ALTER PROC GetDesignations
+AS
+BEGIN
+    SELECT DesignationId,Name
+    FROM Designations
+END
+
+
+CREATE OR ALTER PROC GetTodaysPromotions
+AS
+BEGIN
+    SELECT p.UserID,u.FirstName + ' ' + u.LastName AS EmployeeName,u.Email,p.DesignationTo,p.Date
+    FROM Promotion p INNER JOIN [User] u ON p.UserID = u.UserId
+    WHERE CAST(p.Date AS DATE) = CAST(GETDATE() AS DATE);
+END
+
+
+CREATE OR ALTER PROC UpdateEmployeeDesignation
+@UserID INT,
+@DesignationTo NVARCHAR(100)
+AS
+BEGIN
+    UPDATE [User] SET DesignationtId =(
+        SELECT DesignationId
+        FROM Designations
+        WHERE Name = @DesignationTo
+    )
+    WHERE UserId = @UserID;
+END
 GO

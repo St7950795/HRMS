@@ -39,6 +39,57 @@ namespace HRMS_Main.Service
             return list;
         }
 
+        public DataTable GetGeneratedPayslips(int? userId, string month, int year)
+        {
+            var payslips = new DataTable();
+            using (var connection = Database.Open())
+            using (var command = connection.CreateCommand())
+            {
+                command.CommandText = @"
+                    SELECT p.PayslipId, p.UserId, CONCAT(u.FirstName, ' ', u.LastName) AS EmployeeName,
+                           u.Email, d.Name AS DepartmentName, j.Name AS DesignationName,
+                           p.[Month], p.[Year], p.GeneratedOn, s.TotalSalary, s.NetSalary,
+                           earn.Amount AS TotalEarnings, earn.Lines AS Earnings,
+                           ded.Amount AS TotalDeductions, ded.Lines AS Deductions
+                    FROM dbo.Payslips p
+                    JOIN dbo.[User] u ON u.UserId = p.UserId
+                    LEFT JOIN dbo.Departments d ON d.DepartmentId = u.DepartmentId
+                    LEFT JOIN dbo.Designations j ON j.DesignationId = u.DesignationtId
+                    OUTER APPLY (
+                        SELECT TOP (1) es.SalaryId, es.TotalSalary, es.NetSalary
+                        FROM dbo.EmployeeSalaries es
+                        WHERE es.UserId = p.UserId AND es.CreatedDate <= p.GeneratedOn
+                        ORDER BY es.CreatedDate DESC, es.SalaryId DESC
+                    ) s
+                    OUTER APPLY (
+                        SELECT SUM(ee.EarningAmount) AS Amount,
+                               STRING_AGG(CONVERT(nvarchar(max), CONCAT(et.EarningName, ': ', ee.EarningAmount)), CHAR(10)) AS Lines
+                        FROM dbo.EmployeeEarnings ee
+                        JOIN dbo.Earning e ON e.EarningsId = ee.EarningId
+                        JOIN dbo.EarningType et ON et.EarntypeId = e.EarntypeId
+                        WHERE ee.SalaryId = s.SalaryId
+                    ) earn
+                    OUTER APPLY (
+                        SELECT SUM(ed.DeductionAmount) AS Amount,
+                               STRING_AGG(CONVERT(nvarchar(max), CONCAT(dt.DeductionsName, ': ', ed.DeductionAmount)), CHAR(10)) AS Lines
+                        FROM dbo.EmployeeDeductions ed
+                        JOIN dbo.Deduction dd ON dd.DeductionId = ed.DeductionId
+                        JOIN dbo.DeductionType dt ON dt.DeductionTypeId = dd.DeductionTypeId
+                        WHERE ed.SalaryId = s.SalaryId
+                    ) ded
+                    WHERE p.[Month] = @month AND p.[Year] = @year
+                      AND (@userId IS NULL OR p.UserId = @userId)
+                    ORDER BY u.FirstName, u.LastName, p.PayslipId";
+                command.Parameters.Add("@userId", SqlDbType.Int).Value = (object)userId ?? DBNull.Value;
+                command.Parameters.Add("@month", SqlDbType.NVarChar, 30).Value = month;
+                command.Parameters.Add("@year", SqlDbType.Int).Value = year;
+                using (var reader = command.ExecuteReader())
+                    payslips.Load(reader);
+            }
+
+            return payslips;
+        }
+
         private bool HasSalaryRecord(SqlConnection con, int userId)
         {
             using (SqlCommand cmd = new SqlCommand(
@@ -78,7 +129,7 @@ namespace HRMS_Main.Service
             {
                 con.Open();
 
-                if (userId.HasValue && userId.Value > 0)
+                if (userId.HasValue)
                 {
                     if (!HasSalaryRecord(con, userId.Value))
                     {

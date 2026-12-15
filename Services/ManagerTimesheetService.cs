@@ -78,7 +78,7 @@ namespace HRMS_Main.Service
                     obj.EmployeeImage = ReadEmployeeImage(dr);
                     obj.CreatedAt = Convert.ToDateTime(dr["CreatedAt"]);
                     obj.ProjectName = dr["ProjectName"].ToString();
-                    obj.WorkHours = Convert.ToInt32(dr["WorkHours"]);
+                    obj.WorkHours = Convert.ToDecimal(dr["WorkHours"]);
                     obj.Status = dr["Status"].ToString();
                     obj.ProjectId = Convert.ToInt32(dr["ProjectId"]);
                     obj.TotalRecords = Convert.ToInt32(dr["TotalRecords"]);
@@ -228,7 +228,7 @@ namespace HRMS_Main.Service
                     obj.EmployeeImage = ReadEmployeeImage(dr);
                     obj.CreatedAt = Convert.ToDateTime(dr["CreatedAt"]);
                     obj.ProjectName = dr["ProjectName"].ToString();
-                    obj.WorkHours = Convert.ToInt32(dr["WorkHours"]);
+                    obj.WorkHours = Convert.ToDecimal(dr["WorkHours"]);
                     obj.Status = dr["Status"].ToString();
                     obj.ProjectId = Convert.ToInt32(dr["ProjectId"]);
                     obj.TotalRecords = Convert.ToInt32(dr["TotalRecords"]);

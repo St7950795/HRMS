@@ -30,6 +30,13 @@ namespace HRMS_Main
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            var logoutToken = Request.Form["LogoutToken"];
+            if (Request.HttpMethod == "POST" && logoutToken != null)
+            {
+                controller.SignOut(logoutToken);
+                return;
+            }
+
             if (!IsPostBack) LoginToken.Value = controller.Token;
             RememberMe.InputAttributes["class"] = "form-check-input";
             RegisterAsyncTask(new PageAsyncTask(controller.HandleLogin));

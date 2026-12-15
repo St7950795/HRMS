@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Employee Salary List" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AdminEmployeeSalaryList.aspx.cs" Inherits="HRMS_Main.Controller.AdminEmployeeSalaryList" %>
+<%@ Page Title="Employee Salary List" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AdminEmployeeSalaryList.aspx.cs" Inherits="HRMS_Main.Controller.AdminEmployeeSalaryList" %>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <asp:HiddenField ID="ContentPageToken" runat="server" />
@@ -108,9 +108,10 @@
             margin: 0 6px;
         }
     </style>
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/admin-list-layout.css") %>" />
 
-    <div class="page-wrapper">
-        <div class="content">
+    <div class="admin-list-page">
+        <div>
 
             <!-- Top Action Button -->
             <div class="d-flex flex-wrap gy-2 justify-content-between align-items-center my-3">
@@ -161,7 +162,7 @@
 
                 <div class="card-body p-3">
                     <div class="table-responsive">
-                        <table class="table" id="employeeSalaryDt">
+                        <table class="table" id="employeeSalaryDt" style="width:100%">
                             <thead class="thead-light">
                                 <tr>
                                     <th style="width: 36px;">
@@ -173,7 +174,7 @@
                                     <th>Phone</th>
                                     <th>Joining Date</th>
                                     <th>Salary</th>
-                                    <th>GeneratePayslip PDF</th>
+                                    <th>Payslip PDF</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
@@ -209,7 +210,7 @@
                                                     CssClass="esl-pdf-btn"
                                                     CommandName="SinglePayslip"
                                                     CommandArgument='<%# Eval("UserId") %>'>
-                                                    GeneratePayslip PDF
+                                                    Payslip PDF
                                                 </asp:LinkButton>
                                             </td>
                                             <td>
@@ -339,6 +340,7 @@ window.addEventListener("load", function () {
         });
 
         var table = $("#employeeSalaryDt").DataTable({
+                    scrollX: true,
             pageLength: 10,
             order: [],
             columnDefs: [

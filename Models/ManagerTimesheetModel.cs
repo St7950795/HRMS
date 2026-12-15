@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace HRMS_Main.Model
 {
@@ -10,7 +10,7 @@ namespace HRMS_Main.Model
         public string EmployeeImage { get; set; }
         public DateTime CreatedAt { get; set; }
         public string ProjectName { get; set; }
-        public int WorkHours { get; set; }
+        public decimal WorkHours { get; set; }
         public string Status { get; set; }
         public int ProjectId { get; set; }
         public int TotalRecords { get; set; }

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Web.UI.WebControls;
@@ -8,25 +8,60 @@ using HRMS_Main.Service;
 
 namespace HRMS_Main
 {
-    public partial class EmployeeTickets : HRMS_Main.Controllers.TicketPage
+    public partial class EmployeeTickets : HRMS_Main.Controllers.DashboardPage
     {
         protected override string RequiredRole => "Employee";
 
+        ITicketService ticketService = new TicketService();
+
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (IsPostBack) return;
-            ddlView.SelectedValue = Request.QueryString["view"] == "Assigned" ? "Assigned" : "Raised";
-            LoadTickets();
-            if (Session["TicketMessage"] is string message)
+            if (!IsPostBack)
             {
-                Session.Remove("TicketMessage");
-                ShowFmMessage(message);
+                LoadEmployees();
+
+                
+                if (Request.QueryString["emp"] != null)
+                {
+                    ddlEmployee.SelectedValue = Request.QueryString["emp"];
+                }
+                if (Request.QueryString["view"] != null)
+                {
+                    ddlView.SelectedValue = Request.QueryString["view"];
+                }
+
+                LoadTickets();
+
+                if (Session["TicketMessage"] != null)
+                {
+                    ShowMessage(Session["TicketMessage"].ToString());
+                    Session["TicketMessage"] = null;
+                }
+            }
+        }
+
+        private void LoadEmployees()
+        {
+            List<TicketEmployee> list = ticketService.GetEmployees();
+
+            ddlEmployee.Items.Clear();
+            foreach (TicketEmployee emp in list)
+            {
+                
+                if (emp.EmployeeName == "admin a")
+                {
+                    continue;
+                }
+                ddlEmployee.Items.Add(new ListItem(emp.EmployeeName, emp.UserId.ToString()));
             }
         }
 
         private void LoadTickets()
         {
-            List<Ticket> list = Tickets.GetTickets(ddlView.SelectedValue);
+            int userId = int.Parse(ddlEmployee.SelectedValue);
+
+           
+            List<Ticket> list = ticketService.GetTickets(ddlView.SelectedValue, userId);
 
             rptTickets.DataSource = list;
             rptTickets.DataBind();
@@ -68,7 +103,7 @@ namespace HRMS_Main
             rptStatus.DataBind();
 
             
-            txtTicketNo.Text = "Assigned on save";
+            txtTicketNo.Text = ticketService.GetNextTicketNo();
         }
 
         protected void ddlEmployee_SelectedIndexChanged(object sender, EventArgs e)
@@ -93,18 +128,53 @@ namespace HRMS_Main
 
         protected void btnSubmitTicket_Click(object sender, EventArgs e)
         {
-            string subject = txtSubject.Text.Trim();
-            string description = txtDescription.Text.Trim();
-            if (subject.Length == 0 || subject.Length > 200 || description.Length == 0)
+            int userId = int.Parse(ddlEmployee.SelectedValue);
+
+            
+            string folder = "";
+            string savedName = "";
+            if (fuAttachment.HasFile)
             {
-                ShowFmMessage("Enter a subject of up to 200 characters and a description.");
-                return;
+                string extension = Path.GetExtension(fuAttachment.FileName).ToLower();
+                string allowed = ".jpg .jpeg .png .pdf .doc .docx .xls .xlsx";
+
+                if (!allowed.Contains(extension))
+                {
+                    ShowMessage("This file type is not allowed");
+                    return;
+                }
+                if (fuAttachment.PostedFile.ContentLength > 5 * 1024 * 1024)
+                {
+                    ShowMessage("The file is bigger than 5 MB");
+                    return;
+                }
+
+                folder = Server.MapPath("~/Content/uploads/tickets/");
+                if (!Directory.Exists(folder))
+                {
+                    Directory.CreateDirectory(folder);
+                }
+                savedName = DateTime.Now.Ticks.ToString() + "_" + Path.GetFileName(fuAttachment.FileName);
             }
-            var ticket = new Ticket { Subject = subject, Description = description, Priority = ddlPriority.SelectedValue, RaisedBy = SignedInProfile.Id };
-            int newTicketId = 0;
-            if (!SaveTicketAction(fuAttachment, attachment => newTicketId = Tickets.InsertTicket(ticket, attachment))) return;
-            Session["TicketMessage"] = "Ticket TKT-" + (10000 + newTicketId) + " raised.";
-            Response.Redirect(ResolveUrl("~/EmployeeTickets.aspx?view=Raised"));
+
+            Ticket t = new Ticket();
+            t.Subject = txtSubject.Text.Trim();
+            t.Description = txtDescription.Text.Trim();
+            t.Priority = ddlPriority.SelectedValue;
+            t.RaisedBy = userId;
+
+            
+            int newTicketId = ticketService.InsertTicket(t);
+
+            if (fuAttachment.HasFile)
+            {
+                fuAttachment.SaveAs(folder + savedName);
+                ticketService.InsertAttachment(newTicketId, fuAttachment.FileName,
+                    "Content/uploads/tickets/" + savedName, userId);
+            }
+
+            Session["TicketMessage"] = "Ticket TKT-" + (10000 + newTicketId) + " Raised Successfully!!!";
+            Response.Redirect("EmployeeTickets.aspx?emp=" + userId + "&view=Raised");
         }
 
         private void ShowMessage(string message)

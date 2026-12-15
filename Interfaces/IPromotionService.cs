@@ -1,4 +1,4 @@
-using HRMS_Main.Models;
+﻿using HRMS_Main.Models;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -18,6 +18,8 @@ namespace HRMS_Main.Interface
 
         DataTable GetEmployees();
         DataTable GetDesignations();
+        DataTable GetTodaysPromotions();
+        void UpdateEmployeeDesignation(int userId, string designationTo);
         string GetEmployeeEmail(int userId);
         void SendPromotionEmail(string employeeEmail, string employeeName, string designation, DateTime promotionDate);
 

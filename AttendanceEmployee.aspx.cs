@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -71,15 +71,18 @@ namespace HRMS_Main.Controller
                 : "-";
             lblModalStatus.Text = summary.TodayStatus;
 
-            if (summary.CheckInTime.HasValue && !summary.CheckOutTime.HasValue)
+            btnPunchAction.Enabled = !summary.CheckOutTime.HasValue;
+
+            if (summary.IsCheckedIn)
             {
                 lblPunchStatusText.Text = "Punch In at " + summary.CheckInTime.Value.ToString("hh:mm tt");
-                btnPunchAction.Text = "Punch Out";
+                btnPunchAction.Text = summary.LunchOutTime.HasValue ? "Check Out" :
+                    summary.IsAtLunch ? "Lunch Out" : "Lunch In";
             }
             else if (summary.CheckInTime.HasValue && summary.CheckOutTime.HasValue)
             {
                 lblPunchStatusText.Text = "Punch Out at " + summary.CheckOutTime.Value.ToString("hh:mm tt");
-                btnPunchAction.Text = "Check-In";
+                btnPunchAction.Text = "Checked Out";
             }
             else
             {
@@ -113,13 +116,26 @@ namespace HRMS_Main.Controller
         protected void btnPunchAction_Click(object sender, EventArgs e)
         {
             int userId = GetCurrentUserId();
-            EmployeeAttendanceSummaryModel summary = _attendanceService.GetEmployeeSummary(userId);
+            string message;
+            switch (btnPunchAction.Text)
+            {
+                case "Check-In":
+                    message = _attendanceService.CheckIn(userId);
+                    break;
+                case "Lunch In":
+                    message = _attendanceService.PunchLunch(userId, false);
+                    break;
+                case "Lunch Out":
+                    message = _attendanceService.PunchLunch(userId, true);
+                    break;
+                case "Check Out":
+                    message = _attendanceService.CheckOut(userId);
+                    break;
+                default:
+                    return;
+            }
 
-            string msg = (summary.CheckInTime.HasValue && !summary.CheckOutTime.HasValue)
-                ? _attendanceService.CheckOut(userId)
-                : _attendanceService.CheckIn(userId);
-
-            ShowAlert(msg, "alert-success");
+            ShowAlert(message, "alert-success");
             lblCurrentDateTime.Text = DateTime.Now.ToString("hh:mm tt, dd MMM yyyy");
             BindAll();
         }

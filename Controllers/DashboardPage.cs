@@ -12,6 +12,7 @@ namespace HRMS_Main.Controllers
         protected virtual string RequiredRole => null;
         protected int? SignedInDepartmentId => Controller?.SignedInDepartmentId;
         private Profile contentProfile;
+        public string LogoutToken => Controller.Token;
         public Profile SignedInProfile => Dashboard?.Profile ?? contentProfile;
         public bool IsAdmin => SidebarRole == "Admin";
         public string SidebarRole => Dashboard?.Account.Role ?? (contentProfile != null ? RequiredRole : "Employee");

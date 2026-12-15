@@ -6,9 +6,10 @@ using HRMS_Main.Service;
 
 namespace HRMS_Main
 {
-    public partial class ManagerTickets : HRMS_Main.Controllers.TicketPage
+    public partial class ManagerTickets : HRMS_Main.Controllers.DashboardPage
     {
         protected override string RequiredRole => "Manager";
+        ITicketService ticketService = new TicketService();
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -21,7 +22,7 @@ namespace HRMS_Main
        
         private void LoadTickets()
         {
-            List<Ticket> all = Tickets.GetTickets("All");
+            List<Ticket> all = ticketService.GetTickets("All", 0);
             List<Ticket> show = new List<Ticket>();
 
             foreach (Ticket t in all)

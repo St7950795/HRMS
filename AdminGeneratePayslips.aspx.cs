@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Web.UI.WebControls;
 using HRMS_Main.IService;
 using HRMS_Main.Service;
@@ -9,6 +9,10 @@ namespace HRMS_Main.Controller
     {
         protected override string RequiredRole => "Admin";
 
+        protected Panel pnlGeneratedPayslips;
+        protected Repeater rptGeneratedPayslips;
+        protected PlaceHolder phNoGeneratedPayslips;
+
         IAdminGeneratePayslipService payslipService = new AdminGeneratePayslipService();
 
         protected void Page_Load(object sender, EventArgs e)
@@ -18,7 +22,7 @@ namespace HRMS_Main.Controller
             if (!IsPostBack)
             {
                 BindEmployees();
-                txtYear.Text = "2026";
+                txtYear.Text = DateTime.Today.Year.ToString();
             }
         }
 
@@ -65,6 +69,12 @@ namespace HRMS_Main.Controller
 
             string msg = payslipService.GeneratePayslips(targetUserId, ddlMonth.SelectedValue, year);
             ShowMessage(msg);
+
+            var payslips = payslipService.GetGeneratedPayslips(targetUserId, ddlMonth.SelectedValue, year);
+            rptGeneratedPayslips.DataSource = payslips;
+            rptGeneratedPayslips.DataBind();
+            pnlGeneratedPayslips.Visible = true;
+            phNoGeneratedPayslips.Visible = payslips.Rows.Count == 0;
         }
     }
 }

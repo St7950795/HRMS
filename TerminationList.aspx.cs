@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Web.UI.WebControls;
 using HRMS_Main.Interface;
@@ -8,12 +8,14 @@ using System.Data;
 
 namespace HRMS_Main
 {
-    public partial class TerminationList : HRMS_Main.Controllers.FmPage
+    public partial class TerminationList : HRMS_Main.Controllers.DashboardPage
     {
         protected override string RequiredRole => "Admin";
         ITerminationService terminationService = new TerminationService();
 
         protected void Page_Load(object sender, EventArgs e)
+
+
         {
             if (!IsPostBack)
             {
@@ -47,25 +49,26 @@ namespace HRMS_Main
         }
 
         
-       protected string GetImage(object userId) =>
-            ResolveUrl("~/admin.aspx?photo=" + Convert.ToInt32(userId));
+       protected string GetImage(object picture)
+{
+    if (picture == null || picture == DBNull.Value || picture.ToString() == "")
+    {
+        return "html/template/assets/img/profiles/avatar-02.jpg";
+    }
+    else
+    {
+        return picture.ToString();
+    }
+}
 
         
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
-            if (!int.TryParse(ddlEmployee.SelectedValue, out int selectedUserId) ||
-                !TryFmDate(txtNoticeDate.Text, out DateTime notice) ||
-                !TryFmDate(txtResignDate.Text, out DateTime endDate) || endDate < notice ||
-                string.IsNullOrWhiteSpace(txtReason.Text) || txtReason.Text.Length > 500)
-            {
-                ShowFmMessage("Select an employee and enter a reason and valid notice and end dates.");
-                return;
-            }
             Termination t = new Termination();
-            t.UserId = selectedUserId;
+            t.UserId = int.Parse(ddlEmployee.SelectedValue);
             t.TerminationType = ddlType.SelectedValue;
-            t.NoticeDate = notice;
-            t.ResignDate = endDate;
+            t.NoticeDate = DateTime.Parse(txtNoticeDate.Text);
+            t.ResignDate = DateTime.Parse(txtResignDate.Text);
             t.Reason = txtReason.Text.Trim();
 
             if (hfTerminationId.Value == "")

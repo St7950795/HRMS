@@ -150,15 +150,6 @@ namespace HRMS_Main.Controllers
             RunDashboardAction(token, account => dashboards.AddDepartment(account, name));
         }
 
-        public void SignOut(string token)
-        {
-            if ((dashboardAccount ?? contentAccount) == null || !ValidForm(token)) return;
-
-            AuthenticatedSession.Clear(context);
-            context.Session.Abandon();
-            Redirect(PageUrl("login.aspx"));
-        }
-
         public void AddProject(string token, string name, string client, string description, string startDate, string endDate)
         {
             RunDashboardAction(token, account =>

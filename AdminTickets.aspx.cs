@@ -7,9 +7,10 @@ using HRMS_Main.Service;
 
 namespace HRMS_Main
 {
-    public partial class AdminTickets : HRMS_Main.Controllers.TicketPage
+    public partial class AdminTickets : HRMS_Main.Controllers.DashboardPage
     {
         protected override string RequiredRole => "Admin";
+        ITicketService ticketService = new TicketService();
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -17,7 +18,7 @@ namespace HRMS_Main
             {
                 LoadTickets();
                 LoadEmployees();
-                txtTicketNo.Text = "Assigned on save";
+                txtTicketNo.Text = ticketService.GetNextTicketNo();
 
                
                 if (Session["TicketMessage"] != null)
@@ -30,7 +31,7 @@ namespace HRMS_Main
 
         private void LoadTickets()
         {
-            List<Ticket> list = Tickets.GetTickets("All");
+            List<Ticket> list = ticketService.GetTickets("All", 0);
 
             rptTickets.DataSource = list;
             rptTickets.DataBind();
@@ -78,7 +79,7 @@ namespace HRMS_Main
 
         private void LoadEmployees()
         {
-            ddlRaisedBy.DataSource = Tickets.GetEmployees();
+            ddlRaisedBy.DataSource = ticketService.GetEmployees();
             ddlRaisedBy.DataTextField = "EmployeeName";
             ddlRaisedBy.DataValueField = "UserId";
             ddlRaisedBy.DataBind();
@@ -86,19 +87,48 @@ namespace HRMS_Main
 
         protected void btnSubmitTicket_Click(object sender, EventArgs e)
         {
-            string subject = txtSubject.Text.Trim();
-            string description = txtDescription.Text.Trim();
-            if (!int.TryParse(ddlRaisedBy.SelectedValue, out int userId) || subject.Length == 0 || subject.Length > 200 ||
-                description.Length == 0)
+            int userId = int.Parse(ddlRaisedBy.SelectedValue);
+
+            Ticket t = new Ticket();
+            t.Subject = txtSubject.Text.Trim();
+            t.Description = txtDescription.Text.Trim();
+            t.Priority = ddlPriority.SelectedValue;
+            t.RaisedBy = userId;
+
+            int newTicketId = ticketService.InsertTicket(t);
+
+            
+            if (fuAttachment.HasFile)
             {
-                ShowFmMessage("Choose a sender and enter a subject of up to 200 characters and a description.");
-                return;
+                string extension = Path.GetExtension(fuAttachment.FileName).ToLower();
+                string allowed = ".jpg .jpeg .png .pdf .doc .docx .xls .xlsx";
+
+                if (!allowed.Contains(extension))
+                {
+                    ShowMessage("Ticket raised, but this file type is not allowed");
+                    return;
+                }
+                if (fuAttachment.PostedFile.ContentLength > 5 * 1024 * 1024)
+                {
+                    ShowMessage("Ticket raised, but the file is bigger than 5 MB");
+                    return;
+                }
+
+                string folder = Server.MapPath("~/Content/uploads/tickets/");
+                if (!Directory.Exists(folder))
+                {
+                    Directory.CreateDirectory(folder);
+                }
+
+                string savedName = DateTime.Now.Ticks.ToString() + "_" + Path.GetFileName(fuAttachment.FileName);
+                fuAttachment.SaveAs(folder + savedName);
+
+                ticketService.InsertAttachment(newTicketId, fuAttachment.FileName,
+                    "Content/uploads/tickets/" + savedName, userId);
             }
-            var ticket = new Ticket { Subject = subject, Description = description, Priority = ddlPriority.SelectedValue, RaisedBy = userId };
-            int newTicketId = 0;
-            if (!SaveTicketAction(fuAttachment, attachment => newTicketId = Tickets.InsertTicket(ticket, attachment))) return;
-            Session["TicketMessage"] = "Ticket TKT-" + (10000 + newTicketId) + " raised.";
-            Response.Redirect(ResolveUrl("~/AdminTickets.aspx"));
+
+            Session["TicketMessage"] = "Ticket TKT-" + (10000 + newTicketId) + " Raised Successfully!!!";
+            Response.Redirect("AdminTickets.aspx");
         }
 
         private void ShowMessage(string message)

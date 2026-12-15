@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Attendance Admin" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AdminAttendance.aspx.cs" Inherits="HRMS_Main.Controller.AdminAttendance" %>
+<%@ Page Title="Attendance Admin" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AdminAttendance.aspx.cs" Inherits="HRMS_Main.Controller.AdminAttendance" %>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <asp:HiddenField ID="ContentPageToken" runat="server" />
@@ -114,6 +114,17 @@
             color: #ffffff;
         }
 
+        .admin-attendance-page,
+        .admin-attendance-page .card-body,
+        #attendanceTable_wrapper {
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        .admin-attendance-page .dataTables_scrollBody {
+            overflow-x: auto;
+        }
+
         #attendanceTable_wrapper .dt-buttons {
             display: none !important;
         }
@@ -158,8 +169,8 @@
     </style>
 
     <!-- Page Wrapper -->
-    <div class="page-wrapper">
-        <div class="content">
+    <div class="admin-attendance-page">
+        <div>
 
             <!-- Breadcrumb -->
             <div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3">
@@ -404,7 +415,7 @@
                     <!-- Attendance Table (Repeater inside DataTable) -->
                     <div class="custom-datatable-filter table-responsive">
 
-                        <table class="table" id="attendanceTable">
+                        <table class="table" id="attendanceTable" style="width:100%">
 
                             <thead class="thead-light">
                                 <tr>
@@ -666,6 +677,7 @@
                 });
 
                 var table = $("#attendanceTable").DataTable({
+                    scrollX: true,
                     pageLength: 10,
                     lengthMenu: [
                         [10, 25, 50, 100, -1],

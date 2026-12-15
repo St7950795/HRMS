@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace HRMS_Main.Model
 {
@@ -33,6 +33,10 @@ namespace HRMS_Main.Model
         public decimal OvertimeHours { get; set; }
         public DateTime? CheckInTime { get; set; }
         public DateTime? CheckOutTime { get; set; }
+        public DateTime? LunchInTime { get; set; }
+        public DateTime? LunchOutTime { get; set; }
+        public bool IsCheckedIn => CheckInTime.HasValue && !CheckOutTime.HasValue;
+        public bool IsAtLunch => LunchInTime.HasValue && !LunchOutTime.HasValue;
         public string TodayStatus { get; set; }
     }
 }

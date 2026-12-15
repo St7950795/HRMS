@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Department Leave Details" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AdminDepartmentLeaveDetails.aspx.cs" Inherits="HRMS_Main.Controller.AdminDepartmentLeaveDetails" %>
+<%@ Page Title="Department Leave Details" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AdminDepartmentLeaveDetails.aspx.cs" Inherits="HRMS_Main.Controller.AdminDepartmentLeaveDetails" %>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <asp:HiddenField ID="ContentPageToken" runat="server" />
@@ -85,9 +85,10 @@
             padding-top: 12px;
         }
     </style>
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/admin-list-layout.css") %>" />
 
-    <div class="page-wrapper">
-        <div class="content">
+    <div class="admin-list-page">
+        <div>
 
             <!-- Breadcrumb and Export -->
             <div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3">
@@ -163,7 +164,7 @@
 
                 <div class="card-body">
                     <div class="custom-datatable-filter table-responsive">
-                        <table class="table" id="leaveTypeTable">
+                        <table class="table" id="leaveTypeTable" style="width:100%">
 
                             <thead class="thead-light">
                                 <tr>
@@ -181,8 +182,8 @@
                                     OnItemDataBound="rptDepartmentLeaves_ItemDataBound">
                                     <ItemTemplate>
                                         <tr>
-                                            <td><%# Eval("DepartmentName") %></td>
-                                            <td><%# Eval("LeaveType") %></td>
+                                            <td><%#: Eval("DepartmentName") %></td>
+                                            <td><%#: Eval("LeaveType") %></td>
                                             <td><%# Eval("LeavesCount") %></td>
                                             <td>
                                                 <asp:Label ID="lblStatus" runat="server"
@@ -233,6 +234,8 @@
                 }
 
                 var table = $("#leaveTypeTable").DataTable({
+                    scrollX: true,
+                    order: [],
                     pageLength: 10,
                     lengthMenu: [
                         [5, 10, 25, -1],

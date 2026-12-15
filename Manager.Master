@@ -196,7 +196,7 @@
 											</a>
 										</div>
 										<div class="dropdown-item d-inline-flex align-items-center p-0 py-2">
-											<% if (signedInProfile != null) { %><button type="button" onclick="var b=document.getElementById('DashboardLogout');if(b)b.click();" class="btn btn text-danger">
+											<% if (signedInProfile != null) { %><button type="submit" form="HrmsLogoutForm" class="btn btn text-danger">
 													<i class="ti ti-power"></i> Logout
 												</button><% } else { %><a href="<%= ResolveUrl("~/login.aspx") %>" class="btn btn text-danger"><i class="ti ti-power"></i> Sign in</a><% } %>
 										</div>
@@ -215,7 +215,7 @@
 					<div class="dropdown-menu dropdown-menu-end">
 						<a class="dropdown-item" href="<%: dashboardHref %>#my-profile">My Profile</a>
 						<a class="dropdown-item">Settings</a>
-						<% if (signedInProfile != null) { %><button type="button" onclick="var b=document.getElementById('DashboardLogout');if(b)b.click();" class="dropdown-item">Logout</button><% } else { %><a href="<%= ResolveUrl("~/login.aspx") %>" class="dropdown-item">Sign in</a><% } %>
+						<% if (signedInProfile != null) { %><button type="submit" form="HrmsLogoutForm" class="dropdown-item">Logout</button><% } else { %><a href="<%= ResolveUrl("~/login.aspx") %>" class="dropdown-item">Sign in</a><% } %>
 					</div>
 				</div>
 				<!-- /Mobile Menu -->

@@ -82,7 +82,7 @@ namespace HRMS_Main.Controller
                     SELECT t.TimesheetId,
                            CONCAT(u.FirstName, ' ', u.LastName) AS EmployeeName,
                            ISNULL(u.ProfilePicture, '') AS EmployeeImage,
-                           t.CreatedAt,
+                           t.[Date] AS CreatedAt,
                            p.ProjectName,
                            t.WorkHours,
                            ISNULL(t.Status, 'Pending') AS Status
@@ -90,7 +90,7 @@ namespace HRMS_Main.Controller
                     JOIN dbo.[User] u ON t.UserId = u.UserId
                     LEFT JOIN dbo.AllProjects p ON t.ProjectId = p.ProjectId
                     WHERE u.DepartmentId = @DepartmentId
-                    ORDER BY t.CreatedAt DESC, t.TimesheetId DESC";
+                    ORDER BY t.[Date] DESC, t.TimesheetId DESC";
 
                 SqlCommand cmd = new SqlCommand(query, con);
                 cmd.Parameters.Add("@DepartmentId", SqlDbType.Int).Value = (object)SignedInDepartmentId ?? DBNull.Value;

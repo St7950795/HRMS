@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using HRMS_Main.Model;
 
@@ -19,5 +19,7 @@ namespace HRMS_Main.IService
         string CheckIn(int userId);
 
         string CheckOut(int userId);
+
+        string PunchLunch(int userId, bool lunchOut);
     }
 }

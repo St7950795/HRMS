@@ -1,4 +1,4 @@
-namespace HRMS_Main.Models
+﻿namespace HRMS_Main.Models
 {
     public class Ticket
     {

@@ -2,7 +2,13 @@
 <%
     var page = (HRMS_Main.Controllers.DashboardPage)Page;
     var dashboard = page.DashboardUrl;
+    var ticketRole = page.IsAdmin ? "Admin" : page.SidebarRole == "Manager" ? "Manager" : "Employee";
 %>
+<% if (page.SignedInProfile != null) { %>
+<form id="HrmsLogoutForm" method="post" action="<%: ResolveUrl("~/login.aspx") %>" hidden>
+    <input type="hidden" name="LogoutToken" value="<%: page.LogoutToken %>" />
+</form>
+<% } %>
 <div class="sidebar" id="sidebar">
     <div class="sidebar-logo">
         <a href="<%: dashboard %>" class="logo logo-normal"><img src="/html/template/assets/img/logo.svg" alt="HRMS"></a>
@@ -13,9 +19,6 @@
         <nav id="sidebar-menu" class="sidebar-menu" aria-label="Main menu">
             <ul>
                 <li class="menu-title"><span>MAIN MENU</span></li>
-                <% if (page.SidebarRole == "Admin" || page.SidebarRole == "Manager") { %>
-                <li><a href="<%: ResolveUrl(page.SidebarRole == "Admin" ? "~/AdminTickets.aspx" : "~/ManagerTickets.aspx") %>"><i class="ti ti-ticket"></i><span>Tickets</span></a></li>
-                <% } %>
                 <% if (page.SidebarRole == "Admin") { %>
                     <li class="submenu">
 						<a href="javascript:void(0);" >
@@ -25,7 +28,7 @@
 						</a>
 						<ul>
 							<li><a href="<%: dashboard %>">Admin Dashboard</a></li>
-							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Organisation List</a></li>
+							<li><a href="<%: ResolveUrl("~/OrganizationList.aspx") %>">Organisation List</a></li>
 						</ul>
 					</li>
 					<li class="submenu">
@@ -341,18 +344,19 @@
 							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Activities</a></li>
 						</ul>
 					</li>
-                <li class="submenu">
-					<a href="javascript:void(0);">
-						<span><i class="ti ti-cash"></i>Tickets</span>
-						<span class="menu-arrow"></span>
-					</a>
-					<ul>
-						<li><a href="<%: ResolveUrl("~/EmployeeTickets.aspx") %>">Tickets</a></li>
-					</ul>
-				</li>
                 <% } %>
+                <li class="submenu">
+                    <a href="javascript:void(0);">
+                        <i class="ti ti-ticket"></i><span>Tickets</span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <ul>
+                        <li><a href="<%: ResolveUrl("~/" + ticketRole + "Tickets.aspx") %>">Tickets</a></li>
+                        <li><a href="<%: ResolveUrl("~/" + ticketRole + "TicketDetails.aspx") %>">Ticket Details</a></li>
+                    </ul>
+                </li>
                 <% if (page.SignedInProfile != null) { %>
-                    <li><button type="button" class="btn btn text-danger" onclick="var b=document.getElementById('DashboardLogout');if(b)b.click();"><i class="ti ti-power"></i> Logout</button></li>
+                    <li><button type="submit" form="HrmsLogoutForm" class="btn btn text-danger"><i class="ti ti-power"></i> Logout</button></li>
                 <% } %>
             </ul>
         </nav>

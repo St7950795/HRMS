@@ -5,7 +5,7 @@ using HRMS_Main.Service;
 
 namespace HRMS_Main
 {
-    public partial class AddResignation : HRMS_Main.Controllers.FmPage
+    public partial class AddResignation : HRMS_Main.Controllers.DashboardPage
     {
         protected override string RequiredRole => "Admin";
         IResignationService service = new ResignationService();
@@ -24,14 +24,6 @@ namespace HRMS_Main
 
         protected void btnSave_Click(object sender, EventArgs e)
         {
-            if (!int.TryParse(ddlEmployee.SelectedValue, out int selectedUserId) ||
-                !TryFmDate(txtNoticeDate.Text, out DateTime notice) ||
-                !TryFmDate(txtResignDate.Text, out DateTime endDate) || endDate < notice ||
-                string.IsNullOrWhiteSpace(txtReason.Text) || txtReason.Text.Length > 500)
-            {
-                ShowFmMessage("Select an employee and enter a reason and valid notice and end dates.");
-                return;
-            }
             if (ddlEmployee.SelectedValue == "")
             {
                 ClientScript.RegisterStartupScript(this.GetType(), "msg",
@@ -46,10 +38,10 @@ namespace HRMS_Main
                 return;
             }
 
-            int userId = selectedUserId;
+            int userId = int.Parse(ddlEmployee.SelectedValue);
 
-            DateTime noticeDate = notice;
-            DateTime resignDate = endDate;
+            DateTime noticeDate = DateTime.Parse(txtNoticeDate.Text);
+            DateTime resignDate = DateTime.Parse(txtResignDate.Text);
 
             if (resignDate < noticeDate)
             {

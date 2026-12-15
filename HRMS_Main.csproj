@@ -56,7 +56,9 @@
     <Compile Include="Services\ResignationService.cs" />
     <Compile Include="Services\TerminationService.cs" />
     <Compile Include="Services\TicketService.cs" />
-    <Compile Include="Controllers\TicketPage.cs" />
+    <Compile Include="Controllers\TicketPage.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <None Include="Sql\Promotion.sql" />
     <None Include="Sql\Resignation.sql" />
     <None Include="Sql\Termination.sql" />
@@ -64,6 +66,7 @@
     <Content Include="AddResignation.aspx" />
     <Compile Include="AddResignation.aspx.cs">
       <DependentUpon>AddResignation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="AddResignation.aspx.designer.cs">
       <DependentUpon>AddResignation.aspx</DependentUpon>
@@ -71,6 +74,7 @@
     <Content Include="AdminTicketDetails.aspx" />
     <Compile Include="AdminTicketDetails.aspx.cs">
       <DependentUpon>AdminTicketDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="AdminTicketDetails.aspx.designer.cs">
       <DependentUpon>AdminTicketDetails.aspx</DependentUpon>
@@ -78,13 +82,49 @@
     <Content Include="AdminTickets.aspx" />
     <Compile Include="AdminTickets.aspx.cs">
       <DependentUpon>AdminTickets.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="AdminTickets.aspx.designer.cs">
       <DependentUpon>AdminTickets.aspx</DependentUpon>
     </Compile>
+    <Content Include="Content\uploads\17a2ad8d-b45c-42d2-8ec2-9bfc959484e8.png" />
+    <Content Include="Content\uploads\2fd928a5-2967-4bdd-aa01-22af7fe196fc.jpeg" />
+    <Content Include="Content\uploads\3e43c397-9efb-4fea-a0e3-965d6888f539.png" />
+    <Content Include="Content\uploads\4.jpeg" />
+    <Content Include="Content\uploads\40c33cb6-b2e8-47e7-98ff-8326fde41b93.jpeg" />
+    <Content Include="Content\uploads\510e8f86-c443-446f-adff-d0f66892b2ec.jpeg" />
+    <Content Include="Content\uploads\5879339-middle.png" />
+    <Content Include="Content\uploads\678a9e03-d4e0-4573-9ae6-2f642d6a29cf.png" />
+    <Content Include="Content\uploads\6d4dc04a-e547-43ac-be82-2b2f9e6d45cd.png" />
+    <Content Include="Content\uploads\99780f37-8842-4655-86a7-64e374c88928.png" />
+    <Content Include="Content\uploads\bank letter_199.jpg" />
+    <Content Include="Content\uploads\BK.PNG" />
+    <Content Include="Content\uploads\buyer 99_1.jpg" />
+    <Content Include="Content\uploads\corbel.png" />
+    <Content Include="Content\uploads\da9a7b94-ec03-444d-a035-fac51edc00b7.png" />
+    <Content Include="Content\uploads\dsp.png" />
+    <Content Include="Content\uploads\e38983f8-e60e-4a31-b788-ea89034d9971.png" />
+    <Content Include="Content\uploads\FLAVEX PDF_1.jpg" />
+    <Content Include="Content\uploads\IMG_20230714_114721.jpg" />
+    <Content Include="Content\uploads\Krish Photo.jpeg" />
+    <Content Include="Content\uploads\krish sign.png" />
+    <Content Include="Content\uploads\ME2.jpeg" />
+    <Content Include="Content\uploads\photo.jpeg" />
+    <Content Include="Content\uploads\profile pic.png" />
+    <Content Include="Content\uploads\Sa.jpg" />
+    <Content Include="Content\uploads\Screenshot 2025-01-01 112359.png" />
+    <Content Include="Content\uploads\Screenshot 2025-01-15 015445.png" />
+    <Content Include="Content\uploads\stamp.jpg" />
+    <Content Include="Content\uploads\unnamed.png" />
+    <Content Include="Content\uploads\user1.jpg" />
+    <Content Include="Content\uploads\user2.jpg" />
+    <Content Include="Content\uploads\WhatsApp Image 2024-12-31 at 12.13.41 PM %281%29.jpeg" />
+    <Content Include="Content\uploads\WhatsApp Image 2025-02-16 at 3.56.28 PM.jpeg" />
+    <Content Include="Content\uploads\whatsapp-dp-stylish-killer-attitude-cute-cartoon-girl.jpeg" />
     <Content Include="EmployeeTicketDetails.aspx" />
     <Compile Include="EmployeeTicketDetails.aspx.cs">
       <DependentUpon>EmployeeTicketDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="EmployeeTicketDetails.aspx.designer.cs">
       <DependentUpon>EmployeeTicketDetails.aspx</DependentUpon>
@@ -92,6 +132,7 @@
     <Content Include="EmployeeTickets.aspx" />
     <Compile Include="EmployeeTickets.aspx.cs">
       <DependentUpon>EmployeeTickets.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="EmployeeTickets.aspx.designer.cs">
       <DependentUpon>EmployeeTickets.aspx</DependentUpon>
@@ -99,6 +140,7 @@
     <Content Include="ManagerTicketDetails.aspx" />
     <Compile Include="ManagerTicketDetails.aspx.cs">
       <DependentUpon>ManagerTicketDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="ManagerTicketDetails.aspx.designer.cs">
       <DependentUpon>ManagerTicketDetails.aspx</DependentUpon>
@@ -106,6 +148,7 @@
     <Content Include="ManagerTickets.aspx" />
     <Compile Include="ManagerTickets.aspx.cs">
       <DependentUpon>ManagerTickets.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="ManagerTickets.aspx.designer.cs">
       <DependentUpon>ManagerTickets.aspx</DependentUpon>
@@ -113,6 +156,7 @@
     <Content Include="PromotionList.aspx" />
     <Compile Include="PromotionList.aspx.cs">
       <DependentUpon>PromotionList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="PromotionList.aspx.designer.cs">
       <DependentUpon>PromotionList.aspx</DependentUpon>
@@ -120,6 +164,7 @@
     <Content Include="ResignationList.aspx" />
     <Compile Include="ResignationList.aspx.cs">
       <DependentUpon>ResignationList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="ResignationList.aspx.designer.cs">
       <DependentUpon>ResignationList.aspx</DependentUpon>
@@ -127,6 +172,7 @@
     <Content Include="TerminationList.aspx" />
     <Compile Include="TerminationList.aspx.cs">
       <DependentUpon>TerminationList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="TerminationList.aspx.designer.cs">
       <DependentUpon>TerminationList.aspx</DependentUpon>
@@ -151,11 +197,14 @@
     <Compile Include="Services\Trainingservice.cs" />
     <Compile Include="Services\docuploadservice.cs" />
     <Compile Include="Services\FmData.cs" />
-    <Compile Include="Controllers\FmPage.cs" />
+    <Compile Include="Controllers\FmPage.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <None Include="Sql\MaithaliModules.sql" />
     <Content Include="Addevent.aspx" />
     <Compile Include="Addevent.aspx.cs">
       <DependentUpon>Addevent.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Addevent.aspx.designer.cs">
       <DependentUpon>Addevent.aspx</DependentUpon>
@@ -163,6 +212,7 @@
     <Content Include="AddTraining.aspx" />
     <Compile Include="AddTraining.aspx.cs">
       <DependentUpon>AddTraining.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="AddTraining.aspx.designer.cs">
       <DependentUpon>AddTraining.aspx</DependentUpon>
@@ -170,6 +220,7 @@
     <Content Include="Addtrainingtype.aspx" />
     <Compile Include="Addtrainingtype.aspx.cs">
       <DependentUpon>Addtrainingtype.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Addtrainingtype.aspx.designer.cs">
       <DependentUpon>Addtrainingtype.aspx</DependentUpon>
@@ -177,6 +228,7 @@
     <Content Include="AdminFileUpload.aspx" />
     <Compile Include="AdminFileUpload.aspx.cs">
       <DependentUpon>AdminFileUpload.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="AdminFileUpload.aspx.designer.cs">
       <DependentUpon>AdminFileUpload.aspx</DependentUpon>
@@ -184,6 +236,7 @@
     <Content Include="EditTraining.aspx" />
     <Compile Include="EditTraining.aspx.cs">
       <DependentUpon>EditTraining.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="EditTraining.aspx.designer.cs">
       <DependentUpon>EditTraining.aspx</DependentUpon>
@@ -191,6 +244,7 @@
     <Content Include="EmpFileupload1.aspx" />
     <Compile Include="EmpFileupload1.aspx.cs">
       <DependentUpon>EmpFileupload1.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="EmpFileupload1.aspx.designer.cs">
       <DependentUpon>EmpFileupload1.aspx</DependentUpon>
@@ -198,6 +252,7 @@
     <Content Include="Empuploadeddoc.aspx" />
     <Compile Include="Empuploadeddoc.aspx.cs">
       <DependentUpon>Empuploadeddoc.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Empuploadeddoc.aspx.designer.cs">
       <DependentUpon>Empuploadeddoc.aspx</DependentUpon>
@@ -205,6 +260,7 @@
     <Content Include="Eventlist.aspx" />
     <Compile Include="Eventlist.aspx.cs">
       <DependentUpon>Eventlist.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Eventlist.aspx.designer.cs">
       <DependentUpon>Eventlist.aspx</DependentUpon>
@@ -212,6 +268,7 @@
     <Content Include="Events.aspx" />
     <Compile Include="Events.aspx.cs">
       <DependentUpon>Events.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Events.aspx.designer.cs">
       <DependentUpon>Events.aspx</DependentUpon>
@@ -219,6 +276,7 @@
     <Content Include="EVENTS1.aspx" />
     <Compile Include="EVENTS1.aspx.cs">
       <DependentUpon>EVENTS1.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="EVENTS1.aspx.designer.cs">
       <DependentUpon>EVENTS1.aspx</DependentUpon>
@@ -226,6 +284,7 @@
     <Content Include="Eventtype.aspx" />
     <Compile Include="Eventtype.aspx.cs">
       <DependentUpon>Eventtype.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Eventtype.aspx.designer.cs">
       <DependentUpon>Eventtype.aspx</DependentUpon>
@@ -233,6 +292,7 @@
     <Content Include="Trainers.aspx" />
     <Compile Include="Trainers.aspx.cs">
       <DependentUpon>Trainers.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Trainers.aspx.designer.cs">
       <DependentUpon>Trainers.aspx</DependentUpon>
@@ -240,6 +300,7 @@
     <Content Include="uploadeddocument.aspx" />
     <Compile Include="uploadeddocument.aspx.cs">
       <DependentUpon>uploadeddocument.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="uploadeddocument.aspx.designer.cs">
       <DependentUpon>uploadeddocument.aspx</DependentUpon>
@@ -247,6 +308,7 @@
     <Content Include="FmEventCalendar.aspx" />
     <Compile Include="FmEventCalendar.aspx.cs">
       <DependentUpon>FmEventCalendar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="FmEventCalendar.aspx.designer.cs">
       <DependentUpon>FmEventCalendar.aspx</DependentUpon>
@@ -256,6 +318,7 @@
     <Content Include="AdminAddEmployeeSalary.aspx" />
     <Compile Include="AdminAddEmployeeSalary.aspx.cs">
       <DependentUpon>AdminAddEmployeeSalary.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="AdminAddEmployeeSalary.aspx.designer.cs">
       <DependentUpon>AdminAddEmployeeSalary.aspx</DependentUpon>
@@ -263,6 +326,7 @@
     <Content Include="AdminAddLeavesDeptwise.aspx" />
     <Compile Include="AdminAddLeavesDeptwise.aspx.cs">
       <DependentUpon>AdminAddLeavesDeptwise.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="AdminAddLeavesDeptwise.aspx.designer.cs">
       <DependentUpon>AdminAddLeavesDeptwise.aspx</DependentUpon>
@@ -270,6 +334,7 @@
     <Content Include="AdminAddLeaveType.aspx" />
     <Compile Include="AdminAddLeaveType.aspx.cs">
       <DependentUpon>AdminAddLeaveType.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="AdminAddLeaveType.aspx.designer.cs">
       <DependentUpon>AdminAddLeaveType.aspx</DependentUpon>
@@ -277,13 +342,16 @@
     <Content Include="AdminAttendance.aspx" />
     <Compile Include="AdminAttendance.aspx.cs">
       <DependentUpon>AdminAttendance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="AdminAttendance.aspx.designer.cs">
       <DependentUpon>AdminAttendance.aspx</DependentUpon>
     </Compile>
     <Content Include="AdminDepartmentLeaveDetails.aspx" />
+    <Content Include="Content\admin-list-layout.css" />
     <Compile Include="AdminDepartmentLeaveDetails.aspx.cs">
       <DependentUpon>AdminDepartmentLeaveDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="AdminDepartmentLeaveDetails.aspx.designer.cs">
       <DependentUpon>AdminDepartmentLeaveDetails.aspx</DependentUpon>
@@ -291,6 +359,7 @@
     <Content Include="AdminEmployeeSalaryList.aspx" />
     <Compile Include="AdminEmployeeSalaryList.aspx.cs">
       <DependentUpon>AdminEmployeeSalaryList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="AdminEmployeeSalaryList.aspx.designer.cs">
       <DependentUpon>AdminEmployeeSalaryList.aspx</DependentUpon>
@@ -298,6 +367,7 @@
     <Content Include="AdminGeneratePayslips.aspx" />
     <Compile Include="AdminGeneratePayslips.aspx.cs">
       <DependentUpon>AdminGeneratePayslips.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="AdminGeneratePayslips.aspx.designer.cs">
       <DependentUpon>AdminGeneratePayslips.aspx</DependentUpon>
@@ -305,6 +375,7 @@
     <Content Include="AdminManageLeaveSettings.aspx" />
     <Compile Include="AdminManageLeaveSettings.aspx.cs">
       <DependentUpon>AdminManageLeaveSettings.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="AdminManageLeaveSettings.aspx.designer.cs">
       <DependentUpon>AdminManageLeaveSettings.aspx</DependentUpon>
@@ -319,6 +390,7 @@
     <Content Include="AdminTimesheet.aspx" />
     <Compile Include="AdminTimesheet.aspx.cs">
       <DependentUpon>AdminTimesheet.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="AdminTimesheet.aspx.designer.cs">
       <DependentUpon>AdminTimesheet.aspx</DependentUpon>
@@ -326,6 +398,7 @@
     <Content Include="AdminTransactionHistory.aspx" />
     <Compile Include="AdminTransactionHistory.aspx.cs">
       <DependentUpon>AdminTransactionHistory.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="AdminTransactionHistory.aspx.designer.cs">
       <DependentUpon>AdminTransactionHistory.aspx</DependentUpon>
@@ -333,6 +406,7 @@
     <Content Include="AttendanceEmployee.aspx" />
     <Compile Include="AttendanceEmployee.aspx.cs">
       <DependentUpon>AttendanceEmployee.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="AttendanceEmployee.aspx.designer.cs">
       <DependentUpon>AttendanceEmployee.aspx</DependentUpon>
@@ -340,6 +414,7 @@
     <Content Include="EmployeeLeaveApply.aspx" />
     <Compile Include="EmployeeLeaveApply.aspx.cs">
       <DependentUpon>EmployeeLeaveApply.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="EmployeeLeaveApply.aspx.designer.cs">
       <DependentUpon>EmployeeLeaveApply.aspx</DependentUpon>
@@ -354,6 +429,7 @@
     <Content Include="EmployeeTimeSheet.aspx" />
     <Compile Include="EmployeeTimeSheet.aspx.cs">
       <DependentUpon>EmployeeTimeSheet.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="EmployeeTimeSheet.aspx.designer.cs">
       <DependentUpon>EmployeeTimeSheet.aspx</DependentUpon>
@@ -361,6 +437,7 @@
     <Content Include="EmployeeViewMyLeaveRequests.aspx" />
     <Compile Include="EmployeeViewMyLeaveRequests.aspx.cs">
       <DependentUpon>EmployeeViewMyLeaveRequests.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="EmployeeViewMyLeaveRequests.aspx.designer.cs">
       <DependentUpon>EmployeeViewMyLeaveRequests.aspx</DependentUpon>
@@ -368,6 +445,7 @@
     <Content Include="LeaveAllocation.aspx" />
     <Compile Include="LeaveAllocation.aspx.cs">
       <DependentUpon>LeaveAllocation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="LeaveAllocation.aspx.designer.cs">
       <DependentUpon>LeaveAllocation.aspx</DependentUpon>
@@ -382,6 +460,7 @@
     <Content Include="ViewLeaveRequests.aspx" />
     <Compile Include="ViewLeaveRequests.aspx.cs">
       <DependentUpon>ViewLeaveRequests.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="ViewLeaveRequests.aspx.designer.cs">
       <DependentUpon>ViewLeaveRequests.aspx</DependentUpon>
@@ -475,6 +554,11 @@
     <Content Include="AddTaskBoard.aspx" />
     <Content Include="admin.aspx" />
     <Content Include="departments.aspx" />
+    <Content Include="OrganizationList.aspx" />
+    <Compile Include="OrganizationList.aspx.cs">
+      <DependentUpon>OrganizationList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Content Include="Controls\HrmsSidebar.ascx" />
     <Content Include="login.aspx" />
     <None Include="Sql\HrmsProcedures.sql" />

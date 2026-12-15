@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Generate Payslips for All Users" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AdminGeneratePayslips.aspx.cs" Inherits="HRMS_Main.Controller.AdminGeneratePayslips" %>
+<%@ Page Title="Generate Payslips for All Users" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AdminGeneratePayslips.aspx.cs" Inherits="HRMS_Main.Controller.AdminGeneratePayslips" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style>
@@ -64,8 +64,8 @@
     <asp:Button ID="DashboardLogout" runat="server" ClientIDMode="Static" Text="Sign out"
         CssClass="d-none" CausesValidation="false" OnClick="SignOut_Click" />
 
-    <div class="page-wrapper">
-        <div class="content">
+    <div>
+        <div>
             <div class="gp-outer-wrap">
                 <div class="gp-card-box">
 
@@ -116,5 +116,37 @@
             </div>
         </div>
     </div>
+
+    <asp:Panel ID="pnlGeneratedPayslips" runat="server" Visible="false" CssClass="mx-auto mb-4">
+        <h3 class="mb-3">Payslip Details for Selected Period</h3>
+        <asp:PlaceHolder ID="phNoGeneratedPayslips" runat="server" Visible="false">
+            <p>No payslips found for the selected employee and period.</p>
+        </asp:PlaceHolder>
+        <asp:Repeater ID="rptGeneratedPayslips" runat="server" EnableViewState="false">
+            <ItemTemplate>
+                <section class="card mb-3">
+                    <div class="card-header">
+                        <h4 class="mb-1"><%#: Eval("EmployeeName") %></h4>
+                        <div class="text-muted">Payslip #<%#: Eval("PayslipId") %> · <%#: Eval("Month") %> <%#: Eval("Year") %></div>
+                    </div>
+                    <div class="card-body">
+                        <dl class="row mb-0">
+                            <dt class="col-sm-3">Employee ID</dt><dd class="col-sm-3"><%#: Eval("UserId") %></dd>
+                            <dt class="col-sm-3">Generated On</dt><dd class="col-sm-3"><%#: Eval("GeneratedOn", "{0:dd MMM yyyy HH:mm}") %></dd>
+                            <dt class="col-sm-3">Department</dt><dd class="col-sm-3"><%#: Eval("DepartmentName") %></dd>
+                            <dt class="col-sm-3">Designation</dt><dd class="col-sm-3"><%#: Eval("DesignationName") %></dd>
+                            <dt class="col-sm-3">Email</dt><dd class="col-sm-9 text-break"><%#: Eval("Email") %></dd>
+                            <dt class="col-sm-3">Salary</dt><dd class="col-sm-3"><%#: Eval("TotalSalary", "{0:N2}") %></dd>
+                            <dt class="col-sm-3">Net Salary</dt><dd class="col-sm-3"><%#: Eval("NetSalary", "{0:N2}") %></dd>
+                            <dt class="col-sm-3">Earnings</dt>
+                            <dd class="col-sm-3"><div style="white-space: pre-line"><%#: Eval("Earnings") %></div><strong><%#: Eval("TotalEarnings", "{0:N2}") %></strong></dd>
+                            <dt class="col-sm-3">Deductions</dt>
+                            <dd class="col-sm-3"><div style="white-space: pre-line"><%#: Eval("Deductions") %></div><strong><%#: Eval("TotalDeductions", "{0:N2}") %></strong></dd>
+                        </dl>
+                    </div>
+                </section>
+            </ItemTemplate>
+        </asp:Repeater>
+    </asp:Panel>
 
 </asp:Content>

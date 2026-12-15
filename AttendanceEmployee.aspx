@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Employee Attendance" Language="C#" MasterPageFile="~/Employee.Master" AutoEventWireup="true" CodeBehind="AttendanceEmployee.aspx.cs" Inherits="HRMS_Main.Controller.AttendanceEmployee" EnableEventValidation="false" %>
+<%@ Page Title="Employee Attendance" Language="C#" MasterPageFile="~/Employee.Master" AutoEventWireup="true" CodeBehind="AttendanceEmployee.aspx.cs" Inherits="HRMS_Main.Controller.AttendanceEmployee" EnableEventValidation="false" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     Employee Attendance
@@ -354,7 +354,7 @@
                         </div>
                     </div>
 
-                    <asp:Button ID="btnPunchAction" runat="server" Text="Check-In" CssClass="btn emp-punch-btn w-100" OnClick="btnPunchAction_Click" />
+                    <asp:Button ID="btnPunchAction" runat="server" Text="Check-In" CssClass="btn emp-punch-btn w-100" OnClick="btnPunchAction_Click" formnovalidate="formnovalidate" />
                 </div>
             </div>
 

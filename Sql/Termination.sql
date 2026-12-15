@@ -1,6 +1,6 @@
--- Install in the working Pulse360 database after restoring its schema.
+USE Pulse360_FinalDb;
 
-CREATE OR ALTER PROCEDURE dbo.HrmsFs_GetTerminations
+CREATE OR ALTER PROC GetTerminations
 AS
 BEGIN
     SELECT t.TerminationId,
@@ -11,23 +11,21 @@ BEGIN
            t.NoticeDate,
            t.ResignDate,
            t.Reason
-    FROM dbo.Termination t
-    INNER JOIN dbo.[User] u ON t.UserID = u.UserId
+    FROM Termination t
+    INNER JOIN [User] u ON t.UserID = u.UserId
     ORDER BY t.TerminationId
-END;
-GO
+END
 
-CREATE OR ALTER PROCEDURE dbo.HrmsFs_GetTerminationById
+CREATE OR ALTER PROC GetTerminationById
     @TerminationId INT
 AS
 BEGIN
     SELECT TerminationId, UserID, TerminationType, NoticeDate, ResignDate, Reason
-    FROM dbo.Termination
+    FROM Termination
     WHERE TerminationId = @TerminationId
-END;
-GO
+END
 
-CREATE OR ALTER PROCEDURE dbo.HrmsFs_InsertTermination
+CREATE OR ALTER PROC InsertTermination
     @UserID INT,
     @TerminationType NVARCHAR(100),
     @NoticeDate DATETIME2,
@@ -35,12 +33,11 @@ CREATE OR ALTER PROCEDURE dbo.HrmsFs_InsertTermination
     @Reason NVARCHAR(MAX)
 AS
 BEGIN
-    INSERT INTO dbo.Termination (UserID, TerminationType, NoticeDate, ResignDate, Reason)
+    INSERT INTO Termination (UserID, TerminationType, NoticeDate, ResignDate, Reason)
     VALUES (@UserID, @TerminationType, @NoticeDate, @ResignDate, @Reason)
-END;
-GO
+END
 
-CREATE OR ALTER PROCEDURE dbo.HrmsFs_UpdateTermination
+CREATE OR ALTER PROC UpdateTermination
     @TerminationId INT,
     @UserID INT,
     @TerminationType NVARCHAR(100),
@@ -49,27 +46,22 @@ CREATE OR ALTER PROCEDURE dbo.HrmsFs_UpdateTermination
     @Reason NVARCHAR(MAX)
 AS
 BEGIN
-    UPDATE dbo.Termination
+    UPDATE Termination
     SET UserID = @UserID,
         TerminationType = @TerminationType,
         NoticeDate = @NoticeDate,
         ResignDate = @ResignDate,
         Reason = @Reason
     WHERE TerminationId = @TerminationId
-END;
-GO
+END
 
-CREATE OR ALTER PROCEDURE dbo.HrmsFs_DeleteTermination
+
+CREATE OR ALTER PROC DeleteTermination
     @TerminationId INT
 AS
 BEGIN
-    DELETE FROM dbo.Termination
+    DELETE FROM Termination
     WHERE TerminationId = @TerminationId
-END;
-GO
+END
 
-CREATE OR ALTER PROCEDURE dbo.HrmsFs_GetTerminationEmployees
-AS
-SELECT UserId, CONCAT(FirstName, ' ', LastName) AS FullName
-FROM dbo.[User] ORDER BY FirstName, LastName;
-GO
+

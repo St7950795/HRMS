@@ -1,25 +1,24 @@
--- Install in the working Pulse360 database after restoring its schema.
+USE Pulse360_FinalDb;
 
-CREATE OR ALTER PROCEDURE dbo.HrmsFs_GetResignationEmployees
+CREATE OR ALTER PROC GetResignationEmployees
 AS
 BEGIN
     SELECT UserId, FirstName + ' ' + LastName AS FullName, DepartmentId
-    FROM dbo.[User]
-END;
-GO
+    FROM [User]
+END
 
-CREATE OR ALTER PROCEDURE dbo.HrmsFs_GetResignations
+
+CREATE OR ALTER PROC GetResignations
 AS
 BEGIN
     SELECT r.ResignationId,r.UserID,r.DepartmentId,u.FirstName + ' ' + u.LastName AS EmployeeName,u.ProfilePicture,d.Name AS DepartmentName,
     r.Reason,r.NoticeDate,r.ResignDate
-    FROM dbo.Resignation r
-    INNER JOIN dbo.[User] u ON r.UserID = u.UserId
-    INNER JOIN dbo.Departments d ON r.DepartmentId = d.DepartmentId
-END;
-GO
+    FROM Resignation r
+    INNER JOIN [User] u ON r.UserID = u.UserId
+    INNER JOIN Departments d ON r.DepartmentId = d.DepartmentId
+END
 
-CREATE OR ALTER PROCEDURE dbo.HrmsFs_InsertResignation
+CREATE OR ALTER PROC InsertResignation
     @UserID INT,
     @DepartmentId INT,
     @NoticeDate DATETIME2,
@@ -27,22 +26,21 @@ CREATE OR ALTER PROCEDURE dbo.HrmsFs_InsertResignation
     @Reason NVARCHAR(500)
 AS
 BEGIN
-    INSERT INTO dbo.Resignation(UserID,DepartmentId,NoticeDate,ResignDate,Reason)
+    INSERT INTO Resignation(UserID,DepartmentId,NoticeDate,ResignDate,Reason)
     VALUES(@UserID,@DepartmentId,@NoticeDate,@ResignDate,@Reason)
-END;
-GO
+END
 
-CREATE OR ALTER PROCEDURE dbo.HrmsFs_GetResignationById
+
+CREATE OR ALTER PROC GetResignationById
 @ResignationId INT
 AS
 BEGIN
     SELECT *
-    FROM dbo.Resignation
+    FROM Resignation
     WHERE ResignationId = @ResignationId
-END;
-GO
+END
 
-CREATE OR ALTER PROCEDURE dbo.HrmsFs_UpdateResignation
+CREATE OR ALTER PROC UpdateResignation
     @ResignationId INT,
     @UserID INT,
     @DepartmentId INT,
@@ -51,17 +49,16 @@ CREATE OR ALTER PROCEDURE dbo.HrmsFs_UpdateResignation
     @Reason NVARCHAR(500)
 AS
 BEGIN
-    UPDATE dbo.Resignation
+    UPDATE Resignation
     SET UserID = @UserID,DepartmentId = @DepartmentId,NoticeDate = @NoticeDate,ResignDate = @ResignDate,Reason = @Reason
     WHERE ResignationId = @ResignationId
-END;
-GO
+END
 
-CREATE OR ALTER PROCEDURE dbo.HrmsFs_DeleteResignation
+
+CREATE OR ALTER PROC DeleteResignation
 @ResignationId INT
 AS
 BEGIN
-    DELETE FROM dbo.Resignation
+    DELETE FROM Resignation
     WHERE ResignationId = @ResignationId
-END;
-GO
+END

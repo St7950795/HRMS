@@ -458,6 +458,13 @@ END
 GO
 
 -- Source: Employee.sql
+IF EXISTS (
+    SELECT 1 FROM sys.columns
+    WHERE object_id = OBJECT_ID(N'dbo.Timesheets') AND name = 'WorkHours' AND system_type_id = TYPE_ID(N'int')
+)
+    ALTER TABLE dbo.Timesheets ALTER COLUMN WorkHours DECIMAL(12,2) NOT NULL;
+GO
+
 CREATE OR ALTER PROCEDURE dbo.sp_Employee_AddTimesheet
     @UserId INT,
     @ProjectId INT,
@@ -488,18 +495,28 @@ BEGIN
     (
         UserId,
         ProjectId,
+        [Date],
+        CreatedBy,
         CreatedAt,
         WorkHours,
         [Status]
     )
-    VALUES
-    (
+    SELECT
         @UserId,
         @ProjectId,
         @WorkDate,
+        CONCAT(FirstName, ' ', LastName),
+        SYSDATETIME(),
         @WorkHours,
         'Draft'
-    );
+    FROM dbo.[User]
+    WHERE UserId = @UserId;
+
+    IF @@ROWCOUNT = 0
+    BEGIN
+        SELECT 'Employee Not Found' AS Message;
+        RETURN;
+    END
 
     SELECT 'Timesheet Added Successfully' AS Message;
 END
@@ -543,6 +560,8 @@ BEGIN
             [Date],
             CheckIn,
             [Status],
+            WorkingHours,
+            OvertimeHours,
             Late,
             BreakHours,
             ProductionHours
@@ -555,6 +574,8 @@ BEGIN
             'Present',
             0,
             0,
+            0,
+            0,
             0
         );
     END
@@ -564,6 +585,38 @@ END
 GO
 
 -- Source: Employee.sql
+CREATE OR ALTER PROCEDURE dbo.sp_Employee_PunchLunch
+    @UserId INT,
+    @LunchOut BIT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @Now DATETIME2 = SYSDATETIME();
+    DECLARE @Today DATE = CAST(@Now AS DATE);
+
+    ;WITH CurrentAttendance AS
+    (
+        SELECT TOP (1) LunchIn, LunchOut, BreakHours
+        FROM dbo.Attendance WITH (UPDLOCK)
+        WHERE UserId = @UserId AND [Date] >= @Today AND [Date] < DATEADD(DAY, 1, @Today)
+          AND CheckIn IS NOT NULL AND CheckOut IS NULL
+        ORDER BY AttendanceId DESC
+    )
+    UPDATE CurrentAttendance
+    SET LunchIn = CASE WHEN @LunchOut = 0 THEN @Now ELSE LunchIn END,
+        LunchOut = CASE WHEN @LunchOut = 1 THEN @Now ELSE LunchOut END,
+        BreakHours = CASE WHEN @LunchOut = 1 THEN DATEDIFF(SECOND, LunchIn, @Now) / 3600.0 ELSE BreakHours END
+    WHERE LunchOut IS NULL
+      AND ((@LunchOut = 0 AND LunchIn IS NULL) OR (@LunchOut = 1 AND LunchIn <= @Now));
+
+    IF @@ROWCOUNT = 0
+        SELECT 'Lunch punch unavailable for the current attendance record.' AS Message;
+    ELSE
+        SELECT CASE WHEN @LunchOut = 1 THEN 'Lunch Out Successful' ELSE 'Lunch In Successful' END AS Message;
+END
+GO
+
 CREATE OR ALTER PROCEDURE dbo.sp_Employee_CheckOut
     @UserId INT
 AS
@@ -573,10 +626,11 @@ BEGIN
     DECLARE @Now DATETIME = GETDATE();
     DECLARE @AttendanceId INT;
     DECLARE @CheckIn DATETIME;
+    DECLARE @LunchIn DATETIME2, @LunchOut DATETIME2, @LunchHours DECIMAL(9,2);
 
     SELECT TOP 1
         @AttendanceId = AttendanceId,
-        @CheckIn = CheckIn
+        @CheckIn = CheckIn, @LunchIn = LunchIn, @LunchOut = LunchOut, @LunchHours = BreakHours
     FROM Attendance
     WHERE UserId = @UserId
       AND [Date] >= CAST(GETDATE() AS DATE)
@@ -591,10 +645,16 @@ BEGIN
         RETURN;
     END
 
+    IF @LunchIn IS NOT NULL AND @LunchOut IS NULL
+    BEGIN
+        SELECT 'Use Lunch Out before checking out.' AS Message;
+        RETURN;
+    END
+
     DECLARE @WorkedHrs DECIMAL(9,2) = ROUND(DATEDIFF(MINUTE, @CheckIn, @Now) / 60.0, 2);
     IF @WorkedHrs < 0 SET @WorkedHrs = 0;
 
-    DECLARE @BreakHrs DECIMAL(9,2) = CASE WHEN @WorkedHrs >= 4 THEN 0.50 ELSE 0 END;
+    DECLARE @BreakHrs DECIMAL(9,2) = CASE WHEN @LunchOut IS NOT NULL THEN @LunchHours WHEN @WorkedHrs >= 4 THEN 0.50 ELSE 0 END;
     DECLARE @ProdHrs DECIMAL(9,2) = CASE WHEN @WorkedHrs > @BreakHrs THEN ROUND(@WorkedHrs - @BreakHrs, 2) ELSE 0 END;
 
     UPDATE Attendance
@@ -604,9 +664,11 @@ BEGIN
         BreakHours = @BreakHrs,
         ProductionHours = @ProdHrs,
         [Status] = 'Present'
-    WHERE AttendanceId = @AttendanceId;
+    WHERE AttendanceId = @AttendanceId AND CheckOut IS NULL
+      AND (LunchIn IS NULL OR LunchOut IS NOT NULL);
 
-    SELECT 'Check-Out Successful' AS Message;
+    SELECT CASE WHEN @@ROWCOUNT = 1 THEN 'Check-Out Successful'
+        ELSE 'Check-Out Not Available' END AS Message;
 END
 GO
 
@@ -749,18 +811,22 @@ BEGIN
     DECLARE @MonthOvertime DECIMAL(9,2) = 0;
     DECLARE @TodayCheckIn DATETIME = NULL;
     DECLARE @TodayCheckOut DATETIME = NULL;
+    DECLARE @LunchIn DATETIME2, @LunchOut DATETIME2;
     DECLARE @TodayStatus NVARCHAR(30) = 'Not Checked In';
 
     SELECT
         @TodayProd = ISNULL(SUM(ProductionHours), 0),
         @TodayWork = ISNULL(SUM(WorkingHours), 0),
-        @TodayBreak = ISNULL(SUM(BreakHours), 0),
-        @TodayCheckIn = MAX(CheckIn),
-        @TodayCheckOut = MAX(CheckOut),
-        @TodayStatus = ISNULL(MAX([Status]), 'Not Checked In')
-    FROM Attendance
-    WHERE UserId = @UserId
-      AND CAST([Date] AS DATE) = @Today;
+        @TodayBreak = ISNULL(SUM(BreakHours), 0)
+    FROM dbo.Attendance
+    WHERE UserId = @UserId AND [Date] >= @Today AND [Date] < DATEADD(DAY, 1, @Today);
+
+    SELECT TOP (1) @TodayCheckIn = CheckIn, @TodayCheckOut = CheckOut,
+        @LunchIn = LunchIn, @LunchOut = LunchOut, @TodayStatus = [Status]
+    FROM dbo.Attendance
+    WHERE UserId = @UserId AND [Date] >= @Today AND [Date] < DATEADD(DAY, 1, @Today)
+    ORDER BY CASE WHEN CheckIn IS NOT NULL AND CheckOut IS NULL THEN 0
+                  WHEN CheckIn IS NOT NULL THEN 1 ELSE 2 END, AttendanceId DESC;
 
     SELECT @WeekWork = ISNULL(SUM(WorkingHours), 0)
     FROM Attendance
@@ -792,6 +858,8 @@ BEGIN
         CASE WHEN @TodayProd > 8 THEN @TodayProd - 8 ELSE 0 END AS OvertimeHours,
         @TodayCheckIn AS CheckInTime,
         @TodayCheckOut AS CheckOutTime,
+        @LunchIn AS LunchInTime,
+        @LunchOut AS LunchOutTime,
         @TodayStatus AS TodayStatus;
 END
 GO
@@ -861,7 +929,7 @@ BEGIN
         T.TimesheetId,
         U.FirstName + ' ' + U.LastName AS EmployeeName,
         P.ProjectName,
-        T.CreatedAt,
+        T.[Date] AS CreatedAt,
         T.WorkHours,
         T.Status
     FROM Timesheets T
@@ -876,12 +944,12 @@ BEGIN
         (
             @Period = 'All'
             OR (@Period = 'Weekly'
-                AND T.CreatedAt >= DATEADD(DAY, -6, CAST(GETDATE() AS DATE)))
+                AND T.[Date] >= DATEADD(DAY, -6, CAST(GETDATE() AS DATE)))
             OR (@Period = 'Monthly'
-                AND MONTH(T.CreatedAt) = MONTH(GETDATE())
-                AND YEAR(T.CreatedAt) = YEAR(GETDATE()))
+                AND MONTH(T.[Date]) = MONTH(GETDATE())
+                AND YEAR(T.[Date]) = YEAR(GETDATE()))
         )
-    ORDER BY T.CreatedAt DESC;
+    ORDER BY T.[Date] DESC;
 END
 GO
 
@@ -905,7 +973,7 @@ BEGIN
         T.UserId,
         U.FirstName + ' ' + U.LastName AS EmployeeName,
         P.ProjectName,
-        T.CreatedAt,
+        T.[Date] AS CreatedAt,
         T.WorkHours,
         T.Status,
         T.ProjectId,
@@ -926,14 +994,14 @@ BEGIN
         (
             @Period = 'All'
             OR (@Period = 'Weekly'
-                AND T.CreatedAt >= DATEADD(DAY, -6, CAST(GETDATE() AS DATE)))
+                AND T.[Date] >= DATEADD(DAY, -6, CAST(GETDATE() AS DATE)))
             OR (@Period = 'Monthly'
-                AND MONTH(T.CreatedAt) = MONTH(GETDATE())
-                AND YEAR(T.CreatedAt) = YEAR(GETDATE()))
+                AND MONTH(T.[Date]) = MONTH(GETDATE())
+                AND YEAR(T.[Date]) = YEAR(GETDATE()))
         )
     ORDER BY
-        CASE WHEN UPPER(@SortOrder) = 'ASC' THEN T.CreatedAt END ASC,
-        CASE WHEN UPPER(@SortOrder) <> 'ASC' THEN T.CreatedAt END DESC
+        CASE WHEN UPPER(@SortOrder) = 'ASC' THEN T.[Date] END ASC,
+        CASE WHEN UPPER(@SortOrder) <> 'ASC' THEN T.[Date] END DESC
     OFFSET (@PageNumber - 1) * @PageSize ROWS
     FETCH NEXT @PageSize ROWS ONLY;
 END
@@ -1359,6 +1427,9 @@ CREATE OR ALTER PROCEDURE dbo.sp_Leave_AllocateDepartmentLeaves
     @LeavesCount INT
 AS
 BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+
     IF @LeavesCount <= 0
     BEGIN
         SELECT 'Leaves Must Be Greater Than Zero' AS Message;
@@ -1385,6 +1456,12 @@ BEGIN
         RETURN;
     END
 
+    IF EXISTS (SELECT 1 FROM MasterLeaveTypes WHERE LeaveTypeId = @LeaveTypeId AND [Status] = 'Inactive')
+    BEGIN
+        SELECT 'Leave Type Is Inactive' AS Message;
+        RETURN;
+    END
+
     IF EXISTS
     (
         SELECT 1
@@ -1398,10 +1475,12 @@ BEGIN
         RETURN;
     END
 
+    BEGIN TRANSACTION;
+
     DECLARE @DepartmentLeavesId INT;
 
     SELECT @DepartmentLeavesId = DepartmentLeavesId
-    FROM DepartmentLeaves
+    FROM DepartmentLeaves WITH (UPDLOCK, HOLDLOCK)
     WHERE DepartmentId = @DepartmentId
       AND LeaveTypeId = @LeaveTypeId;
 
@@ -1466,6 +1545,8 @@ BEGIN
           WHERE LB.UserId = U.UserId
             AND LB.LeaveTypeId = @LeaveTypeId
       );
+
+    COMMIT TRANSACTION;
 
     SELECT 'Department Leave Allocated Successfully' AS Message;
 END
@@ -2881,7 +2962,7 @@ BEGIN
         T.UserId,
         U.FirstName + ' ' + U.LastName AS EmployeeName,
         U.ProfilePicture AS EmployeeImage,
-        T.CreatedAt,
+        T.[Date] AS CreatedAt,
         P.ProjectName,
         T.WorkHours,
         T.Status,
@@ -2897,7 +2978,7 @@ BEGIN
         AND (@Status IS NULL OR T.Status = @Status)
         AND (@ProjectId IS NULL OR T.ProjectId = @ProjectId)
 
-    ORDER BY T.CreatedAt DESC
+    ORDER BY T.[Date] DESC
 
     OFFSET (@PageNumber - 1) * @PageSize ROWS
     FETCH NEXT @PageSize ROWS ONLY;
@@ -2916,7 +2997,7 @@ BEGIN
     SELECT
         T.TimesheetId,
         U.FirstName + ' ' + U.LastName AS EmployeeName,
-        T.CreatedAt,
+        T.[Date] AS CreatedAt,
         P.ProjectName,
         T.WorkHours,
         T.Status
@@ -2930,7 +3011,7 @@ BEGIN
         AND (@Status IS NULL OR T.Status = @Status OR @Status = 'All Status')
         AND (@ProjectId IS NULL OR T.ProjectId = @ProjectId)
 
-    ORDER BY T.CreatedAt DESC;
+    ORDER BY T.[Date] DESC;
 END
 GO
 
@@ -2954,7 +3035,7 @@ BEGIN
         T.UserId,
         T.ProjectId,  -- ADDED
         U.FirstName + ' ' + U.LastName AS EmployeeName,
-        T.CreatedAt,
+        T.[Date] AS CreatedAt,
         P.ProjectName,
         T.WorkHours,
         T.Status,
@@ -2969,7 +3050,7 @@ BEGIN
         AND (@Search IS NULL OR P.ProjectName LIKE '%' + @Search + '%')
         AND (@Status IS NULL OR @Status = 'All Status' OR T.Status = @Status)
         AND (@ProjectId IS NULL OR T.ProjectId = @ProjectId)
-    ORDER BY T.CreatedAt DESC
+    ORDER BY T.[Date] DESC
     OFFSET (@PageNumber - 1) * @PageSize ROWS
     FETCH NEXT @PageSize ROWS ONLY;
 END

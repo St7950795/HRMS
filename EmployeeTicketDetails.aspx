@@ -26,11 +26,9 @@
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <asp:HiddenField ID="ContentPageToken" runat="server" />
-    <asp:Button ID="DashboardLogout" runat="server" ClientIDMode="Static" Text="Sign out"
-        CssClass="d-none" CausesValidation="false" OnClick="SignOut_Click" />
-    <asp:PlaceHolder ID="FmStatus" runat="server" />
 
+    <asp:HiddenField ID="hfTicketId" runat="server" />
+    <asp:HiddenField ID="hfEmpId" runat="server" />
 
     <div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3">
         <div class="my-auto mb-2">
@@ -164,8 +162,8 @@
                 <asp:Repeater ID="rptFiles" runat="server">
                     <ItemTemplate>
                         <div class="mb-1">
-                            <a href='<%#: TicketAttachmentUrl(Eval("AttachmentId")) %>' target="_blank"><%#: Eval("FileName") %></a>
-                            <span class="text-muted"> - <%#: Eval("UploadedDate") %></span>
+                            <a href='<%# Eval("FilePath") %>' target="_blank"><%# Eval("FileName") %></a>
+                            <span class="text-muted"> - <%# Eval("UploadedDate") %></span>
                         </div>
                     </ItemTemplate>
                 </asp:Repeater>
@@ -180,9 +178,9 @@
             <asp:Repeater ID="rptReplies" runat="server">
                 <ItemTemplate>
                     <div class="tk-comment">
-                        <div class="tk-comment-name"><%#: Eval("RepliedBy") %></div>
-                        <div class="tk-comment-date"><%#: Eval("RepliedAt") %></div>
-                        <div><%#: Eval("ReplyMessage") %></div>
+                        <div class="tk-comment-name"><%# Eval("RepliedBy") %></div>
+                        <div class="tk-comment-date"><%# Eval("RepliedAt") %></div>
+                        <div><%# Eval("ReplyMessage") %></div>
                     </div>
                 </ItemTemplate>
             </asp:Repeater>
@@ -217,11 +215,11 @@
                     <asp:Repeater ID="rptHistory" runat="server">
                         <ItemTemplate>
                             <tr>
-                                <td><%#: Eval("ChangedDate") %></td>
-                                <td><%#: Eval("OldStatus") %></td>
-                                <td><%#: Eval("NewStatus") %></td>
-                                <td><%#: Eval("ChangedByName") %></td>
-                                <td><%#: Eval("Remarks") %></td>
+                                <td><%# Eval("ChangedDate") %></td>
+                                <td><%# Eval("OldStatus") %></td>
+                                <td><%# Eval("NewStatus") %></td>
+                                <td><%# Eval("ChangedByName") %></td>
+                                <td><%# Eval("Remarks") %></td>
                             </tr>
                         </ItemTemplate>
                     </asp:Repeater>

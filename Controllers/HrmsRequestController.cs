@@ -49,6 +49,15 @@ namespace HRMS_Main.Controllers
             return "employee.aspx";
         }
 
+        public void SignOut(string token)
+        {
+            if (!ValidForm(token)) return;
+
+            AuthenticatedSession.Clear(context);
+            context.Session.Abandon();
+            Redirect(PageUrl("login.aspx"));
+        }
+
         protected bool ValidForm(string token)
         {
             var expected = context.Session[FormToken] as string;

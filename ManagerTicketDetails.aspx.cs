@@ -6,28 +6,54 @@ using HRMS_Main.Service;
 
 namespace HRMS_Main
 {
-    public partial class ManagerTicketDetails : HRMS_Main.Controllers.TicketPage
+    public partial class ManagerTicketDetails : HRMS_Main.Controllers.DashboardPage
     {
         protected override string RequiredRole => "Manager";
-        private Ticket currentTicket;
+        ITicketService ticketService = new TicketService();
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            currentTicket = LoadAuthorizedTicket();
-            if (IsPostBack) return;
-            LoadEmployees();
-            LoadTicket();
-            if (Session["TicketMessage"] is string message)
+            if (!IsPostBack)
             {
-                Session.Remove("TicketMessage");
-                ShowFmMessage(message);
+                string idText = Request.QueryString["id"];
+
+                
+                if (idText == null)
+                {
+                    List<Ticket> all = ticketService.GetTickets("All", 0);
+                    if (all.Count == 0)
+                    {
+                        Response.Redirect("ManagerTickets.aspx");
+                    }
+
+                    idText = all[0].TicketId.ToString();
+                    foreach (Ticket t in all)
+                    {
+                        if (t.Status == "Open")
+                        {
+                            idText = t.TicketId.ToString();
+                            break;
+                        }
+                    }
+                }
+
+                hfTicketId.Value = idText;
+                LoadEmployees();
+                LoadTicket();
+
+                
+                if (Session["TicketMessage"] != null)
+                {
+                    ShowMessage(Session["TicketMessage"].ToString());
+                    Session["TicketMessage"] = null;
+                }
             }
         }
 
         private void LoadEmployees()
         {
-            int ticketId = TicketId;
-            ddlAssignTo.DataSource = Tickets.GetAssignableEmployees(ticketId);
+            int ticketId = int.Parse(hfTicketId.Value);
+            ddlAssignTo.DataSource = ticketService.GetAssignableEmployees(ticketId);
             ddlAssignTo.DataTextField = "EmployeeName";
             ddlAssignTo.DataValueField = "UserId";
             ddlAssignTo.DataBind();
@@ -35,21 +61,25 @@ namespace HRMS_Main
 
         private void LoadTicket()
         {
-            int ticketId = TicketId;
-            Ticket t = currentTicket;
+            int ticketId = int.Parse(hfTicketId.Value);
+            Ticket t = ticketService.GetTicketById(ticketId);
 
+            if (t.TicketId == 0)
+            {
+                Response.Redirect("ManagerTickets.aspx");
+            }
 
-            lblSubject.Text = Server.HtmlEncode(t.Subject);
-            lblPriority.Text = Server.HtmlEncode("• " + t.Priority);
+            lblSubject.Text = t.Subject;
+            lblPriority.Text = "• " + t.Priority;
             lblPriority.CssClass = "tk-priority tk-" + t.Priority;
-            lblTicketNo.Text = Server.HtmlEncode(t.TicketNo);
-            lblRaisedBy.Text = Server.HtmlEncode(t.RaisedByName);
-            lblStatus.Text = Server.HtmlEncode(t.Status);
-            lblAssignedTo.Text = Server.HtmlEncode(t.AssignedToName);
-            lblAssignedBy.Text = Server.HtmlEncode(t.AssignedByName);
+            lblTicketNo.Text = t.TicketNo;
+            lblRaisedBy.Text = t.RaisedByName;
+            lblStatus.Text = t.Status;
+            lblAssignedTo.Text = t.AssignedToName;
+            lblAssignedBy.Text = t.AssignedByName;
             lblUpdated.Text = t.UpdatedText;
             lblCommentCount.Text = t.CommentCount.ToString();
-            lblDescription.Text = Server.HtmlEncode(t.Description);
+            lblDescription.Text = t.Description;
 
             lblCreated.Text = ShowDate(t.CreatedAt);
             lblAssignedDate.Text = ShowDate(t.AssignedDate);
@@ -68,30 +98,30 @@ namespace HRMS_Main
             }
 
             
-            TicketResolution r = Tickets.GetResolution(ticketId);
+            TicketResolution r = ticketService.GetResolution(ticketId);
             if (r.Solution != null)
             {
                 pnlSolution.Visible = true;
-                lblSolution.Text = Server.HtmlEncode(r.Solution);
-                lblNotes.Text = Server.HtmlEncode(ShowDate(r.ResolutionNotes));
-                lblResolvedBy.Text = Server.HtmlEncode(r.ResolvedByName);
-                lblResolvedOn.Text = Server.HtmlEncode(r.ResolvedDate);
+                lblSolution.Text = r.Solution;
+                lblNotes.Text = ShowDate(r.ResolutionNotes);
+                lblResolvedBy.Text = r.ResolvedByName;
+                lblResolvedOn.Text = r.ResolvedDate;
             }
 
             
-            List<TicketAttachment> files = Tickets.GetAttachments(ticketId);
+            List<TicketAttachment> files = ticketService.GetAttachments(ticketId);
             pnlFiles.Visible = (files.Count > 0);
             rptFiles.DataSource = files;
             rptFiles.DataBind();
 
            
-            List<TicketReply> replies = Tickets.GetReplies(ticketId);
+            List<TicketReply> replies = ticketService.GetReplies(ticketId);
             rptReplies.DataSource = replies;
             rptReplies.DataBind();
             lblNoReplies.Visible = (replies.Count == 0);
 
             
-            rptHistory.DataSource = Tickets.GetHistory(ticketId);
+            rptHistory.DataSource = ticketService.GetHistory(ticketId);
             rptHistory.DataBind();
         }
 
@@ -106,26 +136,45 @@ namespace HRMS_Main
         
         protected void btnAssign_Click(object sender, EventArgs e)
         {
-            if (!int.TryParse(ddlAssignTo.SelectedValue, out int assignedTo) || txtAssignComment.Text.Trim().Length > 500)
+            int ticketId = int.Parse(hfTicketId.Value);
+            Ticket t = ticketService.GetTicketById(ticketId);
+
+           
+            if (t.Status != "Open")
             {
-                ShowFmMessage("Choose an assignee and enter a comment of up to 500 characters.");
+                GoBack("This ticket is already assigned");
                 return;
             }
-            if (SaveTicketAction(null, _ => Tickets.AssignTicket(TicketId, assignedTo, txtAssignComment.Text.Trim())))
-                GoBack("Ticket assigned.");
+
+            int assignedTo = int.Parse(ddlAssignTo.SelectedValue);
+            ticketService.AssignTicketByManager(ticketId, assignedTo, txtAssignComment.Text.Trim());
+
+            GoBack("Ticket Assigned Successfully!!!");
         }
 
         
         protected void btnContinue_Click(object sender, EventArgs e)
         {
-            if (SaveTicketAction(null, _ => Tickets.StartWork(TicketId))) GoBack("Work started.");
+            int ticketId = int.Parse(hfTicketId.Value);
+            Ticket t = ticketService.GetTicketById(ticketId);
+
+            if (t.Status != "Reopened")
+            {
+                GoBack("This ticket is not reopened");
+                return;
+            }
+
+            
+            ticketService.StartWork(ticketId, t.AssignedTo);
+
+            GoBack("Work Started!!!");
         }
 
        
         private void GoBack(string message)
         {
             Session["TicketMessage"] = message;
-            Response.Redirect("ManagerTicketDetails.aspx?id=" + TicketId.ToString());
+            Response.Redirect("ManagerTicketDetails.aspx?id=" + hfTicketId.Value);
         }
 
         private void ShowMessage(string message)

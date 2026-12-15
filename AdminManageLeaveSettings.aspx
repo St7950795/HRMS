@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Manage Leave Settings" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AdminManageLeaveSettings.aspx.cs" Inherits="HRMS_Main.Controller.AdminManageLeaveSettings" %>
+<%@ Page Title="Manage Leave Settings" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AdminManageLeaveSettings.aspx.cs" Inherits="HRMS_Main.Controller.AdminManageLeaveSettings" %>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <asp:HiddenField ID="ContentPageToken" runat="server" />
@@ -24,7 +24,7 @@
             <asp:Label ID="lblSuccess" runat="server"
                 CssClass="alert alert-success d-block"
                 Visible="false">
-            </asp:Label>
+            </asp:Label> <a class="ms-2" href="<%: ResolveUrl("~/AdminDepartmentLeaveDetails.aspx") %>">View Department Leave Details</a>
 
             <asp:Label ID="lblError" runat="server"
                 CssClass="alert alert-danger d-block"

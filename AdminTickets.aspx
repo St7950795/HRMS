@@ -1,4 +1,4 @@
-<%@ Page Title="" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AdminTickets.aspx.cs" Inherits="HRMS_Main.AdminTickets" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AdminTickets.aspx.cs" Inherits="HRMS_Main.AdminTickets" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style>
         .tk-stat { background:#fff; border:1px solid #E5E7EB; border-radius:10px; padding:20px 22px; height:100%; display:flex; justify-content:space-between; align-items:flex-end; box-shadow:0 1px 3px rgba(0,0,0,0.05); }
@@ -33,10 +33,6 @@
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <asp:HiddenField ID="ContentPageToken" runat="server" />
-    <asp:Button ID="DashboardLogout" runat="server" ClientIDMode="Static" Text="Sign out"
-        CssClass="d-none" CausesValidation="false" OnClick="SignOut_Click" />
-    <asp:PlaceHolder ID="FmStatus" runat="server" />
 
     <!-- Page title, breadcrumb and button -->
     <div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3">
@@ -167,22 +163,22 @@
             <div id="ticketContainer">
                 <asp:Repeater ID="rptTickets" runat="server">
                     <ItemTemplate>
-                        <div class="tk-card" data-id='<%#: Eval("TicketId") %>'
-                            data-priority='<%#: Eval("Priority") %>' data-status='<%#: Eval("Status") %>'>
+                        <div class="tk-card" data-id='<%# Eval("TicketId") %>'
+                            data-priority='<%# Eval("Priority") %>' data-status='<%# Eval("Status") %>'>
                             <div class="tk-card-head">
-                                <a class="tk-card-title" href='AdminTicketDetails.aspx?id=<%#: Eval("TicketId") %>'><%#: Eval("Subject") %></a>
-                                <span class='tk-priority tk-<%#: Eval("Priority") %>'>&bull; <%#: Eval("Priority") %></span>
+                                <a class="tk-card-title" href='AdminTicketDetails.aspx?id=<%# Eval("TicketId") %>'><%# Eval("Subject") %></a>
+                                <span class='tk-priority tk-<%# Eval("Priority") %>'>&bull; <%# Eval("Priority") %></span>
                             </div>
                             <div class="tk-card-body">
-                                <span class="tk-chip"><%#: Eval("TicketNo") %></span>
+                                <span class="tk-chip"><%# Eval("TicketNo") %></span>
                                 <div>
-                                    <span class="tk-subject">Raised by <%#: Eval("RaisedByName") %></span>
-                                    <span class="tk-status">&bull; <%#: Eval("Status") %></span>
+                                    <span class="tk-subject">Raised by <%# Eval("RaisedByName") %></span>
+                                    <span class="tk-status">&bull; <%# Eval("Status") %></span>
                                 </div>
                                 <div class="tk-info">
-                                    <span>Assigned to <%#: Eval("AssignedToName") %></span>
-                                    <span>Assigned by <%#: Eval("AssignedByName") %></span>
-                                    <span><%#: Eval("UpdatedText") %></span>
+                                    <span>Assigned to <%# Eval("AssignedToName") %></span>
+                                    <span>Assigned by <%# Eval("AssignedByName") %></span>
+                                    <span><%# Eval("UpdatedText") %></span>
                                 </div>
                             </div>
                         </div>
@@ -199,8 +195,8 @@
                 <asp:Repeater ID="rptStatus" runat="server">
                     <ItemTemplate>
                         <div class="tk-side-row">
-                            <span><%#: Eval("Key") %></span>
-                            <span class="tk-side-count"><%#: Eval("Value") %></span>
+                            <span><%# Eval("Key") %></span>
+                            <span class="tk-side-count"><%# Eval("Value") %></span>
                         </div>
                     </ItemTemplate>
                 </asp:Repeater>
