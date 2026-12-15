@@ -8,15 +8,16 @@ namespace HRMS_Main.Controllers
 {
     public class DashboardPage : Page
     {
+        protected virtual bool UsesPageController => false;
         protected Dashboard Dashboard { get; private set; }
         protected virtual string RequiredRole => null;
         protected int? SignedInDepartmentId => Controller?.SignedInDepartmentId;
         private Profile contentProfile;
-        public string LogoutToken => Controller.Token;
-        public Profile SignedInProfile => Dashboard?.Profile ?? contentProfile;
+        public virtual string LogoutToken => Controller.Token;
+        public virtual Profile SignedInProfile => Dashboard?.Profile ?? contentProfile;
         public bool IsAdmin => SidebarRole == "Admin";
-        public string SidebarRole => Dashboard?.Account.Role ?? (contentProfile != null ? RequiredRole : "Employee");
-        public string DashboardUrl => ResolveUrl(Dashboard == null && contentProfile == null
+        public virtual string SidebarRole => Dashboard?.Account.Role ?? (contentProfile != null ? RequiredRole : "Employee");
+        public virtual string DashboardUrl => ResolveUrl(Dashboard == null && contentProfile == null
             ? AppRelativeVirtualPath : "~/" + HrmsController.DashboardPage(SidebarRole));
         protected TextBox DepartmentName;
         protected Repeater DepartmentRows;
@@ -41,6 +42,7 @@ namespace HRMS_Main.Controllers
 
         protected override void OnInit(EventArgs e)
         {
+            if (UsesPageController) { base.OnInit(e); return; }
             Controller = new HrmsController(Context);
             ViewStateUserKey = Controller.Token;
             if (RequiredRole == null)
@@ -63,7 +65,7 @@ namespace HRMS_Main.Controllers
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
-            if (IsPostBack || SignedInProfile == null) return;
+            if (UsesPageController || IsPostBack || SignedInProfile == null) return;
 
             if (Dashboard == null)
             {

@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Employee Details" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" Inherits="HRMS_Main.Controllers.EmployeeDetailsPage" %>
+﻿<%@ Page Title="Employee Details" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" Inherits="HRMS_Main.PageHandlers.EmployeeDetailsController" %>
 <asp:Content ID="MainContent" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <h2 class="mb-3">Employee Details</h2>
     <div class="card mb-3">

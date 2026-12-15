@@ -557,7 +557,9 @@
     <Content Include="AddRole.aspx" />
     <Content Include="AddDesignation.aspx" />
     <Content Include="EmployeeDetails.aspx" />
-    <Compile Include="Controllers\EmployeeAdministrationPages.cs" />
+    <Compile Include="Controllers\EmployeeAdministrationPages.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="Services\EmployeeAdministrationService.cs" />
     <Content Include="OrganizationList.aspx" />
     <Compile Include="OrganizationList.aspx.cs">

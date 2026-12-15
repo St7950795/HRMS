@@ -1,4 +1,4 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="login.aspx.cs" Inherits="HRMS_Main.Login" Async="true" %>
+<%@ Page Language="C#" AutoEventWireup="true" Inherits="HRMS_Main.PageHandlers.LoginController" Async="true" %>
 <!DOCTYPE html>
 <html lang="en">
 

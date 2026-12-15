@@ -1,4 +1,4 @@
-<%@ Page Title="Admin Dashboard" Language="C#" MasterPageFile="~/Admin.Master" Inherits="HRMS_Main.Controllers.DashboardPage" %>
+<%@ Page Title="Admin Dashboard" Language="C#" MasterPageFile="~/Admin.Master" Inherits="HRMS_Main.PageHandlers.AdminDashboardController" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -2298,7 +2298,7 @@
                     <thead><tr><th>Task</th><th>Project</th><th>Deadline</th><th>Status</th><th>Actions</th></tr></thead>
                     <tbody>
                         <% if (Dashboard.Tasks.Count == 0) { %><tr><td colspan="5">No tasks to display.</td></tr><% } %>
-                        <asp:Repeater ID="TaskRows" runat="server" ItemType="HRMS_Main.ViewModels.TaskRow" OnItemCommand="TaskRows_ItemCommand">
+                        <asp:Repeater ID="TaskRows" runat="server" ItemType="HRMS_Main.PageHandlers.TaskRow" OnItemCommand="TaskRows_ItemCommand">
                             <ItemTemplate>
                                 <tr>
                                     <td><%#: Item.Name %></td><td><%#: Item.Project %></td>
@@ -2319,7 +2319,7 @@
                     <thead><tr><th>Employee</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Status</th><th>Actions</th></tr></thead>
                     <tbody>
                         <% if (Dashboard.Leaves.Count == 0) { %><tr><td colspan="7">No leave requests for this year.</td></tr><% } %>
-                        <asp:Repeater ID="LeaveRows" runat="server" ItemType="HRMS_Main.ViewModels.LeaveRow" OnItemCommand="LeaveRows_ItemCommand">
+                        <asp:Repeater ID="LeaveRows" runat="server" ItemType="HRMS_Main.PageHandlers.LeaveRow" OnItemCommand="LeaveRows_ItemCommand">
                             <ItemTemplate>
                                 <tr>
                                     <td><%#: Item.Name %></td><td><%#: Item.Type %></td>

@@ -1,7 +1,7 @@
-<%@ Page Title="Departments" Language="C#" MasterPageFile="~/Admin.Master" Inherits="HRMS_Main.Controllers.DashboardPage" %>
+<%@ Page Title="Departments" Language="C#" AutoEventWireup="true" MasterPageFile="~/Admin.Master" Inherits="HRMS_Main.PageHandlers.DepartmentController" %>
 <asp:Content ID="DepartmentContent" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <% if (IsAdmin) { %>
-        <asp:HiddenField ID="DashboardToken" runat="server" />
+        <asp:HiddenField ID="ContentPageToken" runat="server" />
         <div class="d-flex align-items-center justify-content-between page-breadcrumb mb-3">
             <h2 class="mb-1">Departments</h2>
             <asp:Button ID="DashboardLogout" runat="server" ClientIDMode="Static" Text="Sign Out" CssClass="btn btn-white" OnClick="SignOut_Click" />
@@ -11,9 +11,10 @@
         <% } %>
         <div class="card">
             <div class="card-header"><h5>Add Department</h5></div>
+            <asp:Label ID="Result" runat="server" Visible="false" role="status" />
             <div class="card-body">
-                <asp:Label runat="server" AssociatedControlID="DepartmentName" CssClass="form-label" Text="Department Name" />
-                <asp:TextBox ID="DepartmentName" runat="server" CssClass="form-control mb-3" MaxLength="150" />
+                <asp:Label runat="server" AssociatedControlID="NameInput" CssClass="form-label" Text="Department Name" />
+                <asp:TextBox ID="NameInput" runat="server" CssClass="form-control mb-3" MaxLength="150" />
                 <asp:Button ID="AddDepartmentButton" runat="server" Text="Add Department" CssClass="btn btn-primary" OnClick="AddDepartment_Click" />
             </div>
         </div>
@@ -22,7 +23,7 @@
                 <table class="table">
                     <thead><tr><th>Department</th><th>Status</th></tr></thead>
                     <tbody>
-                        <asp:Repeater ID="DepartmentRows" runat="server" ItemType="HRMS_Main.ViewModels.DepartmentRow">
+                        <asp:Repeater ID="Rows" runat="server" ItemType="HRMS_Main.PageHandlers.DepartmentModel">
                             <ItemTemplate><tr><td><%#: Item.Name %></td><td><%#: Item.Status %></td></tr></ItemTemplate>
                         </asp:Repeater>
                     </tbody>

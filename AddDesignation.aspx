@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Add Designation" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" Inherits="HRMS_Main.Controllers.AddDesignationPage" %>
+﻿<%@ Page Title="Add Designation" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" Inherits="HRMS_Main.PageHandlers.AddDesignationController" %>
 <asp:Content ID="MainContent" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <h2 class="mb-3">Add Designation</h2>
     <div class="card mb-3">

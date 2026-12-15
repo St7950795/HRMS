@@ -1,53 +1,11 @@
 using System;
-using System.Configuration;
 using System.Globalization;
 using System.Web;
 using System.Web.Security;
-using System.Web.UI;
-using System.Web.UI.WebControls;
-using HRMS_Main.Controllers;
 using HRMS_Main.Models;
 
 namespace HRMS_Main
 {
-    public partial class Login : Page
-    {
-        private LoginController controller;
-        protected TextBox EmailAddress;
-        protected TextBox Password;
-        protected CheckBox RememberMe;
-        protected HiddenField LoginToken;
-        protected string LoginLogo => ConfigurationManager.AppSettings["LoginLogo"] ??
-            (string.IsNullOrWhiteSpace(controller.Brand?.Logo) ? "template/assets/img/logo.svg" : "login.aspx?organizationLogo=1");
-        protected string OrganizationName => ConfigurationManager.AppSettings["LoginOrganizationName"] ?? controller.Brand?.Name ?? "Pulse360";
-        protected string LoginError => controller.Message;
-        protected override void OnInit(EventArgs e)
-        {
-            controller = new LoginController(Context);
-            ViewStateUserKey = controller.Token;
-            base.OnInit(e);
-        }
-
-        protected void Page_Load(object sender, EventArgs e)
-        {
-            var logoutToken = Request.Form["LogoutToken"];
-            if (Request.HttpMethod == "POST" && logoutToken != null)
-            {
-                controller.SignOut(logoutToken);
-                return;
-            }
-
-            if (!IsPostBack) LoginToken.Value = controller.Token;
-            RememberMe.InputAttributes["class"] = "form-check-input";
-            RegisterAsyncTask(new PageAsyncTask(controller.HandleLogin));
-        }
-
-        protected void SignIn_Click(object sender, EventArgs e)
-        {
-            controller.SignIn(LoginToken.Value, EmailAddress, Password, RememberMe.Checked);
-        }
-    }
-
     internal sealed class AuthenticatedSession
     {
         private const string SessionKey = "HrmsAuthenticatedSession";

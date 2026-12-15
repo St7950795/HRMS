@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Add Role" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" Inherits="HRMS_Main.Controllers.AddRolePage" %>
+﻿<%@ Page Title="Add Role" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" Inherits="HRMS_Main.PageHandlers.AddRoleController" %>
 <asp:Content ID="MainContent" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <h2 class="mb-3">Add Role</h2>
     <div class="card mb-3">
