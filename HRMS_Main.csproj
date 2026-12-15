@@ -554,6 +554,11 @@
     <Content Include="AddTaskBoard.aspx" />
     <Content Include="admin.aspx" />
     <Content Include="departments.aspx" />
+    <Content Include="AddRole.aspx" />
+    <Content Include="AddDesignation.aspx" />
+    <Content Include="EmployeeDetails.aspx" />
+    <Compile Include="Controllers\EmployeeAdministrationPages.cs" />
+    <Compile Include="Services\EmployeeAdministrationService.cs" />
     <Content Include="OrganizationList.aspx" />
     <Compile Include="OrganizationList.aspx.cs">
       <DependentUpon>OrganizationList.aspx</DependentUpon>

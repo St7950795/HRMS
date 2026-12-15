@@ -38,11 +38,11 @@
 						</a>
 						<ul>
 							<li><a href="<%: ResolveUrl("~/departments.aspx") %>">Add Department</a></li>
-							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Add Role</a></li>
-							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Add Designation</a></li>
+							<li><a href="<%: ResolveUrl("~/AddRole.aspx") %>">Add Role</a></li>
+							<li><a href="<%: ResolveUrl("~/AddDesignation.aspx") %>">Add Designation</a></li>
 							<li><a href="<%: dashboard %>#team-members">Employee List</a></li>
 							<li><a href="<%: dashboard %>#team-members">Employee Grid</a></li>
-							<li><a aria-disabled="true" class="text-muted" title="This page is unavailable in HRMS">Employee Details</a></li>
+							<li><a href="<%: ResolveUrl("~/EmployeeDetails.aspx") %>">Employee Details</a></li>
 						</ul>
 					</li>
 
