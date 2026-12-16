@@ -1,39 +1,65 @@
-using HRMS_Main.Services;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Globalization;
+using System.Web;
 using HRMS_Main.IService;
 using HRMS_Main.Model;
+using HRMS_Main.Services;
 
 namespace HRMS_Main.Service
 {
-    public class EmployeeTimesheetService : IEmployeeTimesheetService
+    public class EmployeeTimesheetService : IEmployeeTimesheetService, IDisposable
     {
-        private readonly string cs = Database.ConnectionString;
+        SqlConnection conn;
+
+        public EmployeeTimesheetService()
+        {
+            string connStr;
+            if (ConfigurationManager.ConnectionStrings["dbconn"] != null)
+                connStr = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
+            else
+                connStr = Database.ConnectionString;
+
+            conn = new SqlConnection(connStr);
+            conn.Open();
+            HttpContext.Current?.DisposeOnPipelineCompleted(conn);
+        }
+
+        public void Dispose()
+        {
+            conn.Dispose();
+        }
+
+        private static string SqlText(string value)
+        {
+            if (value == null) return "NULL";
+            return "N'" + value.Replace("'", "''") + "'";
+        }
+
+        private static string SqlDate(DateTime? value)
+        {
+            if (!value.HasValue) return "NULL";
+            return "'" + value.Value.ToString("yyyyMMdd", CultureInfo.InvariantCulture) + "'";
+        }
 
         public List<TimesheetProjectModel> GetProjects()
         {
             List<TimesheetProjectModel> list = new List<TimesheetProjectModel>();
 
-            using (SqlConnection con = new SqlConnection(cs))
-            using (SqlCommand cmd = new SqlCommand("sp_Timesheet_GetProjects", con))
+            string q = "exec dbo.sp_Timesheet_GetProjects";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                cmd.CommandType = CommandType.StoredProcedure;
-                con.Open();
-
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                while (r.Read())
                 {
-                    while (dr.Read())
+                    list.Add(new TimesheetProjectModel
                     {
-                        list.Add(new TimesheetProjectModel
-                        {
-                            ProjectId = Convert.ToInt32(dr["ProjectId"]),
-                            ProjectName = dr["ProjectName"] == DBNull.Value
-                                ? ""
-                                : dr["ProjectName"].ToString()
-                        });
-                    }
+                        ProjectId = int.Parse(r["ProjectId"].ToString()),
+                        ProjectName = r["ProjectName"].ToString()
+                    });
                 }
             }
 
@@ -48,50 +74,36 @@ namespace HRMS_Main.Service
         {
             List<EmployeeTimesheetModel> list = new List<EmployeeTimesheetModel>();
 
-            using (SqlConnection con = new SqlConnection(cs))
-            using (SqlCommand cmd = new SqlCommand("sp_Employee_GetTimesheetList", con))
+            string periodSql = SqlText(string.IsNullOrWhiteSpace(period) ? "All" : period);
+            string searchSql = SqlText(string.IsNullOrWhiteSpace(search) ? null : search.Trim());
+            string sortOrderSql = SqlText(string.IsNullOrWhiteSpace(sortOrder) ? "DESC" : sortOrder);
+            string q = $"exec dbo.sp_Employee_GetTimesheetList {userId}, {periodSql}, {searchSql}, " +
+                       $"{sortOrderSql}, 1, 10000";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@UserId", userId);
-                cmd.Parameters.AddWithValue("@Period",
-                    string.IsNullOrWhiteSpace(period) ? "All" : period);
-                cmd.Parameters.AddWithValue("@Search",
-                    string.IsNullOrWhiteSpace(search) ? (object)DBNull.Value : search.Trim());
-                cmd.Parameters.AddWithValue("@SortOrder",
-                    string.IsNullOrWhiteSpace(sortOrder) ? "DESC" : sortOrder);
-                cmd.Parameters.AddWithValue("@PageNumber", 1);
-                cmd.Parameters.AddWithValue("@PageSize", 10000);
-
-                con.Open();
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                while (r.Read())
                 {
-                    while (dr.Read())
+                    list.Add(new EmployeeTimesheetModel
                     {
-                        list.Add(new EmployeeTimesheetModel
-                        {
-                            TimesheetId = Convert.ToInt32(dr["TimesheetId"]),
-                            UserId = Convert.ToInt32(dr["UserId"]),
-                            ProjectId = dr["ProjectId"] == DBNull.Value
-                                ? 0
-                                : Convert.ToInt32(dr["ProjectId"]),
-                            EmployeeName = dr["EmployeeName"] == DBNull.Value
-                                ? ""
-                                : dr["EmployeeName"].ToString(),
-                            ProjectName = dr["ProjectName"] == DBNull.Value
-                                ? ""
-                                : dr["ProjectName"].ToString(),
-                            CreatedAt = Convert.ToDateTime(dr["CreatedAt"]),
-                            WorkHours = dr["WorkHours"] == DBNull.Value
-                                ? 0m
-                                : Convert.ToDecimal(dr["WorkHours"]),
-                            Status = dr["Status"] == DBNull.Value
-                                ? "Draft"
-                                : dr["Status"].ToString(),
-                            TotalRecords = dr["TotalRecords"] == DBNull.Value
-                                ? 0
-                                : Convert.ToInt32(dr["TotalRecords"])
-                        });
-                    }
+                        TimesheetId = int.Parse(r["TimesheetId"].ToString()),
+                        UserId = int.Parse(r["UserId"].ToString()),
+                        ProjectId = r["ProjectId"] == DBNull.Value
+                            ? 0
+                            : int.Parse(r["ProjectId"].ToString()),
+                        EmployeeName = r["EmployeeName"].ToString(),
+                        ProjectName = r["ProjectName"].ToString(),
+                        CreatedAt = Convert.ToDateTime(r["CreatedAt"]),
+                        WorkHours = r["WorkHours"] == DBNull.Value
+                            ? 0m
+                            : decimal.Parse(r["WorkHours"].ToString()),
+                        Status = r["Status"] == DBNull.Value
+                            ? "Draft"
+                            : r["Status"].ToString(),
+                        TotalRecords = r["TotalRecords"] == DBNull.Value
+                            ? 0
+                            : int.Parse(r["TotalRecords"].ToString())
+                    });
                 }
             }
 
@@ -104,36 +116,24 @@ namespace HRMS_Main.Service
             DateTime workDate,
             decimal workHours)
         {
-            using (SqlConnection con = new SqlConnection(cs))
-            using (SqlCommand cmd = new SqlCommand("sp_Employee_AddTimesheet", con))
-            {
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@UserId", userId);
-                cmd.Parameters.AddWithValue("@ProjectId", projectId);
-                cmd.Parameters.AddWithValue("@WorkDate", workDate.Date);
-                cmd.Parameters.AddWithValue("@WorkHours", workHours);
+            string workHoursSql = workHours.ToString(CultureInfo.InvariantCulture);
+            string q = $"exec dbo.sp_Employee_AddTimesheet {userId}, {projectId}, {SqlDate(workDate.Date)}, " +
+                       $"{workHoursSql}";
+            SqlCommand cmd = new SqlCommand(q, conn);
 
-                con.Open();
-                object result = cmd.ExecuteScalar();
-                return result == null ? "Timesheet added." : result.ToString();
-            }
+            object result = cmd.ExecuteScalar();
+            return result == null ? "Timesheet added." : result.ToString();
         }
 
         public string SendForApproval(
             int userId,
             string timesheetIds)
         {
-            using (SqlConnection con = new SqlConnection(cs))
-            using (SqlCommand cmd = new SqlCommand("sp_Employee_SendTimesheetForApproval", con))
-            {
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@UserId", userId);
-                cmd.Parameters.AddWithValue("@TimesheetIds", timesheetIds);
+            string q = $"exec dbo.sp_Employee_SendTimesheetForApproval {userId}, {SqlText(timesheetIds)}";
+            SqlCommand cmd = new SqlCommand(q, conn);
 
-                con.Open();
-                object result = cmd.ExecuteScalar();
-                return result == null ? "Sent for approval." : result.ToString();
-            }
+            object result = cmd.ExecuteScalar();
+            return result == null ? "Sent for approval." : result.ToString();
         }
 
         public List<EmployeeTimesheetModel> GetTimesheetExport(
@@ -143,39 +143,27 @@ namespace HRMS_Main.Service
         {
             List<EmployeeTimesheetModel> list = new List<EmployeeTimesheetModel>();
 
-            using (SqlConnection con = new SqlConnection(cs))
-            using (SqlCommand cmd = new SqlCommand("sp_Employee_GetTimesheetExport", con))
+            string periodSql = SqlText(string.IsNullOrWhiteSpace(period) ? "All" : period);
+            string searchSql = SqlText(string.IsNullOrWhiteSpace(search) ? null : search.Trim());
+            string q = $"exec dbo.sp_Employee_GetTimesheetExport {userId}, {periodSql}, {searchSql}";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@UserId", userId);
-                cmd.Parameters.AddWithValue("@Period",
-                    string.IsNullOrWhiteSpace(period) ? "All" : period);
-                cmd.Parameters.AddWithValue("@Search",
-                    string.IsNullOrWhiteSpace(search) ? (object)DBNull.Value : search.Trim());
-
-                con.Open();
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                while (r.Read())
                 {
-                    while (dr.Read())
+                    list.Add(new EmployeeTimesheetModel
                     {
-                        list.Add(new EmployeeTimesheetModel
-                        {
-                            TimesheetId = Convert.ToInt32(dr["TimesheetId"]),
-                            EmployeeName = dr["EmployeeName"] == DBNull.Value
-                                ? ""
-                                : dr["EmployeeName"].ToString(),
-                            ProjectName = dr["ProjectName"] == DBNull.Value
-                                ? ""
-                                : dr["ProjectName"].ToString(),
-                            CreatedAt = Convert.ToDateTime(dr["CreatedAt"]),
-                            WorkHours = dr["WorkHours"] == DBNull.Value
-                                ? 0m
-                                : Convert.ToDecimal(dr["WorkHours"]),
-                            Status = dr["Status"] == DBNull.Value
-                                ? "Draft"
-                                : dr["Status"].ToString()
-                        });
-                    }
+                        TimesheetId = int.Parse(r["TimesheetId"].ToString()),
+                        EmployeeName = r["EmployeeName"].ToString(),
+                        ProjectName = r["ProjectName"].ToString(),
+                        CreatedAt = Convert.ToDateTime(r["CreatedAt"]),
+                        WorkHours = r["WorkHours"] == DBNull.Value
+                            ? 0m
+                            : decimal.Parse(r["WorkHours"].ToString()),
+                        Status = r["Status"] == DBNull.Value
+                            ? "Draft"
+                            : r["Status"].ToString()
+                    });
                 }
             }
 

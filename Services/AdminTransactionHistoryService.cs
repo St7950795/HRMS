@@ -1,16 +1,42 @@
-using HRMS_Main.Services;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Web;
 using HRMS_Main.IService;
 using HRMS_Main.Model;
+using HRMS_Main.Services;
 
 namespace HRMS_Main.Service
 {
-    public class AdminTransactionHistoryService : IAdminTransactionHistoryService
+    public class AdminTransactionHistoryService : IAdminTransactionHistoryService, IDisposable
     {
-        string cs = Database.ConnectionString;
+        SqlConnection conn;
+
+        public AdminTransactionHistoryService()
+        {
+            string connStr;
+            if (ConfigurationManager.ConnectionStrings["dbconn"] != null)
+                connStr = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
+            else
+                connStr = Database.ConnectionString;
+
+            conn = new SqlConnection(connStr);
+            conn.Open();
+            HttpContext.Current?.DisposeOnPipelineCompleted(conn);
+        }
+
+        public void Dispose()
+        {
+            conn.Dispose();
+        }
+
+        private static string SqlText(string value)
+        {
+            if (value == null) return "NULL";
+            return "N'" + value.Replace("'", "''") + "'";
+        }
 
         private string[] _departmentsCache;
         private string[] _designationsCache;
@@ -20,25 +46,20 @@ namespace HRMS_Main.Service
             List<string> depts = new List<string>();
             List<string> desigs = new List<string>();
 
-            using (SqlConnection con = new SqlConnection(cs))
+            string q = "exec dbo.sp_Payroll_GetTransactionFilters";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                SqlCommand cmd = new SqlCommand("sp_Payroll_GetTransactionFilters", con);
-                cmd.CommandType = CommandType.StoredProcedure;
-                con.Open();
-
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                while (r.Read())
                 {
-                    while (dr.Read())
-                    {
-                        depts.Add(dr["DepartmentName"].ToString().Trim());
-                    }
+                    depts.Add(r["DepartmentName"].ToString().Trim());
+                }
 
-                    if (dr.NextResult())
+                if (r.NextResult())
+                {
+                    while (r.Read())
                     {
-                        while (dr.Read())
-                        {
-                            desigs.Add(dr["DesignationName"].ToString().Trim());
-                        }
+                        desigs.Add(r["DesignationName"].ToString().Trim());
                     }
                 }
             }
@@ -67,43 +88,38 @@ namespace HRMS_Main.Service
         {
             List<PayslipTransactionItemModel> list = new List<PayslipTransactionItemModel>();
 
-            using (SqlConnection con = new SqlConnection(cs))
+            string monthSql = SqlText(string.IsNullOrWhiteSpace(month) ? null : month.Trim());
+            string yearSql = year.HasValue ? year.ToString() : "NULL";
+            string departmentSql = SqlText(string.IsNullOrWhiteSpace(department) ? null : department.Trim());
+            string designationSql = SqlText(string.IsNullOrWhiteSpace(designation) ? null : designation.Trim());
+            string q = $"exec dbo.sp_Payroll_GetTransactionHistory {monthSql}, {yearSql}, {departmentSql}, " +
+                       $"{designationSql}, NULL, NULL, NULL";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                SqlCommand cmd = new SqlCommand("sp_Payroll_GetTransactionHistory", con);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                cmd.Parameters.AddWithValue("@Month", string.IsNullOrWhiteSpace(month) ? (object)DBNull.Value : month.Trim());
-                cmd.Parameters.AddWithValue("@Year", year.HasValue ? (object)year.Value : DBNull.Value);
-                cmd.Parameters.AddWithValue("@Department", string.IsNullOrWhiteSpace(department) ? (object)DBNull.Value : department.Trim());
-                cmd.Parameters.AddWithValue("@Designation", string.IsNullOrWhiteSpace(designation) ? (object)DBNull.Value : designation.Trim());
-
-                con.Open();
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                while (r.Read())
                 {
-                    while (dr.Read())
-                    {
-                        string m = dr["Month"].ToString();
-                        int y = Convert.ToInt32(dr["Year"]);
+                    string m = r["Month"].ToString();
+                    int y = int.Parse(r["Year"].ToString());
 
-                        list.Add(new PayslipTransactionItemModel
-                        {
-                            PayslipId = Convert.ToInt32(dr["PayslipId"]),
-                            UserId = Convert.ToInt32(dr["UserId"]),
-                            EmployeeName = dr["EmployeeName"].ToString(),
-                            DesignationName = dr["DesignationName"].ToString(),
-                            ProfilePicture = dr["ProfilePicture"].ToString(),
-                            Email = dr["Email"].ToString(),
-                            PhoneNumber = dr["PhoneNumber"].ToString(),
-                            DepartmentName = dr["DepartmentName"].ToString(),
-                            GeneratedDate = Convert.ToDateTime(dr["GeneratedDate"]),
-                            Month = m,
-                            Year = y,
-                            MonthYearDisplay = m + " / " + y,
-                            TotalSalary = Convert.ToDecimal(dr["TotalSalary"]),
-                            NetSalary = Convert.ToDecimal(dr["NetSalary"]),
-                            PayslipPath = dr["PayslipPath"].ToString()
-                        });
-                    }
+                    list.Add(new PayslipTransactionItemModel
+                    {
+                        PayslipId = int.Parse(r["PayslipId"].ToString()),
+                        UserId = int.Parse(r["UserId"].ToString()),
+                        EmployeeName = r["EmployeeName"].ToString(),
+                        DesignationName = r["DesignationName"].ToString(),
+                        ProfilePicture = r["ProfilePicture"].ToString(),
+                        Email = r["Email"].ToString(),
+                        PhoneNumber = r["PhoneNumber"].ToString(),
+                        DepartmentName = r["DepartmentName"].ToString(),
+                        GeneratedDate = Convert.ToDateTime(r["GeneratedDate"]),
+                        Month = m,
+                        Year = y,
+                        MonthYearDisplay = m + " / " + y,
+                        TotalSalary = decimal.Parse(r["TotalSalary"].ToString()),
+                        NetSalary = decimal.Parse(r["NetSalary"].ToString()),
+                        PayslipPath = r["PayslipPath"].ToString()
+                    });
                 }
             }
 
@@ -112,19 +128,13 @@ namespace HRMS_Main.Service
 
         public string DeletePayslipTransaction(int payslipId)
         {
-            using (SqlConnection con = new SqlConnection(cs))
+            string q = $"exec dbo.sp_Payroll_DeleteTransaction {payslipId}";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                SqlCommand cmd = new SqlCommand("sp_Payroll_DeleteTransaction", con);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@PayslipId", payslipId);
-
-                con.Open();
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                if (r.Read())
                 {
-                    if (dr.Read())
-                    {
-                        return dr["Message"].ToString();
-                    }
+                    return r["Message"].ToString();
                 }
             }
 

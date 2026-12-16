@@ -1,8 +1,6 @@
-using HRMS_Main.Services;
+using HRMS_Main.Service;
 using System;
 using System.Collections.Generic;
-using System.Data;
-using System.Data.SqlClient;
 using System.Linq;
 using System.Web.UI.WebControls;
 
@@ -23,7 +21,7 @@ namespace HRMS_Main.Controller
     {
         protected override string RequiredRole => "Employee";
 
-        private readonly string cs = Database.ConnectionString;
+        private readonly PayrollService payrollService = new PayrollService();
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -76,32 +74,21 @@ namespace HRMS_Main.Controller
                 return list;
             }
 
-            using (SqlConnection con = new SqlConnection(cs))
+            var history = payrollService.GetTransactionHistory(null, null, null, null, null);
+            foreach (var payslip in history)
             {
-                SqlCommand cmd = new SqlCommand("sp_Payroll_GetTransactionHistory", con);
-                cmd.CommandType = CommandType.StoredProcedure;
+                if (payslip.UserId != userId) continue;
 
-                con.Open();
-
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                list.Add(new EmpPayslipListRow
                 {
-                    while (dr.Read())
-                    {
-                        int rowUserId = Convert.ToInt32(dr["UserId"]);
-                        if (rowUserId == userId)
-                        {
-                            EmpPayslipListRow obj = new EmpPayslipListRow();
-                            obj.PayslipId = Convert.ToInt32(dr["PayslipId"]);
-                            obj.UserId = rowUserId;
-                            obj.Month = dr["Month"].ToString();
-                            obj.Year = Convert.ToInt32(dr["Year"]);
-                            obj.GeneratedOn = Convert.ToDateTime(dr["GeneratedOn"]);
-                            obj.DepartmentName = dr["DepartmentName"].ToString();
-                            obj.DesignationName = dr["DesignationName"].ToString();
-                            list.Add(obj);
-                        }
-                    }
-                }
+                    PayslipId = payslip.PayslipId,
+                    UserId = payslip.UserId,
+                    Month = payslip.Month,
+                    Year = payslip.Year,
+                    GeneratedOn = payslip.GeneratedOn,
+                    DepartmentName = payslip.DepartmentName,
+                    DesignationName = payslip.DesignationName
+                });
             }
 
             return list

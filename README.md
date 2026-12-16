@@ -14,19 +14,19 @@ ASP.NET Web Forms application for Admin, Manager, and Employee users.
 
    Edit **HrmsConnectionString** in **Web.Local.config**. Set **Data Source** to your instance (for example, **(localdb)\MSSQLLocalDB** or **.\SQLEXPRESS**) and **Initial Catalog** to the database you restored. With Windows authentication, grant your Windows user access to that database. Everyone can use the same database name on separate local instances. When the local settings file is absent, the app uses **Pulse360_FinalDb** in LocalDB. If you have Pulse360 uploads locally, set **Pulse360ImageRoot** to the Pulse360 wwwroot folder. The app otherwise uses its bundled fallback images.
 
-4. Install **Sql/HrmsProcedures.sql** in the working database. It creates the HRMS credential table and installs login and dashboard procedures. With sqlcmd, substitute your server and database names below.
+4. Install **PageHandlers/HrmsProcedures.sql** in the working database. It creates the HRMS credential table and installs login and dashboard procedures. With sqlcmd, substitute your server and database names below.
 
    ~~~powershell
-   sqlcmd -b -S '(localdb)\MSSQLLocalDB' -E -d Pulse360_FinalDb -i .\Sql\HrmsProcedures.sql
+   sqlcmd -b -S '(localdb)\MSSQLLocalDB' -E -d Pulse360_FinalDb -i .\PageHandlers\HrmsProcedures.sql
    ~~~
 
 5. Build the solution. If the existing **HRMS_Pulse360** credentials database is on the same instance, import its PBKDF2-SHA256 hashes once. The import matches user IDs and emails and keeps current HRMS credentials for matching accounts.
 
    ~~~powershell
-   sqlcmd -b -S '(localdb)\MSSQLLocalDB' -E -d Pulse360_FinalDb -i .\Sql\ImportHrmsCredentials.sql
+   sqlcmd -b -S '(localdb)\MSSQLLocalDB' -E -d Pulse360_FinalDb -i .\PageHandlers\ImportHrmsCredentials.sql
    ~~~
 
-   Use **Sql/HashLegacyPasswords.ps1** in Windows PowerShell if your source database has a different name. For a confirmed plaintext development backup, pass its name as **-SourceDatabase** and add **-AllowPlaintextDevelopmentPasswords** to derive hashes for HRMS. The working database can serve as the source if it contains that backup. Password sign-in uses **dbo.HrmsPasswordCredentials** and an active account in **dbo.User** in the working database.
+   Use **PageHandlers/HashLegacyPasswords.ps1** in Windows PowerShell if your source database has a different name. For a confirmed plaintext development backup, pass its name as **-SourceDatabase** and add **-AllowPlaintextDevelopmentPasswords** to derive hashes for HRMS. The working database can serve as the source if it contains that backup. Password sign-in uses **dbo.HrmsPasswordCredentials** and an active account in **dbo.User** in the working database.
 
 6. Start **IIS Express** and open **https://localhost:44344/login.aspx**, or use the HTTPS URL Visual Studio opens. Sign in with a development account and check the dashboard matches its role.
 

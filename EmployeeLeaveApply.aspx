@@ -388,10 +388,10 @@
                             <%#: Eval("LeaveType") %>
                         </div>
                         <div class="leave-card-count">
-                            <%#: Eval("TotalLeaves") %>
+                            <%#: Eval("RemainingLeaves") %>
                         </div>
                         <span class="leave-remaining-pill">
-                            Remaining Leaves : <%#: Eval("RemainingLeaves") %>
+                            Remaining out of <%#: Eval("TotalLeaves") %>
                         </span>
                         <div class="leave-card-icon-circle">
                             <i class="ti ti-calendar-event"></i>

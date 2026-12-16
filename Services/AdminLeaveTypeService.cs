@@ -1,51 +1,71 @@
-using HRMS_Main.Services;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Web;
 using HRMS_Main.IService;
 using HRMS_Main.Model;
+using HRMS_Main.Services;
 
 namespace HRMS_Main.Service
 {
-    public class AdminLeaveTypeService : IAdminLeaveTypeService
+    public class AdminLeaveTypeService : IAdminLeaveTypeService, IDisposable
     {
-        string cs = Database.ConnectionString;
+        SqlConnection conn;
+
+        public AdminLeaveTypeService()
+        {
+            string connStr;
+            if (ConfigurationManager.ConnectionStrings["dbconn"] != null)
+                connStr = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
+            else
+                connStr = Database.ConnectionString;
+
+            conn = new SqlConnection(connStr);
+            conn.Open();
+            HttpContext.Current?.DisposeOnPipelineCompleted(conn);
+        }
+
+        public void Dispose()
+        {
+            conn.Dispose();
+        }
+
+        private static string SqlText(string value)
+        {
+            if (value == null) return "NULL";
+            return "N'" + value.Replace("'", "''") + "'";
+        }
 
         public List<AdminLeaveTypeModel> GetLeaveTypes()
         {
             List<AdminLeaveTypeModel> list = new List<AdminLeaveTypeModel>();
 
-            using (SqlConnection con = new SqlConnection(cs))
+            string q = "exec dbo.sp_Leave_GetLeaveTypes";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                SqlCommand cmd = new SqlCommand("sp_Leave_GetLeaveTypes", con);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                con.Open();
-
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                bool hasStatusColumn = false;
+                for (int i = 0; i < r.FieldCount; i++)
                 {
-                    bool hasStatusColumn = false;
-                    for (int i = 0; i < dr.FieldCount; i++)
+                    if (r.GetName(i).Equals("Status", StringComparison.OrdinalIgnoreCase))
                     {
-                        if (dr.GetName(i).Equals("Status", StringComparison.OrdinalIgnoreCase))
-                        {
-                            hasStatusColumn = true;
-                            break;
-                        }
+                        hasStatusColumn = true;
+                        break;
                     }
+                }
 
-                    while (dr.Read())
-                    {
-                        AdminLeaveTypeModel obj = new AdminLeaveTypeModel();
-                        obj.LeaveTypeId = Convert.ToInt32(dr["LeaveTypeId"]);
-                        obj.LeaveType = dr["LeaveType"].ToString();
-                        obj.Status = (hasStatusColumn && dr["Status"] != DBNull.Value)
-                            ? dr["Status"].ToString()
-                            : "Active";
+                while (r.Read())
+                {
+                    AdminLeaveTypeModel obj = new AdminLeaveTypeModel();
+                    obj.LeaveTypeId = int.Parse(r["LeaveTypeId"].ToString());
+                    obj.LeaveType = r["LeaveType"].ToString();
+                    obj.Status = (hasStatusColumn && r["Status"] != DBNull.Value)
+                        ? r["Status"].ToString()
+                        : "Active";
 
-                        list.Add(obj);
-                    }
+                    list.Add(obj);
                 }
             }
 
@@ -54,22 +74,15 @@ namespace HRMS_Main.Service
 
         public string AddLeaveType(string leaveType, string status)
         {
-            using (SqlConnection con = new SqlConnection(cs))
+            string leaveTypeSql = SqlText(leaveType ?? string.Empty);
+            string statusSql = SqlText(string.IsNullOrWhiteSpace(status) ? "Active" : status);
+            string q = $"exec dbo.sp_Leave_AddLeaveType {leaveTypeSql}, {statusSql}";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                SqlCommand cmd = new SqlCommand("sp_Leave_AddLeaveType", con);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                cmd.Parameters.AddWithValue("@LeaveType", leaveType ?? string.Empty);
-                cmd.Parameters.AddWithValue("@Status", string.IsNullOrWhiteSpace(status) ? "Active" : status);
-
-                con.Open();
-
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                if (r.Read())
                 {
-                    if (dr.Read())
-                    {
-                        return dr["Message"].ToString();
-                    }
+                    return r["Message"].ToString();
                 }
             }
 
@@ -78,21 +91,13 @@ namespace HRMS_Main.Service
 
         public string DeleteLeaveType(int leaveTypeId)
         {
-            using (SqlConnection con = new SqlConnection(cs))
+            string q = $"exec dbo.sp_Leave_DeleteLeaveType {leaveTypeId}";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                SqlCommand cmd = new SqlCommand("sp_Leave_DeleteLeaveType", con);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                cmd.Parameters.AddWithValue("@LeaveTypeId", leaveTypeId);
-
-                con.Open();
-
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                if (r.Read())
                 {
-                    if (dr.Read())
-                    {
-                        return dr["Message"].ToString();
-                    }
+                    return r["Message"].ToString();
                 }
             }
 

@@ -1,15 +1,50 @@
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Globalization;
+using System.Web;
 using HRMS_Main.IService;
 using HRMS_Main.Model;
 using HRMS_Main.Services;
 
 namespace HRMS_Main.Service
 {
-    public class EmployeeAttendanceService : IEmployeeAttendanceService
+    public class EmployeeAttendanceService : IEmployeeAttendanceService, IDisposable
     {
+        SqlConnection conn;
+
+        public EmployeeAttendanceService()
+        {
+            string connStr;
+            if (ConfigurationManager.ConnectionStrings["dbconn"] != null)
+                connStr = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
+            else
+                connStr = Database.ConnectionString;
+
+            conn = new SqlConnection(connStr);
+            conn.Open();
+            HttpContext.Current?.DisposeOnPipelineCompleted(conn);
+        }
+
+        public void Dispose()
+        {
+            conn.Dispose();
+        }
+
+        private static string SqlText(string value)
+        {
+            if (value == null) return "NULL";
+            return "N'" + value.Replace("'", "''") + "'";
+        }
+
+        private static string SqlDate(DateTime? value)
+        {
+            if (!value.HasValue) return "NULL";
+            return "'" + value.Value.ToString("yyyyMMdd", CultureInfo.InvariantCulture) + "'";
+        }
+
         public EmployeeAttendanceSummaryModel GetEmployeeSummary(int userId)
         {
             EmployeeAttendanceSummaryModel summary = new EmployeeAttendanceSummaryModel
@@ -22,77 +57,59 @@ namespace HRMS_Main.Service
                 TodayStatus = "Not Checked In"
             };
 
-            using (var con = Database.Open())
-            using (var cmd = Database.Procedure("dbo.sp_Employee_GetAttendanceSummary", con))
+            string q = $"exec dbo.sp_Employee_GetAttendanceSummary {userId}";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                cmd.Parameters.AddWithValue("@UserId", userId);
-
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                if (r.Read())
                 {
-                    if (dr.Read())
-                    {
-                        summary.EmployeeName = dr["EmployeeName"] == DBNull.Value
-                            ? "Employee"
-                            : dr["EmployeeName"].ToString();
-
-                        summary.TodayProductionHours = dr["TodayProductionHours"] == DBNull.Value
-                            ? 0m
-                            : Convert.ToDecimal(dr["TodayProductionHours"]);
-
-                        summary.TargetDailyHours = dr["TargetDailyHours"] == DBNull.Value
-                            ? 9m
-                            : Convert.ToDecimal(dr["TargetDailyHours"]);
-
-                        summary.WeekHours = dr["WeekHours"] == DBNull.Value
-                            ? 0m
-                            : Convert.ToDecimal(dr["WeekHours"]);
-
-                        summary.TargetWeeklyHours = dr["TargetWeeklyHours"] == DBNull.Value
-                            ? 40m
-                            : Convert.ToDecimal(dr["TargetWeeklyHours"]);
-
-                        summary.MonthHours = dr["MonthHours"] == DBNull.Value
-                            ? 0m
-                            : Convert.ToDecimal(dr["MonthHours"]);
-
-                        summary.TargetMonthlyHours = dr["TargetMonthlyHours"] == DBNull.Value
-                            ? 160m
-                            : Convert.ToDecimal(dr["TargetMonthlyHours"]);
-
-                        summary.MonthOvertimeHours = dr["MonthOvertimeHours"] == DBNull.Value
-                            ? 0m
-                            : Convert.ToDecimal(dr["MonthOvertimeHours"]);
-
-                        summary.TargetOvertimeHours = dr["TargetOvertimeHours"] == DBNull.Value
-                            ? 28m
-                            : Convert.ToDecimal(dr["TargetOvertimeHours"]);
-
-                        summary.TotalWorkingHours = dr["TotalWorkingHours"] == DBNull.Value
-                            ? 0m
-                            : Convert.ToDecimal(dr["TotalWorkingHours"]);
-
-                        summary.BreakHours = dr["BreakHours"] == DBNull.Value
-                            ? 0m
-                            : Convert.ToDecimal(dr["BreakHours"]);
-
-                        summary.OvertimeHours = dr["OvertimeHours"] == DBNull.Value
-                            ? 0m
-                            : Convert.ToDecimal(dr["OvertimeHours"]);
-
-                        summary.CheckInTime = dr["CheckInTime"] == DBNull.Value
-                            ? (DateTime?)null
-                            : Convert.ToDateTime(dr["CheckInTime"]);
-
-                        summary.LunchInTime = dr["LunchInTime"] as DateTime?;
-                        summary.LunchOutTime = dr["LunchOutTime"] as DateTime?;
-                        summary.CheckOutTime = dr["CheckOutTime"] == DBNull.Value
-                            ? (DateTime?)null
-                            : Convert.ToDateTime(dr["CheckOutTime"]);
-
-                        summary.TodayStatus = dr["TodayStatus"] == DBNull.Value
-                            ? "Not Checked In"
-                            : dr["TodayStatus"].ToString();
-                    }
+                    summary.EmployeeName = r["EmployeeName"] == DBNull.Value
+                        ? "Employee"
+                        : r["EmployeeName"].ToString();
+                    summary.TodayProductionHours = r["TodayProductionHours"] == DBNull.Value
+                        ? 0m
+                        : decimal.Parse(r["TodayProductionHours"].ToString());
+                    summary.TargetDailyHours = r["TargetDailyHours"] == DBNull.Value
+                        ? 9m
+                        : decimal.Parse(r["TargetDailyHours"].ToString());
+                    summary.WeekHours = r["WeekHours"] == DBNull.Value
+                        ? 0m
+                        : decimal.Parse(r["WeekHours"].ToString());
+                    summary.TargetWeeklyHours = r["TargetWeeklyHours"] == DBNull.Value
+                        ? 40m
+                        : decimal.Parse(r["TargetWeeklyHours"].ToString());
+                    summary.MonthHours = r["MonthHours"] == DBNull.Value
+                        ? 0m
+                        : decimal.Parse(r["MonthHours"].ToString());
+                    summary.TargetMonthlyHours = r["TargetMonthlyHours"] == DBNull.Value
+                        ? 160m
+                        : decimal.Parse(r["TargetMonthlyHours"].ToString());
+                    summary.MonthOvertimeHours = r["MonthOvertimeHours"] == DBNull.Value
+                        ? 0m
+                        : decimal.Parse(r["MonthOvertimeHours"].ToString());
+                    summary.TargetOvertimeHours = r["TargetOvertimeHours"] == DBNull.Value
+                        ? 28m
+                        : decimal.Parse(r["TargetOvertimeHours"].ToString());
+                    summary.TotalWorkingHours = r["TotalWorkingHours"] == DBNull.Value
+                        ? 0m
+                        : decimal.Parse(r["TotalWorkingHours"].ToString());
+                    summary.BreakHours = r["BreakHours"] == DBNull.Value
+                        ? 0m
+                        : decimal.Parse(r["BreakHours"].ToString());
+                    summary.OvertimeHours = r["OvertimeHours"] == DBNull.Value
+                        ? 0m
+                        : decimal.Parse(r["OvertimeHours"].ToString());
+                    summary.CheckInTime = r["CheckInTime"] == DBNull.Value
+                        ? (DateTime?)null
+                        : Convert.ToDateTime(r["CheckInTime"]);
+                    summary.LunchInTime = r["LunchInTime"] as DateTime?;
+                    summary.LunchOutTime = r["LunchOutTime"] as DateTime?;
+                    summary.CheckOutTime = r["CheckOutTime"] == DBNull.Value
+                        ? (DateTime?)null
+                        : Convert.ToDateTime(r["CheckOutTime"]);
+                    summary.TodayStatus = r["TodayStatus"] == DBNull.Value
+                        ? "Not Checked In"
+                        : r["TodayStatus"].ToString();
                 }
             }
 
@@ -109,62 +126,48 @@ namespace HRMS_Main.Service
         {
             List<EmployeeAttendanceModel> list = new List<EmployeeAttendanceModel>();
 
-            using (var con = Database.Open())
-            using (var cmd = Database.Procedure("dbo.sp_Employee_GetAttendanceHistory", con))
+            string statusSql = SqlText(string.IsNullOrWhiteSpace(status) || status == "All" ? null : status);
+            string searchSql = SqlText(string.IsNullOrWhiteSpace(search) ? null : search);
+            string sortOrderSql = SqlText(string.IsNullOrWhiteSpace(sortOrder) ? "DESC" : sortOrder);
+            string q = $"exec dbo.sp_Employee_GetAttendanceHistory {userId}, {SqlDate(startDate)}, " +
+                       $"{SqlDate(endDate)}, {statusSql}, {searchSql}, {sortOrderSql}, 1, 10000";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                cmd.Parameters.AddWithValue("@UserId", userId);
-                cmd.Parameters.AddWithValue("@StartDate", (object)startDate ?? DBNull.Value);
-                cmd.Parameters.AddWithValue("@EndDate", (object)endDate ?? DBNull.Value);
-                cmd.Parameters.AddWithValue("@Status",
-                    string.IsNullOrWhiteSpace(status) || status == "All"
-                        ? (object)DBNull.Value
-                        : status);
-                cmd.Parameters.AddWithValue("@Search",
-                    string.IsNullOrWhiteSpace(search)
-                        ? (object)DBNull.Value
-                        : search);
-                cmd.Parameters.AddWithValue("@SortOrder",
-                    string.IsNullOrWhiteSpace(sortOrder) ? "DESC" : sortOrder);
-                cmd.Parameters.AddWithValue("@PageNumber", 1);
-                cmd.Parameters.AddWithValue("@PageSize", 10000);
-
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                while (r.Read())
                 {
-                    while (dr.Read())
+                    EmployeeAttendanceModel item = new EmployeeAttendanceModel
                     {
-                        EmployeeAttendanceModel item = new EmployeeAttendanceModel
-                        {
-                            AttendanceId = Convert.ToInt32(dr["AttendanceId"]),
-                            UserId = userId,
-                            Date = Convert.ToDateTime(dr["Date"]),
-                            CheckIn = dr["CheckIn"] == DBNull.Value
-                                ? (DateTime?)null
-                                : Convert.ToDateTime(dr["CheckIn"]),
-                            CheckOut = dr["CheckOut"] == DBNull.Value
-                                ? (DateTime?)null
-                                : Convert.ToDateTime(dr["CheckOut"]),
-                            Status = dr["Status"] == DBNull.Value
-                                ? "Absent"
-                                : dr["Status"].ToString(),
-                            BreakHours = dr["BreakHours"] == DBNull.Value
-                                ? 0m
-                                : Convert.ToDecimal(dr["BreakHours"]),
-                            Late = dr["Late"] == DBNull.Value
-                                ? 0
-                                : Convert.ToInt32(dr["Late"]),
-                            ProductionHours = dr["ProductionHours"] == DBNull.Value
-                                ? 0m
-                                : Convert.ToDecimal(dr["ProductionHours"]),
-                            WorkingHours = dr["WorkingHours"] == DBNull.Value
-                                ? 0m
-                                : Convert.ToDecimal(dr["WorkingHours"]),
-                            TotalRecords = dr["TotalRecords"] == DBNull.Value
-                                ? 0
-                                : Convert.ToInt32(dr["TotalRecords"])
-                        };
+                        AttendanceId = int.Parse(r["AttendanceId"].ToString()),
+                        UserId = userId,
+                        Date = Convert.ToDateTime(r["Date"]),
+                        CheckIn = r["CheckIn"] == DBNull.Value
+                            ? (DateTime?)null
+                            : Convert.ToDateTime(r["CheckIn"]),
+                        CheckOut = r["CheckOut"] == DBNull.Value
+                            ? (DateTime?)null
+                            : Convert.ToDateTime(r["CheckOut"]),
+                        Status = r["Status"] == DBNull.Value
+                            ? "Absent"
+                            : r["Status"].ToString(),
+                        BreakHours = r["BreakHours"] == DBNull.Value
+                            ? 0m
+                            : decimal.Parse(r["BreakHours"].ToString()),
+                        Late = r["Late"] == DBNull.Value
+                            ? 0
+                            : int.Parse(r["Late"].ToString()),
+                        ProductionHours = r["ProductionHours"] == DBNull.Value
+                            ? 0m
+                            : decimal.Parse(r["ProductionHours"].ToString()),
+                        WorkingHours = r["WorkingHours"] == DBNull.Value
+                            ? 0m
+                            : decimal.Parse(r["WorkingHours"].ToString()),
+                        TotalRecords = r["TotalRecords"] == DBNull.Value
+                            ? 0
+                            : int.Parse(r["TotalRecords"].ToString())
+                    };
 
-                        list.Add(item);
-                    }
+                    list.Add(item);
                 }
             }
 
@@ -173,37 +176,28 @@ namespace HRMS_Main.Service
 
         public string CheckIn(int userId)
         {
-            using (var con = Database.Open())
-            using (var cmd = Database.Procedure("dbo.sp_Employee_CheckIn", con))
-            {
-                cmd.Parameters.AddWithValue("@UserId", userId);
+            string q = $"exec dbo.sp_Employee_CheckIn {userId}";
+            SqlCommand cmd = new SqlCommand(q, conn);
 
-                object result = cmd.ExecuteScalar();
-                return result == null ? "Check-In processed." : result.ToString();
-            }
+            object result = cmd.ExecuteScalar();
+            return result == null ? "Check-In processed." : result.ToString();
         }
 
         public string PunchLunch(int userId, bool lunchOut)
         {
-            using (var con = Database.Open())
-            using (var cmd = Database.Procedure("dbo.sp_Employee_PunchLunch", con))
-            {
-                cmd.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
-                cmd.Parameters.Add("@LunchOut", SqlDbType.Bit).Value = lunchOut;
-                return (string)cmd.ExecuteScalar();
-            }
+            int lunchOutSql = lunchOut ? 1 : 0;
+            string q = $"exec dbo.sp_Employee_PunchLunch {userId}, {lunchOutSql}";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            return (string)cmd.ExecuteScalar();
         }
 
         public string CheckOut(int userId)
         {
-            using (var con = Database.Open())
-            using (var cmd = Database.Procedure("dbo.sp_Employee_CheckOut", con))
-            {
-                cmd.Parameters.AddWithValue("@UserId", userId);
+            string q = $"exec dbo.sp_Employee_CheckOut {userId}";
+            SqlCommand cmd = new SqlCommand(q, conn);
 
-                object result = cmd.ExecuteScalar();
-                return result == null ? "Check-Out processed." : result.ToString();
-            }
+            object result = cmd.ExecuteScalar();
+            return result == null ? "Check-Out processed." : result.ToString();
         }
     }
 }

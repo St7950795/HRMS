@@ -14,7 +14,7 @@ namespace HRMS_Main.Controller
 
         protected override string RequiredRole => "Manager";
 
-        private string ManagerName => SignedInProfile?.Name;
+        private int ManagerId => SignedInProfile?.Id ?? 0;
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -49,7 +49,7 @@ namespace HRMS_Main.Controller
         // Fetch Manager Leave Requests
         private void BindLeaveRequests()
         {
-            if (string.IsNullOrWhiteSpace(ManagerName))
+            if (ManagerId <= 0)
             {
                 rptLeaveRequests.DataSource = null;
                 rptLeaveRequests.DataBind();
@@ -68,7 +68,7 @@ namespace HRMS_Main.Controller
 
             List<ManagerLeaveModel> list =
                 leaveService.GetManagerLeaveRequests(
-                    ManagerName,
+                    ManagerId,
                     leaveTypeId,
                     "",
                     "DESC"
@@ -106,7 +106,7 @@ namespace HRMS_Main.Controller
             if (e.CommandName == "ApproveLeave" ||
                 e.CommandName == "RejectLeave")
             {
-                if (string.IsNullOrWhiteSpace(ManagerName))
+                if (ManagerId <= 0)
                 {
                     ShowMessage("Manager session not found. Please login again.");
                     return;
@@ -120,12 +120,12 @@ namespace HRMS_Main.Controller
                 if (e.CommandName == "ApproveLeave")
                 {
                     message = leaveService.ApproveLeaveRequest(
-                        leaveRequestId, ManagerName);
+                        leaveRequestId, ManagerId);
                 }
                 else
                 {
                     message = leaveService.RejectLeaveRequest(
-                        leaveRequestId, ManagerName);
+                        leaveRequestId, ManagerId);
                 }
 
                 // Refresh list first, then show action message
@@ -152,24 +152,8 @@ namespace HRMS_Main.Controller
 
                 string status = lblStatus.Text.Trim().ToLower();
 
-                if (status == "approved")
-                {
-                    lblStatus.CssClass = "leave-status approved";
-                    btnApprove.Visible = true;
-                    btnReject.Visible = true;
-                }
-                else if (status == "rejected")
-                {
-                    lblStatus.CssClass = "leave-status rejected";
-                    btnApprove.Visible = true;
-                    btnReject.Visible = true;
-                }
-                else
-                {
-                    lblStatus.CssClass = "leave-status pending";
-                    btnApprove.Visible = true;
-                    btnReject.Visible = true;
-                }
+                lblStatus.CssClass = "leave-status " + (status == "approved" || status == "rejected" ? status : "pending");
+                btnApprove.Visible = btnReject.Visible = status == "pending";
             }
         }
     }

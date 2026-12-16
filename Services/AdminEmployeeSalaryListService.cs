@@ -1,72 +1,96 @@
-using HRMS_Main.Services;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Globalization;
+using System.Web;
 using HRMS_Main.IService;
 using HRMS_Main.Model;
+using HRMS_Main.Services;
 
 namespace HRMS_Main.Service
 {
-    public class AdminEmployeeSalaryListService : IAdminEmployeeSalaryListService
+    public class AdminEmployeeSalaryListService : IAdminEmployeeSalaryListService, IDisposable
     {
-        string cs = Database.ConnectionString;
+        SqlConnection conn;
+
+        public AdminEmployeeSalaryListService()
+        {
+            string connStr;
+            if (ConfigurationManager.ConnectionStrings["dbconn"] != null)
+                connStr = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
+            else
+                connStr = Database.ConnectionString;
+
+            conn = new SqlConnection(connStr);
+            conn.Open();
+            HttpContext.Current?.DisposeOnPipelineCompleted(conn);
+        }
+
+        public void Dispose()
+        {
+            conn.Dispose();
+        }
+
+        private static string SqlText(string value)
+        {
+            if (value == null) return "NULL";
+            return "N'" + value.Replace("'", "''") + "'";
+        }
+
+        private static string SqlDate(DateTime? value)
+        {
+            if (!value.HasValue) return "NULL";
+            return "'" + value.Value.ToString("yyyyMMdd", CultureInfo.InvariantCulture) + "'";
+        }
 
         public List<EmployeeSalaryListItemModel> GetEmployeeSalaries(DateTime? startDate, DateTime? endDate, string search)
         {
             List<EmployeeSalaryListItemModel> list = new List<EmployeeSalaryListItemModel>();
 
-            using (SqlConnection con = new SqlConnection(cs))
+            string searchSql = SqlText(string.IsNullOrWhiteSpace(search) ? null : search.Trim());
+            string q = $"exec dbo.sp_Payroll_GetEmployeeSalaryList {SqlDate(startDate)}, {SqlDate(endDate)}, " +
+                       $"{searchSql}";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                SqlCommand cmd = new SqlCommand("sp_Payroll_GetEmployeeSalaryList", con);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                cmd.Parameters.AddWithValue("@StartDate", (object)startDate ?? DBNull.Value);
-                cmd.Parameters.AddWithValue("@EndDate", (object)endDate ?? DBNull.Value);
-                cmd.Parameters.AddWithValue("@Search", string.IsNullOrWhiteSpace(search) ? (object)DBNull.Value : search.Trim());
-
-                con.Open();
-
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                bool hasProfilePic = false;
+                for (int i = 0; i < r.FieldCount; i++)
                 {
-                    bool hasProfilePic = false;
-                    for (int i = 0; i < dr.FieldCount; i++)
+                    if (r.GetName(i).Equals("ProfilePicture", StringComparison.OrdinalIgnoreCase))
                     {
-                        if (dr.GetName(i).Equals("ProfilePicture", StringComparison.OrdinalIgnoreCase))
-                        {
-                            hasProfilePic = true;
-                            break;
-                        }
+                        hasProfilePic = true;
+                        break;
                     }
+                }
 
-                    while (dr.Read())
-                    {
-                        EmployeeSalaryListItemModel obj = new EmployeeSalaryListItemModel();
-                        obj.SalaryId = Convert.ToInt32(dr["SalaryId"]);
-                        obj.UserId = Convert.ToInt32(dr["UserId"]);
-                        obj.EmployeeCode = dr["EmployeeCode"] == DBNull.Value
-                            ? "Emp-" + obj.UserId
-                            : dr["EmployeeCode"].ToString().Replace("Emp ", "Emp-");
-                        obj.EmployeeName = dr["EmployeeName"].ToString();
+                while (r.Read())
+                {
+                    EmployeeSalaryListItemModel obj = new EmployeeSalaryListItemModel();
+                    obj.SalaryId = int.Parse(r["SalaryId"].ToString());
+                    obj.UserId = int.Parse(r["UserId"].ToString());
+                    obj.EmployeeCode = r["EmployeeCode"] == DBNull.Value
+                        ? "Emp-" + obj.UserId
+                        : r["EmployeeCode"].ToString().Replace("Emp ", "Emp-");
+                    obj.EmployeeName = r["EmployeeName"].ToString();
 
-                        string pic = (hasProfilePic && dr["ProfilePicture"] != DBNull.Value)
-                            ? dr["ProfilePicture"].ToString()
-                            : string.Empty;
-                        obj.ProfilePicture = string.IsNullOrWhiteSpace(pic)
-                            ? "../assets/img/profiles/avatar-01.jpg"
-                            : pic;
+                    string pic = (hasProfilePic && r["ProfilePicture"] != DBNull.Value)
+                        ? r["ProfilePicture"].ToString()
+                        : string.Empty;
+                    obj.ProfilePicture = string.IsNullOrWhiteSpace(pic)
+                        ? "../assets/img/profiles/avatar-01.jpg"
+                        : pic;
+                    obj.Email = r["Email"].ToString();
+                    obj.PhoneNumber = r["PhoneNumber"].ToString();
+                    obj.DateOfJoining = r["DateOfJoining"] == DBNull.Value
+                        ? (DateTime?)null
+                        : Convert.ToDateTime(r["DateOfJoining"]);
+                    obj.TotalSalary = r["TotalSalary"] == DBNull.Value ? 0m : decimal.Parse(r["TotalSalary"].ToString());
+                    obj.NetSalary = r["NetSalary"] == DBNull.Value ? 0m : decimal.Parse(r["NetSalary"].ToString());
+                    obj.CreatedDate = r["CreatedDate"] == DBNull.Value ? DateTime.Now : Convert.ToDateTime(r["CreatedDate"]);
 
-                        obj.Email = dr["Email"] == DBNull.Value ? "" : dr["Email"].ToString();
-                        obj.PhoneNumber = dr["PhoneNumber"] == DBNull.Value ? "" : dr["PhoneNumber"].ToString();
-                        obj.DateOfJoining = dr["DateOfJoining"] == DBNull.Value
-                            ? (DateTime?)null
-                            : Convert.ToDateTime(dr["DateOfJoining"]);
-                        obj.TotalSalary = dr["TotalSalary"] == DBNull.Value ? 0m : Convert.ToDecimal(dr["TotalSalary"]);
-                        obj.NetSalary = dr["NetSalary"] == DBNull.Value ? 0m : Convert.ToDecimal(dr["NetSalary"]);
-                        obj.CreatedDate = dr["CreatedDate"] == DBNull.Value ? DateTime.Now : Convert.ToDateTime(dr["CreatedDate"]);
-
-                        list.Add(obj);
-                    }
+                    list.Add(obj);
                 }
             }
 
@@ -75,19 +99,13 @@ namespace HRMS_Main.Service
 
         public string DeleteEmployeeSalary(int salaryId)
         {
-            using (SqlConnection con = new SqlConnection(cs))
+            string q = $"exec dbo.sp_Payroll_DeleteEmployeeSalary {salaryId}";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                SqlCommand cmd = new SqlCommand("sp_Payroll_DeleteEmployeeSalary", con);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@SalaryId", salaryId);
-
-                con.Open();
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                if (r.Read())
                 {
-                    if (dr.Read())
-                    {
-                        return dr["Message"].ToString();
-                    }
+                    return r["Message"].ToString();
                 }
             }
 
@@ -96,23 +114,14 @@ namespace HRMS_Main.Service
 
         public string GeneratePayslipForUser(int userId, string month, int year, string payslipPath)
         {
-            using (SqlConnection con = new SqlConnection(cs))
+            string q = $"exec dbo.sp_Payroll_GeneratePayslip {userId}, {SqlText(month)}, {year}, " +
+                       $"{SqlText(payslipPath)}";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                SqlCommand cmd = new SqlCommand("sp_Payroll_GeneratePayslip", con);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                cmd.Parameters.AddWithValue("@UserId", userId);
-                cmd.Parameters.AddWithValue("@Month", month);
-                cmd.Parameters.AddWithValue("@Year", year);
-                cmd.Parameters.AddWithValue("@PayslipPath", payslipPath);
-
-                con.Open();
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                if (r.Read())
                 {
-                    if (dr.Read())
-                    {
-                        return dr["Message"].ToString();
-                    }
+                    return r["Message"].ToString();
                 }
             }
 

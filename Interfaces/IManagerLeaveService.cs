@@ -8,14 +8,14 @@ namespace HRMS_Main.IService
         List<ManagerLeaveTypeModel> GetLeaveTypes();
 
         List<ManagerLeaveModel> GetManagerLeaveRequests(
-            string managerName,
+            int managerId,
             int? leaveTypeId,
             string search,
             string sortOrder);
 
-        string ApproveLeaveRequest(int leaveRequestId, string managerName);
+        string ApproveLeaveRequest(int leaveRequestId, int managerId);
 
-        string RejectLeaveRequest(int leaveRequestId, string managerName);
+        string RejectLeaveRequest(int leaveRequestId, int managerId);
 
         List<ManagerLeaveModel> GetDepartmentLeaveDetails(
             int departmentId, string search);

@@ -1,66 +1,59 @@
-using HRMS_Main.Services;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Web;
 using HRMS_Main.IService;
 using HRMS_Main.Model;
+using HRMS_Main.Services;
 
 namespace HRMS_Main.Service
 {
-    public class EmployeeDepartmentLeaveService : IEmployeeDepartmentLeaveService
+    public class EmployeeDepartmentLeaveService : IEmployeeDepartmentLeaveService, IDisposable
     {
-        private string cs = Database.ConnectionString;
+        SqlConnection conn;
+
+        public EmployeeDepartmentLeaveService()
+        {
+            string connStr;
+            if (ConfigurationManager.ConnectionStrings["dbconn"] != null)
+                connStr = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
+            else
+                connStr = Database.ConnectionString;
+
+            conn = new SqlConnection(connStr);
+            conn.Open();
+            HttpContext.Current?.DisposeOnPipelineCompleted(conn);
+        }
+
+        public void Dispose()
+        {
+            conn.Dispose();
+        }
 
         // Get Department Leave Details
         public List<EmployeeDepartmentLeaveModel> GetDepartmentLeaveDetails(int userId)
         {
-            List<EmployeeDepartmentLeaveModel> list =
-                new List<EmployeeDepartmentLeaveModel>();
+            List<EmployeeDepartmentLeaveModel> list = new List<EmployeeDepartmentLeaveModel>();
 
-            using (SqlConnection con = new SqlConnection(cs))
+            string userIdSql = userId > 0 ? userId.ToString() : "NULL";
+            string q = $"exec dbo.sp_Employee_GetDepartmentLeaveDetails {userIdSql}";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                using (SqlCommand cmd = new SqlCommand(
-                    "sp_Employee_GetDepartmentLeaveDetails", con))
+                while (r.Read())
                 {
-                    cmd.CommandType = CommandType.StoredProcedure;
+                    EmployeeDepartmentLeaveModel obj = new EmployeeDepartmentLeaveModel();
+                    obj.DepartmentLeavesId = int.Parse(r["DepartmentLeavesId"].ToString());
+                    obj.DepartmentId = int.Parse(r["DepartmentId"].ToString());
+                    obj.DepartmentName = r["DepartmentName"].ToString();
+                    obj.LeaveTypeId = int.Parse(r["LeaveTypeId"].ToString());
+                    obj.LeaveType = r["LeaveType"].ToString();
+                    obj.LeavesCount = int.Parse(r["LeavesCount"].ToString());
+                    obj.Status = r["Status"].ToString();
 
-                    cmd.Parameters.Add("@UserId", SqlDbType.Int).Value =
-                        userId > 0 ? (object)userId : DBNull.Value;
-
-                    con.Open();
-
-                    using (SqlDataReader dr = cmd.ExecuteReader())
-                    {
-                        while (dr.Read())
-                        {
-                            EmployeeDepartmentLeaveModel obj =
-                                new EmployeeDepartmentLeaveModel();
-
-                            obj.DepartmentLeavesId =
-                                Convert.ToInt32(dr["DepartmentLeavesId"]);
-
-                            obj.DepartmentId =
-                                Convert.ToInt32(dr["DepartmentId"]);
-
-                            obj.DepartmentName =
-                                Convert.ToString(dr["DepartmentName"]);
-
-                            obj.LeaveTypeId =
-                                Convert.ToInt32(dr["LeaveTypeId"]);
-
-                            obj.LeaveType =
-                                Convert.ToString(dr["LeaveType"]);
-
-                            obj.LeavesCount =
-                                Convert.ToInt32(dr["LeavesCount"]);
-
-                            obj.Status =
-                                Convert.ToString(dr["Status"]);
-
-                            list.Add(obj);
-                        }
-                    }
+                    list.Add(obj);
                 }
             }
 
@@ -70,28 +63,17 @@ namespace HRMS_Main.Service
         // Delete Department Leave
         public string DeleteDepartmentLeave(int departmentLeavesId)
         {
-            using (SqlConnection con = new SqlConnection(cs))
+            string q = $"exec dbo.sp_Leave_DeleteDepartmentLeave {departmentLeavesId}";
+            SqlCommand cmd = new SqlCommand(q, conn);
+
+            object result = cmd.ExecuteScalar();
+
+            if (result != null && result != DBNull.Value)
             {
-                using (SqlCommand cmd = new SqlCommand(
-                    "sp_Leave_DeleteDepartmentLeave", con))
-                {
-                    cmd.CommandType = CommandType.StoredProcedure;
-
-                    cmd.Parameters.Add("@DepartmentLeavesId", SqlDbType.Int)
-                        .Value = departmentLeavesId;
-
-                    con.Open();
-
-                    object result = cmd.ExecuteScalar();
-
-                    if (result != null && result != DBNull.Value)
-                    {
-                        return result.ToString();
-                    }
-
-                    return "Unable To Delete Department Leave";
-                }
+                return result.ToString();
             }
+
+            return "Unable To Delete Department Leave";
         }
     }
 }

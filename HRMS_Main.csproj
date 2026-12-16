@@ -169,7 +169,76 @@
     <Compile Include="ResignationList.aspx.designer.cs">
       <DependentUpon>ResignationList.aspx</DependentUpon>
     </Compile>
+    <Content Include="St\AddDesignation.aspx" />
+    <Content Include="St\AddRole.aspx" />
+    <Content Include="Global.asax" />
+    <Content Include="St\admin.aspx" />
+    <Content Include="St\departments.aspx" />
+    <Content Include="St\employee.aspx" />
+    <Content Include="St\EmployeeDetails.aspx" />
+    <None Include="St\HrmsProcedures.sql" />
+    <None Include="St\ImportHrmsCredentials.sql" />
+    <Content Include="St\login.aspx" />
+    <Content Include="St\manager.aspx" />
     <Content Include="TerminationList.aspx" />
+    <Compile Include="St\AddDesignationController.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="St\AddDesignationModel.cs" />
+    <Compile Include="St\AddDesignationService.cs" />
+    <Compile Include="St\AddRoleController.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="St\AddRoleModel.cs" />
+    <Compile Include="St\AddRoleService.cs" />
+    <Compile Include="St\admin.aspx.cs">
+      <DependentUpon>admin.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="St\admin.aspx.designer.cs">
+      <DependentUpon>admin.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="St\AdminDashboardController.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="St\AdminDashboardModel.cs" />
+    <Compile Include="St\AdminDashboardService.cs" />
+    <Compile Include="St\DepartmentController.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="St\DepartmentModel.cs" />
+    <Compile Include="St\DepartmentService.cs" />
+    <Compile Include="St\EmployeeDashboardController.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="St\EmployeeDashboardModel.cs" />
+    <Compile Include="St\EmployeeDashboardService.cs" />
+    <Compile Include="St\EmployeeDetailsController.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="St\EmployeeDetailsModel.cs" />
+    <Compile Include="St\EmployeeDetailsService.cs" />
+    <Compile Include="St\IAddDesignationService.cs" />
+    <Compile Include="St\IAddRoleService.cs" />
+    <Compile Include="St\IAdminDashboardService.cs" />
+    <Compile Include="St\IDepartmentService.cs" />
+    <Compile Include="St\IEmployeeDashboardService.cs" />
+    <Compile Include="St\IEmployeeDetailsService.cs" />
+    <Compile Include="St\ILoginService.cs" />
+    <Compile Include="St\IManagerDashboardService.cs" />
+    <Compile Include="St\login.aspx.cs">
+      <DependentUpon>login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="St\LoginController.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="St\LoginModel.cs" />
+    <Compile Include="St\LoginService.cs" />
+    <Compile Include="St\ManagerDashboardController.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="St\ManagerDashboardModel.cs" />
+    <Compile Include="St\ManagerDashboardService.cs" />
     <Compile Include="TerminationList.aspx.cs">
       <DependentUpon>TerminationList.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -552,11 +621,6 @@
     <Content Include="AddProject.aspx" />
     <Content Include="AddTask.aspx" />
     <Content Include="AddTaskBoard.aspx" />
-    <Content Include="admin.aspx" />
-    <Content Include="departments.aspx" />
-    <Content Include="AddRole.aspx" />
-    <Content Include="AddDesignation.aspx" />
-    <Content Include="EmployeeDetails.aspx" />
     <Compile Include="Controllers\EmployeeAdministrationPages.cs">
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
@@ -567,15 +631,9 @@
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Content Include="Controls\HrmsSidebar.ascx" />
-    <Content Include="login.aspx" />
-    <None Include="Sql\HrmsProcedures.sql" />
-    <None Include="Sql\ImportHrmsCredentials.sql" />
-    <None Include="Sql\HashLegacyPasswords.ps1" />
     <None Include="Sql\SQL(nishant).sql" />
     <None Include="Sql\sql2(nishant).sql" />
     <None Include="Sql\VarunModules.sql" />
-    <Content Include="employee.aspx" />
-    <Content Include="manager.aspx" />
     <Content Include="ProjectGrid.aspx" />
     <Content Include="TaskBoard.aspx" />
     <Content Include="Tasks.aspx" />
@@ -2846,16 +2904,11 @@
     <Compile Include="AddTaskBoard.aspx.designer.cs">
       <DependentUpon>AddTaskBoard.aspx</DependentUpon>
     </Compile>
-    <Compile Include="admin.aspx.cs">
-      <DependentUpon>admin.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
     <Compile Include="Controllers\DashboardPage.cs">
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Controllers\HrmsController.cs" />
     <Compile Include="Controllers\HrmsRequestController.cs" />
-    <Compile Include="Controllers\LoginController.cs" />
     <Compile Include="Interfaces\IAuthService.cs" />
     <Compile Include="Interfaces\IDashboardService.cs" />
     <Compile Include="Models\Account.cs" />
@@ -2865,13 +2918,6 @@
     <Compile Include="Services\DashboardService.cs" />
     <Compile Include="Services\DashboardExportService.cs" />
     <Compile Include="Services\Database.cs" />
-    <Compile Include="login.aspx.cs">
-      <DependentUpon>login.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="admin.aspx.designer.cs">
-      <DependentUpon>admin.aspx</DependentUpon>
-    </Compile>
     <Compile Include="Admin.Master.cs">
       <DependentUpon>Admin.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -12510,6 +12556,7 @@
     <Content Include="template\assets\scss\vendors\_datatables.scss" />
     <Content Include="template\assets\scss\vendors\_rangepicker-plugin.scss" />
     <Content Include="template\assets\scss\vendors\_select2.scss" />
+    <None Include="St\HashLegacyPasswords.ps1" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

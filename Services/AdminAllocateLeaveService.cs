@@ -1,38 +1,52 @@
-using HRMS_Main.Services;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Web;
 using HRMS_Main.IService;
 using HRMS_Main.Model;
+using HRMS_Main.Services;
 
 namespace HRMS_Main.Service
 {
-    public class AdminAllocateLeaveService : IAdminAllocateLeaveService
+    public class AdminAllocateLeaveService : IAdminAllocateLeaveService, IDisposable
     {
-        string cs = Database.ConnectionString;
+        SqlConnection conn;
+
+        public AdminAllocateLeaveService()
+        {
+            string connStr;
+            if (ConfigurationManager.ConnectionStrings["dbconn"] != null)
+                connStr = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
+            else
+                connStr = Database.ConnectionString;
+
+            conn = new SqlConnection(connStr);
+            conn.Open();
+            HttpContext.Current?.DisposeOnPipelineCompleted(conn);
+        }
+
+        public void Dispose()
+        {
+            conn.Dispose();
+        }
 
         // 1. Get Departments for Dropdown
         public List<DepartmentDropdownModel> GetDepartments()
         {
             List<DepartmentDropdownModel> list = new List<DepartmentDropdownModel>();
 
-            using (SqlConnection con = new SqlConnection(cs))
+            string q = "exec dbo.sp_GetDepartment";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                SqlCommand cmd = new SqlCommand("sp_GetDepartment", con);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                con.Open();
-
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                while (r.Read())
                 {
-                    while (dr.Read())
-                    {
-                        DepartmentDropdownModel obj = new DepartmentDropdownModel();
-                        obj.DepartmentId = Convert.ToInt32(dr["DepartmentId"]);
-                        obj.Name = dr["Name"].ToString();
-                        list.Add(obj);
-                    }
+                    DepartmentDropdownModel obj = new DepartmentDropdownModel();
+                    obj.DepartmentId = int.Parse(r["DepartmentId"].ToString());
+                    obj.Name = r["Name"].ToString();
+                    list.Add(obj);
                 }
             }
 
@@ -44,38 +58,32 @@ namespace HRMS_Main.Service
         {
             List<LeaveTypeDropdownModel> list = new List<LeaveTypeDropdownModel>();
 
-            using (SqlConnection con = new SqlConnection(cs))
+            string q = "exec dbo.sp_Leave_GetLeaveTypes";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                SqlCommand cmd = new SqlCommand("sp_Leave_GetLeaveTypes", con);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                con.Open();
-
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                bool hasStatusColumn = false;
+                for (int i = 0; i < r.FieldCount; i++)
                 {
-                    bool hasStatusColumn = false;
-                    for (int i = 0; i < dr.FieldCount; i++)
+                    if (r.GetName(i).Equals("Status", StringComparison.OrdinalIgnoreCase))
                     {
-                        if (dr.GetName(i).Equals("Status", StringComparison.OrdinalIgnoreCase))
-                        {
-                            hasStatusColumn = true;
-                            break;
-                        }
+                        hasStatusColumn = true;
+                        break;
                     }
+                }
 
-                    while (dr.Read())
+                while (r.Read())
+                {
+                    string status = (hasStatusColumn && r["Status"] != DBNull.Value)
+                        ? r["Status"].ToString()
+                        : "Active";
+
+                    if (status.Equals("Active", StringComparison.OrdinalIgnoreCase))
                     {
-                        string status = (hasStatusColumn && dr["Status"] != DBNull.Value)
-                            ? dr["Status"].ToString()
-                            : "Active";
-
-                        if (status.Equals("Active", StringComparison.OrdinalIgnoreCase))
-                        {
-                            LeaveTypeDropdownModel obj = new LeaveTypeDropdownModel();
-                            obj.LeaveTypeId = Convert.ToInt32(dr["LeaveTypeId"]);
-                            obj.LeaveType = dr["LeaveType"].ToString();
-                            list.Add(obj);
-                        }
+                        LeaveTypeDropdownModel obj = new LeaveTypeDropdownModel();
+                        obj.LeaveTypeId = int.Parse(r["LeaveTypeId"].ToString());
+                        obj.LeaveType = r["LeaveType"].ToString();
+                        list.Add(obj);
                     }
                 }
             }
@@ -86,23 +94,14 @@ namespace HRMS_Main.Service
         // 3. Allocate Leave Department-Wise
         public string AllocateDepartmentLeave(AdminAllocateLeaveModel model)
         {
-            using (SqlConnection con = new SqlConnection(cs))
+            string q = $"exec dbo.sp_Leave_AllocateDepartmentLeaves {model.DepartmentId}, {model.LeaveTypeId}, " +
+                       $"{model.LeavesCount}";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                SqlCommand cmd = new SqlCommand("sp_Leave_AllocateDepartmentLeaves", con);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                cmd.Parameters.AddWithValue("@DepartmentId", model.DepartmentId);
-                cmd.Parameters.AddWithValue("@LeaveTypeId", model.LeaveTypeId);
-                cmd.Parameters.AddWithValue("@LeavesCount", model.LeavesCount);
-
-                con.Open();
-
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                if (r.Read())
                 {
-                    if (dr.Read())
-                    {
-                        return dr["Message"].ToString();
-                    }
+                    return r["Message"].ToString();
                 }
             }
 

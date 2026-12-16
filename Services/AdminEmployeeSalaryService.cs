@@ -1,44 +1,57 @@
-using HRMS_Main.Services;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Globalization;
 using System.Linq;
+using System.Web;
 using HRMS_Main.IService;
 using HRMS_Main.Model;
+using HRMS_Main.Services;
 
 namespace HRMS_Main.Service
 {
-    public class AdminEmployeeSalaryService : IAdminEmployeeSalaryService
+    public class AdminEmployeeSalaryService : IAdminEmployeeSalaryService, IDisposable
     {
-        string cs = Database.ConnectionString;
+        SqlConnection conn;
+
+        public AdminEmployeeSalaryService()
+        {
+            string connStr;
+            if (ConfigurationManager.ConnectionStrings["dbconn"] != null)
+                connStr = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
+            else
+                connStr = Database.ConnectionString;
+
+            conn = new SqlConnection(connStr);
+            conn.Open();
+            HttpContext.Current?.DisposeOnPipelineCompleted(conn);
+        }
+
+        public void Dispose()
+        {
+            conn.Dispose();
+        }
 
         // 1. Get All Users/Employees for Dropdown
         public List<PayrollEmployeeDropdownModel> GetEmployees()
         {
             List<PayrollEmployeeDropdownModel> list = new List<PayrollEmployeeDropdownModel>();
 
-            using (SqlConnection con = new SqlConnection(cs))
+            string q = "exec dbo.sp_Payroll_GetEmployees";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                SqlCommand cmd = new SqlCommand("sp_Payroll_GetEmployees", con);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                con.Open();
-
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                while (r.Read())
                 {
-                    while (dr.Read())
-                    {
-                        PayrollEmployeeDropdownModel obj = new PayrollEmployeeDropdownModel();
-                        obj.UserId = Convert.ToInt32(dr["UserId"]);
-                        obj.EmployeeName = dr["EmployeeName"].ToString();
-                        obj.DepartmentName = dr["DepartmentName"] == DBNull.Value
-                            ? "" : dr["DepartmentName"].ToString();
-                        obj.DesignationName = dr["DesignationName"] == DBNull.Value
-                            ? "" : dr["DesignationName"].ToString();
+                    PayrollEmployeeDropdownModel obj = new PayrollEmployeeDropdownModel();
+                    obj.UserId = int.Parse(r["UserId"].ToString());
+                    obj.EmployeeName = r["EmployeeName"].ToString();
+                    obj.DepartmentName = r["DepartmentName"].ToString();
+                    obj.DesignationName = r["DesignationName"].ToString();
 
-                        list.Add(obj);
-                    }
+                    list.Add(obj);
                 }
             }
 
@@ -50,23 +63,17 @@ namespace HRMS_Main.Service
         {
             List<SalaryEarningItemModel> rawList = new List<SalaryEarningItemModel>();
 
-            using (SqlConnection con = new SqlConnection(cs))
+            string q = "exec dbo.sp_GetEarnings";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                SqlCommand cmd = new SqlCommand("sp_GetEarnings", con);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                con.Open();
-
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                while (r.Read())
                 {
-                    while (dr.Read())
-                    {
-                        SalaryEarningItemModel obj = new SalaryEarningItemModel();
-                        obj.EarningId = Convert.ToInt32(dr["EarningsId"]);
-                        obj.EarningName = dr["EarningName"].ToString();
-                        obj.EarningsPercentage = Convert.ToDecimal(dr["EarningsPercentage"]);
-                        rawList.Add(obj);
-                    }
+                    SalaryEarningItemModel obj = new SalaryEarningItemModel();
+                    obj.EarningId = int.Parse(r["EarningsId"].ToString());
+                    obj.EarningName = r["EarningName"].ToString();
+                    obj.EarningsPercentage = decimal.Parse(r["EarningsPercentage"].ToString());
+                    rawList.Add(obj);
                 }
             }
 
@@ -81,23 +88,17 @@ namespace HRMS_Main.Service
         {
             List<SalaryDeductionItemModel> rawList = new List<SalaryDeductionItemModel>();
 
-            using (SqlConnection con = new SqlConnection(cs))
+            string q = "exec dbo.sp_GetDeductions";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                SqlCommand cmd = new SqlCommand("sp_GetDeductions", con);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                con.Open();
-
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                while (r.Read())
                 {
-                    while (dr.Read())
-                    {
-                        SalaryDeductionItemModel obj = new SalaryDeductionItemModel();
-                        obj.DeductionId = Convert.ToInt32(dr["DeductionId"]);
-                        obj.DeductionsName = dr["DeductionsName"].ToString();
-                        obj.DeductionPercentage = Convert.ToDecimal(dr["DeductionPercentage"]);
-                        rawList.Add(obj);
-                    }
+                    SalaryDeductionItemModel obj = new SalaryDeductionItemModel();
+                    obj.DeductionId = int.Parse(r["DeductionId"].ToString());
+                    obj.DeductionsName = r["DeductionsName"].ToString();
+                    obj.DeductionPercentage = decimal.Parse(r["DeductionPercentage"].ToString());
+                    rawList.Add(obj);
                 }
             }
 
@@ -113,53 +114,45 @@ namespace HRMS_Main.Service
             EmployeeSalaryCalculationResultModel result = new EmployeeSalaryCalculationResultModel();
             decimal salaryForSp = totalSalary > 0 ? totalSalary : 100m;
 
-            using (SqlConnection con = new SqlConnection(cs))
+            string totalSalarySql = salaryForSp.ToString(CultureInfo.InvariantCulture);
+            string q = $"exec dbo.sp_Payroll_CalculateEmployeeSalary {userId}, {totalSalarySql}";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                SqlCommand cmd = new SqlCommand("sp_Payroll_CalculateEmployeeSalary", con);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                cmd.Parameters.AddWithValue("@UserId", userId);
-                cmd.Parameters.AddWithValue("@TotalSalary", salaryForSp);
-
-                con.Open();
-
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                if (r.FieldCount == 1 && r.GetName(0).Equals("Message", StringComparison.OrdinalIgnoreCase))
                 {
-                    if (dr.FieldCount == 1 && dr.GetName(0).Equals("Message", StringComparison.OrdinalIgnoreCase))
+                    if (r.Read())
                     {
-                        if (dr.Read())
+                        string spMsg = r["Message"].ToString();
+                        if (!spMsg.Equals("Employee Not Found", StringComparison.OrdinalIgnoreCase))
                         {
-                            string spMsg = dr["Message"].ToString();
-                            if (!spMsg.Equals("Employee Not Found", StringComparison.OrdinalIgnoreCase))
-                            {
-                                result.Message = spMsg;
-                                return result;
-                            }
+                            result.Message = spMsg;
+                            return result;
                         }
                     }
-                    else
+                }
+                else
+                {
+                    while (r.Read())
                     {
-                        while (dr.Read())
-                        {
-                            SalaryEarningItemModel eItem = new SalaryEarningItemModel();
-                            eItem.EarningId = Convert.ToInt32(dr["EarningId"]);
-                            eItem.EarningName = dr["EarningName"].ToString();
-                            eItem.EarningsPercentage = Convert.ToDecimal(dr["EarningsPercentage"]);
-                            eItem.EarningAmount = totalSalary > 0 ? Convert.ToDecimal(dr["EarningAmount"]) : 0m;
-                            result.Earnings.Add(eItem);
-                        }
+                        SalaryEarningItemModel eItem = new SalaryEarningItemModel();
+                        eItem.EarningId = int.Parse(r["EarningId"].ToString());
+                        eItem.EarningName = r["EarningName"].ToString();
+                        eItem.EarningsPercentage = decimal.Parse(r["EarningsPercentage"].ToString());
+                        eItem.EarningAmount = totalSalary > 0 ? decimal.Parse(r["EarningAmount"].ToString()) : 0m;
+                        result.Earnings.Add(eItem);
+                    }
 
-                        if (dr.NextResult())
+                    if (r.NextResult())
+                    {
+                        while (r.Read())
                         {
-                            while (dr.Read())
-                            {
-                                SalaryDeductionItemModel dItem = new SalaryDeductionItemModel();
-                                dItem.DeductionId = Convert.ToInt32(dr["DeductionId"]);
-                                dItem.DeductionsName = dr["DeductionsName"].ToString();
-                                dItem.DeductionPercentage = Convert.ToDecimal(dr["DeductionPercentage"]);
-                                dItem.DeductionAmount = totalSalary > 0 ? Convert.ToDecimal(dr["DeductionAmount"]) : 0m;
-                                result.Deductions.Add(dItem);
-                            }
+                            SalaryDeductionItemModel dItem = new SalaryDeductionItemModel();
+                            dItem.DeductionId = int.Parse(r["DeductionId"].ToString());
+                            dItem.DeductionsName = r["DeductionsName"].ToString();
+                            dItem.DeductionPercentage = decimal.Parse(r["DeductionPercentage"].ToString());
+                            dItem.DeductionAmount = totalSalary > 0 ? decimal.Parse(r["DeductionAmount"].ToString()) : 0m;
+                            result.Deductions.Add(dItem);
                         }
                     }
                 }
@@ -200,22 +193,14 @@ namespace HRMS_Main.Service
         // 5. Save Employee Salary + Earnings + Deductions in DB
         public string AddEmployeeSalary(int userId, decimal totalSalary)
         {
-            using (SqlConnection con = new SqlConnection(cs))
+            string totalSalarySql = totalSalary.ToString(CultureInfo.InvariantCulture);
+            string q = $"exec dbo.sp_Payroll_AddEmployeeSalary {userId}, {totalSalarySql}";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                SqlCommand cmd = new SqlCommand("sp_Payroll_AddEmployeeSalary", con);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                cmd.Parameters.AddWithValue("@UserId", userId);
-                cmd.Parameters.AddWithValue("@TotalSalary", totalSalary);
-
-                con.Open();
-
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                if (r.Read())
                 {
-                    if (dr.Read())
-                    {
-                        return dr["Message"].ToString();
-                    }
+                    return r["Message"].ToString();
                 }
             }
 

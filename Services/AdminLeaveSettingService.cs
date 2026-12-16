@@ -1,52 +1,72 @@
-using HRMS_Main.Services;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Web;
 using HRMS_Main.IService;
 using HRMS_Main.Model;
+using HRMS_Main.Services;
 
 namespace HRMS_Main.Service
 {
-    public class AdminLeaveSettingService : IAdminLeaveSettingService
+    public class AdminLeaveSettingService : IAdminLeaveSettingService, IDisposable
     {
-        string cs = Database.ConnectionString;
+        SqlConnection conn;
+
+        public AdminLeaveSettingService()
+        {
+            string connStr;
+            if (ConfigurationManager.ConnectionStrings["dbconn"] != null)
+                connStr = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
+            else
+                connStr = Database.ConnectionString;
+
+            conn = new SqlConnection(connStr);
+            conn.Open();
+            HttpContext.Current?.DisposeOnPipelineCompleted(conn);
+        }
+
+        public void Dispose()
+        {
+            conn.Dispose();
+        }
+
+        private static string SqlText(string value)
+        {
+            if (value == null) return "NULL";
+            return "N'" + value.Replace("'", "''") + "'";
+        }
 
         // 1. Get All Leave Types for Settings Cards
         public List<AdminLeaveSettingModel> GetLeaveSettings()
         {
             List<AdminLeaveSettingModel> list = new List<AdminLeaveSettingModel>();
 
-            using (SqlConnection con = new SqlConnection(cs))
+            string q = "exec dbo.sp_Leave_GetLeaveTypes";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                SqlCommand cmd = new SqlCommand("sp_Leave_GetLeaveTypes", con);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                con.Open();
-
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                bool hasStatusColumn = false;
+                for (int i = 0; i < r.FieldCount; i++)
                 {
-                    bool hasStatusColumn = false;
-                    for (int i = 0; i < dr.FieldCount; i++)
+                    if (r.GetName(i).Equals("Status", StringComparison.OrdinalIgnoreCase))
                     {
-                        if (dr.GetName(i).Equals("Status", StringComparison.OrdinalIgnoreCase))
-                        {
-                            hasStatusColumn = true;
-                            break;
-                        }
+                        hasStatusColumn = true;
+                        break;
                     }
+                }
 
-                    while (dr.Read())
-                    {
-                        AdminLeaveSettingModel obj = new AdminLeaveSettingModel();
-                        obj.LeaveTypeId = Convert.ToInt32(dr["LeaveTypeId"]);
-                        obj.LeaveType = dr["LeaveType"].ToString();
-                        obj.Status = (hasStatusColumn && dr["Status"] != DBNull.Value)
-                            ? dr["Status"].ToString()
-                            : "Active";
+                while (r.Read())
+                {
+                    AdminLeaveSettingModel obj = new AdminLeaveSettingModel();
+                    obj.LeaveTypeId = int.Parse(r["LeaveTypeId"].ToString());
+                    obj.LeaveType = r["LeaveType"].ToString();
+                    obj.Status = (hasStatusColumn && r["Status"] != DBNull.Value)
+                        ? r["Status"].ToString()
+                        : "Active";
 
-                        list.Add(obj);
-                    }
+                    list.Add(obj);
                 }
             }
 
@@ -56,21 +76,13 @@ namespace HRMS_Main.Service
         // 2. Toggle Active / Inactive Switch
         public string ToggleLeaveTypeStatus(int leaveTypeId)
         {
-            using (SqlConnection con = new SqlConnection(cs))
+            string q = $"exec dbo.sp_Leave_ToggleLeaveTypeStatus {leaveTypeId}";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                SqlCommand cmd = new SqlCommand("sp_Leave_ToggleLeaveTypeStatus", con);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                cmd.Parameters.AddWithValue("@LeaveTypeId", leaveTypeId);
-
-                con.Open();
-
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                if (r.Read())
                 {
-                    if (dr.Read())
-                    {
-                        return dr["Message"].ToString();
-                    }
+                    return r["Message"].ToString();
                 }
             }
 
@@ -80,23 +92,15 @@ namespace HRMS_Main.Service
         // 3. Update Leave Type from Settings Modal
         public string UpdateLeaveType(int leaveTypeId, string leaveType, string status)
         {
-            using (SqlConnection con = new SqlConnection(cs))
+            string leaveTypeSql = SqlText(leaveType ?? string.Empty);
+            string statusSql = SqlText(string.IsNullOrWhiteSpace(status) ? "Active" : status);
+            string q = $"exec dbo.sp_Leave_UpdateLeaveType {leaveTypeId}, {leaveTypeSql}, {statusSql}";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                SqlCommand cmd = new SqlCommand("sp_Leave_UpdateLeaveType", con);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                cmd.Parameters.AddWithValue("@LeaveTypeId", leaveTypeId);
-                cmd.Parameters.AddWithValue("@LeaveType", leaveType ?? string.Empty);
-                cmd.Parameters.AddWithValue("@Status", string.IsNullOrWhiteSpace(status) ? "Active" : status);
-
-                con.Open();
-
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                if (r.Read())
                 {
-                    if (dr.Read())
-                    {
-                        return dr["Message"].ToString();
-                    }
+                    return r["Message"].ToString();
                 }
             }
 
@@ -108,22 +112,16 @@ namespace HRMS_Main.Service
         {
             List<LeaveSettingDepartmentModel> list = new List<LeaveSettingDepartmentModel>();
 
-            using (SqlConnection con = new SqlConnection(cs))
+            string q = "exec dbo.sp_GetDepartment";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                SqlCommand cmd = new SqlCommand("sp_GetDepartment", con);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                con.Open();
-
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                while (r.Read())
                 {
-                    while (dr.Read())
-                    {
-                        LeaveSettingDepartmentModel obj = new LeaveSettingDepartmentModel();
-                        obj.DepartmentId = Convert.ToInt32(dr["DepartmentId"]);
-                        obj.Name = dr["Name"].ToString();
-                        list.Add(obj);
-                    }
+                    LeaveSettingDepartmentModel obj = new LeaveSettingDepartmentModel();
+                    obj.DepartmentId = int.Parse(r["DepartmentId"].ToString());
+                    obj.Name = r["Name"].ToString();
+                    list.Add(obj);
                 }
             }
 
@@ -133,23 +131,13 @@ namespace HRMS_Main.Service
         // 5. Save Custom Department Policy
         public string SaveCustomPolicy(int departmentId, int leaveTypeId, int leavesCount)
         {
-            using (SqlConnection con = new SqlConnection(cs))
+            string q = $"exec dbo.sp_Leave_AllocateDepartmentLeaves {departmentId}, {leaveTypeId}, {leavesCount}";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                SqlCommand cmd = new SqlCommand("sp_Leave_AllocateDepartmentLeaves", con);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                cmd.Parameters.AddWithValue("@DepartmentId", departmentId);
-                cmd.Parameters.AddWithValue("@LeaveTypeId", leaveTypeId);
-                cmd.Parameters.AddWithValue("@LeavesCount", leavesCount);
-
-                con.Open();
-
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                if (r.Read())
                 {
-                    if (dr.Read())
-                    {
-                        return dr["Message"].ToString();
-                    }
+                    return r["Message"].ToString();
                 }
             }
 
