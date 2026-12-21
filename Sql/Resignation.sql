@@ -1,12 +1,10 @@
-USE Pulse360_FinalDb;
-
 CREATE OR ALTER PROC GetResignationEmployees
 AS
 BEGIN
     SELECT UserId, FirstName + ' ' + LastName AS FullName, DepartmentId
     FROM [User]
 END
-
+GO
 
 CREATE OR ALTER PROC GetResignations
 AS
@@ -17,6 +15,7 @@ BEGIN
     INNER JOIN [User] u ON r.UserID = u.UserId
     INNER JOIN Departments d ON r.DepartmentId = d.DepartmentId
 END
+GO
 
 CREATE OR ALTER PROC InsertResignation
     @UserID INT,
@@ -29,7 +28,7 @@ BEGIN
     INSERT INTO Resignation(UserID,DepartmentId,NoticeDate,ResignDate,Reason)
     VALUES(@UserID,@DepartmentId,@NoticeDate,@ResignDate,@Reason)
 END
-
+GO
 
 CREATE OR ALTER PROC GetResignationById
 @ResignationId INT
@@ -39,6 +38,7 @@ BEGIN
     FROM Resignation
     WHERE ResignationId = @ResignationId
 END
+GO
 
 CREATE OR ALTER PROC UpdateResignation
     @ResignationId INT,
@@ -53,7 +53,7 @@ BEGIN
     SET UserID = @UserID,DepartmentId = @DepartmentId,NoticeDate = @NoticeDate,ResignDate = @ResignDate,Reason = @Reason
     WHERE ResignationId = @ResignationId
 END
-
+GO
 
 CREATE OR ALTER PROC DeleteResignation
 @ResignationId INT
@@ -62,3 +62,4 @@ BEGIN
     DELETE FROM Resignation
     WHERE ResignationId = @ResignationId
 END
+GO

@@ -127,7 +127,7 @@ namespace HRMS_Main
             int ticketId = int.Parse(hfTicketId.Value);
             int assignedTo = int.Parse(ddlAssignTo.SelectedValue);
 
-            ticketService.AssignTicketByAdmin(ticketId, assignedTo, txtAssignComment.Text.Trim());
+            ticketService.AssignTicketByAdmin(ticketId, assignedTo, txtAssignComment.Text.Trim(), SignedInProfile.Id);
 
             GoBack("Ticket Assigned Successfully!!!");
         }

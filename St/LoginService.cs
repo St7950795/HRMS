@@ -42,7 +42,7 @@ namespace HRMS_Main.PageHandlers
             using (var command = Database.Procedure("dbo.Hrms_LoadBrand", connection))
             using (var row = command.ExecuteReader())
             {
-                return row.Read() ? new OrganizationBrand { Name = row.GetString(0), Logo = row.GetString(1) } : null;
+                return row.Read() ? new OrganizationBrand { Name = row.IsDBNull(0) ? null : row.GetString(0), Logo = row.IsDBNull(1) ? null : row.GetString(1) } : null;
             }
         }
 

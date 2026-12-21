@@ -171,9 +171,10 @@ namespace HRMS_Main.Service
         }
 
         
-        public void AssignTicketByAdmin(int ticketId, int assignedTo, string comment)
+        public void AssignTicketByAdmin(int ticketId, int assignedTo, string comment, int actorId)
         {
             SqlCommand cmd = new SqlCommand("AssignTicketByAdmin", con);
+            cmd.Parameters.AddWithValue("@ActorId", actorId);
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.AddWithValue("@TicketId", ticketId);
             cmd.Parameters.AddWithValue("@AssignedTo", assignedTo);
@@ -184,10 +185,11 @@ namespace HRMS_Main.Service
             con.Close();
         }
         
-        public List<TicketEmployee> GetAssignableEmployees(int ticketId)
+        public List<TicketEmployee> GetAssignableEmployees(int ticketId, int actorId)
         {
             List<TicketEmployee> list = new List<TicketEmployee>();
             SqlCommand cmd = new SqlCommand("GetAssignableEmployees", con);
+            cmd.Parameters.AddWithValue("@ActorId", actorId);
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.AddWithValue("@TicketId", ticketId);
 
@@ -206,9 +208,10 @@ namespace HRMS_Main.Service
         }
 
         
-        public void AssignTicketByManager(int ticketId, int assignedTo, string comment)
+        public void AssignTicketByManager(int ticketId, int assignedTo, string comment, int actorId)
         {
             SqlCommand cmd = new SqlCommand("AssignTicketByManager", con);
+            cmd.Parameters.AddWithValue("@ActorId", actorId);
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.AddWithValue("@TicketId", ticketId);
             cmd.Parameters.AddWithValue("@AssignedTo", assignedTo);

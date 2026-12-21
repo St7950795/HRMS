@@ -59,6 +59,9 @@
     <Compile Include="Controllers\TicketPage.cs">
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <None Include="Setup-Development.ps1" />
+    <None Include="Sql\DevelopmentSchema.sql" />
+    <None Include="Sql\DevelopmentSeed.sql" />
     <None Include="Sql\Promotion.sql" />
     <None Include="Sql\Resignation.sql" />
     <None Include="Sql\Termination.sql" />

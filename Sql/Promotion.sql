@@ -1,5 +1,3 @@
-USE Pulse360_FinalDb;
-
 CREATE OR ALTER PROC GetPromotions
 AS
 BEGIN
@@ -13,8 +11,7 @@ BEGIN
     FROM Promotion
     INNER JOIN [User] ON Promotion.UserID = [User].UserId
 END
-
-
+GO
 
 CREATE OR ALTER PROC GetPromotionById
 @PromotionId INT
@@ -23,7 +20,7 @@ BEGIN
     SELECT * FROM Promotion
     WHERE PromotionId = @PromotionId
 END
-
+GO
 
 CREATE OR ALTER PROC InsertPromotion
 @UserID INT,
@@ -35,7 +32,7 @@ BEGIN
     INSERT INTO Promotion(UserID, DesignationFrom, DesignationTo, Date)
     VALUES(@UserID, @DesignationFrom, @DesignationTo, @Date)
 END
-
+GO
 
 CREATE OR ALTER PROC UpdatePromotion
 @PromotionId INT,
@@ -48,7 +45,7 @@ BEGIN
     UPDATE Promotion SET UserID = @UserID,DesignationFrom = @DesignationFrom,DesignationTo = @DesignationTo,Date = @Date
     WHERE PromotionId = @PromotionId
 END
-
+GO
 
 CREATE OR ALTER PROC DeletePromotion
 @PromotionId INT
@@ -57,7 +54,7 @@ BEGIN
     DELETE FROM Promotion
     WHERE PromotionId = @PromotionId
 END
-
+GO
 
 CREATE OR ALTER PROC GetEmployees
 AS
@@ -65,8 +62,7 @@ BEGIN
     SELECT UserId,FirstName + ' ' + LastName AS FullName
     FROM [User]
 END
-
-
+GO
 
 CREATE OR ALTER PROC GetDesignations
 AS
@@ -74,7 +70,7 @@ BEGIN
     SELECT DesignationId,Name
     FROM Designations
 END
-
+GO
 
 CREATE OR ALTER PROC GetTodaysPromotions
 AS
@@ -83,7 +79,7 @@ BEGIN
     FROM Promotion p INNER JOIN [User] u ON p.UserID = u.UserId
     WHERE CAST(p.Date AS DATE) = CAST(GETDATE() AS DATE);
 END
-
+GO
 
 CREATE OR ALTER PROC UpdateEmployeeDesignation
 @UserID INT,

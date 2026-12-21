@@ -1,5 +1,3 @@
-USE Pulse360_FinalDb;
-
 CREATE OR ALTER PROC InsertTicket
     @Subject NVARCHAR(200),
     @Description NVARCHAR(MAX),
@@ -21,12 +19,14 @@ BEGIN
 
     SELECT @NewId AS TicketId
 END
+GO
 
 CREATE OR ALTER PROC GetNextTicketNo
 AS
 BEGIN
     SELECT 'TKT-' + CAST(10000 + CAST(IDENT_CURRENT('Tickets') AS INT) + 1 AS NVARCHAR(10)) AS NextNo
 END
+GO
 
 CREATE OR ALTER PROC GetTickets
     @Mode NVARCHAR(20),
@@ -50,6 +50,7 @@ BEGIN
        OR (@Mode = 'Pending' AND t.Status = 'Open')
     ORDER BY t.CreatedAt DESC
 END
+GO
 
 CREATE OR ALTER PROC GetTicketById
     @TicketId INT
@@ -70,6 +71,7 @@ BEGIN
     LEFT JOIN [User] m ON t.AssignedBy = m.UserId
     WHERE t.TicketId = @TicketId
 END
+GO
 
 CREATE OR ALTER PROC GetTicketEmployees
 AS
@@ -78,6 +80,7 @@ BEGIN
     FROM [User]
     ORDER BY FirstName
 END
+GO
 
 CREATE OR ALTER PROC AssignTicket
     @TicketId INT,
@@ -102,21 +105,18 @@ BEGIN
         SELECT @TicketId, @Comment, FirstName + ' ' + LastName, SYSDATETIME()
         FROM [User] WHERE UserId = @AssignedBy
 END
+GO
 
 CREATE OR ALTER PROC AssignTicketByAdmin
     @TicketId INT,
     @AssignedTo INT,
-    @Comment NVARCHAR(MAX)
+    @Comment NVARCHAR(MAX),
+    @ActorId INT
 AS
 BEGIN
-    DECLARE @AdminId INT
-    SELECT TOP 1 @AdminId = UserId FROM [User] WHERE FirstName = 'admin'
-
-    IF @AdminId IS NULL
-        SET @AdminId = @AssignedTo
-
-    EXEC AssignTicket @TicketId, @AssignedTo, @AdminId, @Comment
+    EXEC dbo.AssignTicket @TicketId, @AssignedTo, @ActorId, @Comment
 END
+GO
 
 CREATE OR ALTER PROC StartTicketWork
     @TicketId INT,
@@ -133,6 +133,7 @@ BEGIN
     INSERT INTO TicketHistory (TicketId, OldStatus, NewStatus, ChangedBy, Remarks)
     VALUES (@TicketId, @OldStatus, 'In Progress', @UserId, 'Work started')
 END
+GO
 
 CREATE OR ALTER PROC ResolveTicket
     @TicketId INT,
@@ -154,8 +155,7 @@ BEGIN
     INSERT INTO TicketHistory (TicketId, OldStatus, NewStatus, ChangedBy, Remarks)
     VALUES (@TicketId, @OldStatus, 'Resolved', @ResolvedBy, 'Solution submitted')
 END
-
-
+GO
 
 CREATE OR ALTER PROC CloseTicket
     @TicketId INT,
@@ -172,8 +172,7 @@ BEGIN
     INSERT INTO TicketHistory (TicketId, OldStatus, NewStatus, ChangedBy, Remarks)
     VALUES (@TicketId, @OldStatus, 'Closed', @UserId, 'Solution accepted')
 END
-
-
+GO
 
 CREATE OR ALTER PROC ReopenTicket
     @TicketId INT,
@@ -191,7 +190,7 @@ BEGIN
     INSERT INTO TicketHistory (TicketId, OldStatus, NewStatus, ChangedBy, Remarks)
     VALUES (@TicketId, @OldStatus, 'Reopened', @UserId, @Remarks)
 END
-
+GO
 
 CREATE OR ALTER PROC AddTicketReply
     @TicketId INT,
@@ -203,7 +202,7 @@ BEGIN
     SELECT @TicketId, @Message, FirstName + ' ' + LastName, SYSDATETIME()
     FROM [User] WHERE UserId = @UserId
 END
-
+GO
 
 CREATE OR ALTER PROC AddAdminTicketReply
     @TicketId INT,
@@ -213,7 +212,7 @@ BEGIN
     INSERT INTO TicketReplies (TicketId, ReplyMessage, RepliedBy, RepliedAt)
     VALUES (@TicketId, @Message, 'admin', SYSDATETIME())
 END
-
+GO
 
 CREATE OR ALTER PROC GetTicketReplies
     @TicketId INT
@@ -224,6 +223,7 @@ BEGIN
     WHERE TicketId = @TicketId
     ORDER BY RepliedAt
 END
+GO
 
 CREATE OR ALTER PROC GetTicketResolution
     @TicketId INT
@@ -236,7 +236,7 @@ BEGIN
     WHERE x.TicketId = @TicketId
     ORDER BY x.ResolvedDate DESC
 END
-
+GO
 
 CREATE OR ALTER PROC GetTicketHistory
     @TicketId INT
@@ -249,7 +249,7 @@ BEGIN
     WHERE h.TicketId = @TicketId
     ORDER BY h.ChangedDate, h.HistoryId
 END
-
+GO
 
 CREATE OR ALTER PROC InsertTicketAttachment
     @TicketId INT,
@@ -261,7 +261,7 @@ BEGIN
     INSERT INTO TicketAttachment (TicketId, FileName, FilePath, UploadedBy, UploadedDate)
     VALUES (@TicketId, @FileName, @FilePath, @UploadedBy, SYSDATETIME())
 END
-
+GO
 
 CREATE OR ALTER PROC GetTicketAttachments
     @TicketId INT
@@ -271,7 +271,7 @@ BEGIN
     FROM TicketAttachment
     WHERE TicketId = @TicketId
 END
-
+GO
 
 CREATE OR ALTER PROC GetTicketCategories
 AS
@@ -279,24 +279,24 @@ BEGIN
     SELECT c.CategoryId, c.CategoryName,
            (SELECT COUNT(*) FROM Tickets t
             WHERE CAST(t.EventCategory AS NVARCHAR(100)) = c.CategoryName) AS TicketCount
-    FROM TicketCategory c
+    FROM dbo.Categories c
     ORDER BY c.CategoryName
 END
-
+GO
 
 CREATE OR ALTER PROC InsertTicketCategory
     @CategoryName NVARCHAR(100)
 AS
 BEGIN
-    IF EXISTS (SELECT 1 FROM TicketCategory WHERE CategoryName = @CategoryName)
+    IF EXISTS (SELECT 1 FROM dbo.Categories WHERE CategoryName = @CategoryName)
         SELECT 0 AS Result
     ELSE
     BEGIN
-        INSERT INTO TicketCategory (CategoryName) VALUES (@CategoryName)
+        INSERT INTO dbo.Categories (CategoryName) VALUES (@CategoryName)
         SELECT 1 AS Result
     END
 END
-
+GO
 
 CREATE OR ALTER PROC InsertTicketByAdmin
     @TicketTitle NVARCHAR(200),
@@ -306,15 +306,10 @@ CREATE OR ALTER PROC InsertTicketByAdmin
     @Priority NVARCHAR(20),
     @Status NVARCHAR(30),
     @Description NVARCHAR(MAX),
+    @AdminId INT,
     @Visibility NVARCHAR(10) = 'Public'
 AS
 BEGIN
-    DECLARE @AdminId INT
-    SELECT TOP 1 @AdminId = UserId FROM [User] WHERE FirstName = 'admin'
-
-    IF @AdminId IS NULL
-        SET @AdminId = @AssignedTo
-
     INSERT INTO Tickets (TicketTitle, EventCategory, Subject, AssignedBy, AssignedTo,
                          TicketDescription, Priority, Status, Visibility, CreatedAt, RaisedBy, AssignedDate)
     VALUES (@TicketTitle, @EventCategory, @Subject, @AdminId, NULLIF(@AssignedTo, 0),
@@ -332,41 +327,34 @@ BEGIN
 
     SELECT @NewId AS TicketId
 END
-
+GO
 
 CREATE OR ALTER PROC AssignTicketByManager
     @TicketId INT,
     @AssignedTo INT,
-    @Comment NVARCHAR(MAX)
+    @Comment NVARCHAR(MAX),
+    @ActorId INT
 AS
 BEGIN
-    DECLARE @ManagerId INT
-    SELECT TOP 1 @ManagerId = UserId FROM [User]
-    WHERE FirstName = 'Krish' AND LastName = 'Kheloji'
-
-    EXEC AssignTicket @TicketId, @AssignedTo, @ManagerId, @Comment
+    EXEC dbo.AssignTicket @TicketId, @AssignedTo, @ActorId, @Comment
 END
-
-
+GO
 
 CREATE OR ALTER PROC GetAssignableEmployees
-    @TicketId INT
+    @TicketId INT,
+    @ActorId INT
 AS
 BEGIN
-    DECLARE @ManagerId INT
     DECLARE @SenderId INT
-
-    SELECT TOP 1 @ManagerId = UserId FROM [User]
-    WHERE FirstName = 'Krish' AND LastName = 'Kheloji'
-
     SELECT @SenderId = RaisedBy FROM Tickets WHERE TicketId = @TicketId
 
     SELECT UserId, FirstName + ' ' + LastName AS EmployeeName
     FROM [User]
-    WHERE UserId <> ISNULL(@ManagerId, 0)
+    WHERE UserId <> @ActorId
       AND UserId <> ISNULL(@SenderId, 0)
     ORDER BY FirstName
 END
+GO
 
 CREATE OR ALTER PROC GetMyTickets
     @Mode NVARCHAR(20),
@@ -388,4 +376,4 @@ BEGIN
        OR (@Mode = 'Assigned' AND t.AssignedTo = @UserId)
     ORDER BY t.TicketId DESC
 END
-
+GO

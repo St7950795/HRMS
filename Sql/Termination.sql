@@ -1,5 +1,3 @@
-USE Pulse360_FinalDb;
-
 CREATE OR ALTER PROC GetTerminations
 AS
 BEGIN
@@ -15,6 +13,7 @@ BEGIN
     INNER JOIN [User] u ON t.UserID = u.UserId
     ORDER BY t.TerminationId
 END
+GO
 
 CREATE OR ALTER PROC GetTerminationById
     @TerminationId INT
@@ -24,6 +23,7 @@ BEGIN
     FROM Termination
     WHERE TerminationId = @TerminationId
 END
+GO
 
 CREATE OR ALTER PROC InsertTermination
     @UserID INT,
@@ -36,6 +36,7 @@ BEGIN
     INSERT INTO Termination (UserID, TerminationType, NoticeDate, ResignDate, Reason)
     VALUES (@UserID, @TerminationType, @NoticeDate, @ResignDate, @Reason)
 END
+GO
 
 CREATE OR ALTER PROC UpdateTermination
     @TerminationId INT,
@@ -54,7 +55,7 @@ BEGIN
         Reason = @Reason
     WHERE TerminationId = @TerminationId
 END
-
+GO
 
 CREATE OR ALTER PROC DeleteTermination
     @TerminationId INT
@@ -63,5 +64,4 @@ BEGIN
     DELETE FROM Termination
     WHERE TerminationId = @TerminationId
 END
-
-
+GO

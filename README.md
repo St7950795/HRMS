@@ -1,11 +1,41 @@
-﻿# HRMS
+# HRMS
 
 ASP.NET Web Forms application for Admin, Manager, and Employee users.
 
 ## Set up a development copy
 
-1. Clone the repository on Windows. Open **HRMS_Main.slnx** in Visual Studio 2026 with the **ASP.NET and web development** workload, IIS Express, and the **.NET Framework 4.7.2** targeting pack installed. Restore NuGet packages if prompted.
-2. Install SQL Server LocalDB or use a local SQL Server instance. Obtain an approved development backup or equivalent schema and seed data from the project owner. Restore it as your local working database. The repository contains the HRMS stored procedures. The Pulse360 tables and development accounts come from the backup or seed data.
+### Fresh clone with all modules
+
+No database backup, SQL Server Management Studio, or sqlcmd is needed. Install Visual Studio 2026 on Windows with **ASP.NET and web development**, IIS Express, the **.NET Framework 4.7.2** targeting pack, and **SQL Server Express LocalDB** (2019 or newer, default MSSQLLocalDB instance).
+
+1. Clone the repository and open Windows PowerShell in the folder containing **HRMS_Main.slnx**.
+2. Run the following command once per checkout.
+
+   ~~~powershell
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Setup-Development.ps1
+   ~~~
+
+3. Save the random password printed at the end. It works for all three local development accounts.
+4. Open **HRMS_Main.slnx**, restore NuGet packages, and launch IIS Express. Open **https://localhost:44344/login.aspx** using the HTTPS port shown by Visual Studio.
+
+| Role | Email |
+| --- | --- |
+| Admin | admin@example.test |
+| Manager | manager@example.test |
+| Employee | employee@example.test |
+
+The installer creates a separate HRMS_Demo database on your Windows account, runs the schema and module scripts, adds fictional records, and writes the ignored **Web.Local.config**. The data includes an organization, department, designations, leave balances, a project, task, event, training, and payroll examples. You can create tickets, upload documents, and enter transactions in the app. Keep the checkout writable for local uploads. Google sign-in and email delivery require separate provider credentials.
+
+**Already have Web.Local.config?** The installer stops to protect your settings. To switch from the earlier login-only demo or start again with a new password, stop IIS Express and rename that file to a safe location outside the repository. Run the installer again. Your old database stays intact. Restore the previous file to reconnect to it.
+
+**LocalDB connection fails?** Run **SqlLocalDB info** under the same Windows account as Visual Studio. If LocalDB is installed but the default instance is missing, run **SqlLocalDB create MSSQLLocalDB -s**. For an existing instance, use **SqlLocalDB start MSSQLLocalDB**.
+
+### Optional setup for an existing Pulse360 database
+
+Skip the following manual database instructions if you ran **Setup-Development.ps1**. They are for developers who need an existing dataset.
+
+1. Open the solution and restore NuGet packages.
+2. Connect to a compatible local Pulse360 database with the base tables and existing user accounts.
 3. Copy the example settings file per checkout.
 
    ~~~powershell
@@ -14,25 +44,25 @@ ASP.NET Web Forms application for Admin, Manager, and Employee users.
 
    Edit **HrmsConnectionString** in **Web.Local.config**. Set **Data Source** to your instance (for example, **(localdb)\MSSQLLocalDB** or **.\SQLEXPRESS**) and **Initial Catalog** to the database you restored. With Windows authentication, grant your Windows user access to that database. Everyone can use the same database name on separate local instances. When the local settings file is absent, the app uses **Pulse360_FinalDb** in LocalDB. If you have Pulse360 uploads locally, set **Pulse360ImageRoot** to the Pulse360 wwwroot folder. The app otherwise uses its bundled fallback images.
 
-4. Install **PageHandlers/HrmsProcedures.sql** in the working database. It creates the HRMS credential table and installs login and dashboard procedures. With sqlcmd, substitute your server and database names below.
+4. Install **St/HrmsProcedures.sql** in the working database. It creates the HRMS credential table and installs login and dashboard procedures. With sqlcmd, substitute your server and database names below.
 
    ~~~powershell
-   sqlcmd -b -S '(localdb)\MSSQLLocalDB' -E -d Pulse360_FinalDb -i .\PageHandlers\HrmsProcedures.sql
+   sqlcmd -b -S '(localdb)\MSSQLLocalDB' -E -d Pulse360_FinalDb -i .\St\HrmsProcedures.sql
    ~~~
 
 5. Build the solution. If the existing **HRMS_Pulse360** credentials database is on the same instance, import its PBKDF2-SHA256 hashes once. The import matches user IDs and emails and keeps current HRMS credentials for matching accounts.
 
    ~~~powershell
-   sqlcmd -b -S '(localdb)\MSSQLLocalDB' -E -d Pulse360_FinalDb -i .\PageHandlers\ImportHrmsCredentials.sql
+   sqlcmd -b -S '(localdb)\MSSQLLocalDB' -E -d Pulse360_FinalDb -i .\St\ImportHrmsCredentials.sql
    ~~~
 
-   Use **PageHandlers/HashLegacyPasswords.ps1** in Windows PowerShell if your source database has a different name. For a confirmed plaintext development backup, pass its name as **-SourceDatabase** and add **-AllowPlaintextDevelopmentPasswords** to derive hashes for HRMS. The working database can serve as the source if it contains that backup. Password sign-in uses **dbo.HrmsPasswordCredentials** and an active account in **dbo.User** in the working database.
+   Use **St/HashLegacyPasswords.ps1** in Windows PowerShell if your source database has a different name. For a confirmed plaintext development backup, pass its name as **-SourceDatabase** and add **-AllowPlaintextDevelopmentPasswords** to derive hashes for HRMS. The working database can serve as the source if it contains that backup. Password sign-in uses **dbo.HrmsPasswordCredentials** and an active account in **dbo.User** in the working database.
 
 6. Start **IIS Express** and open **https://localhost:44344/login.aspx**, or use the HTTPS URL Visual Studio opens. Sign in with a development account and check the dashboard matches its role.
 
 For optional Google sign-in, set **HRMS_GOOGLE_CLIENT_ID** and **HRMS_GOOGLE_CLIENT_SECRET** in the IIS Express process environment. Register the HTTPS callback in Google and override **GoogleRedirectUri** in Web.Local.config if you use a different HTTPS port. The verified Google email must match an active account.
 
-## Events, training, and documents
+#### Events, training, and documents
 
 Install **Sql/MaithaliModules.sql** in the working Pulse360 database configured by **HrmsConnectionString**. The script creates the module tables and procedures and can be run again. It requires the existing Pulse360 user and role tables.
 
@@ -42,9 +72,9 @@ sqlcmd -b -S '(localdb)\MSSQLLocalDB' -E -d Pulse360_FinalDb -i .\Sql\MaithaliMo
 
 Admins can manage events, trainers, training, and admin documents from the sidebar. Employees can check the event calendar and manage their own documents. Give the application identity write access to **App_Data** for local file uploads.
 
-## Tickets and personnel records
+#### Tickets and personnel records
 
-Install the following scripts in the working Pulse360 database configured by **HrmsConnectionString**. The ticket script adds workflow columns to the restored **Tickets** table and preserves existing records.
+Install the following scripts in the working Pulse360 database configured by **HrmsConnectionString**. The ticket procedures require the workflow columns shown in **Sql/DevelopmentSchema.sql**. Reinstall **Sql/Tickets_Procedures.sql** when upgrading to the signed-in ticket assignment changes.
 
 ~~~powershell
 $server = '(localdb)\MSSQLLocalDB'
@@ -57,7 +87,7 @@ foreach ($script in 'Tickets_Procedures.sql', 'Promotion.sql', 'Resignation.sql'
 
 Admins can manage tickets, promotions, resignations, and terminations in the sidebar. Managers see tickets in their department according to ticket visibility. Employees see tickets they raised or were assigned. Attachments are stored under **App_Data** and served through the protected ticket page. Optional personnel notifications require **HRMS_SMTP_EMAIL** and **HRMS_SMTP_PASSWORD** in the IIS process environment.
 
-## Projects, tasks, attendance, leave, and payroll
+#### Projects, tasks, attendance, leave, and payroll
 
 Install Nishant’s project and task procedures and Varun’s attendance, leave, timesheet, and payroll procedures in the working Pulse360 database.
 

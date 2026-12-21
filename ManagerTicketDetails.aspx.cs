@@ -53,7 +53,7 @@ namespace HRMS_Main
         private void LoadEmployees()
         {
             int ticketId = int.Parse(hfTicketId.Value);
-            ddlAssignTo.DataSource = ticketService.GetAssignableEmployees(ticketId);
+            ddlAssignTo.DataSource = ticketService.GetAssignableEmployees(ticketId, SignedInProfile.Id);
             ddlAssignTo.DataTextField = "EmployeeName";
             ddlAssignTo.DataValueField = "UserId";
             ddlAssignTo.DataBind();
@@ -147,7 +147,7 @@ namespace HRMS_Main
             }
 
             int assignedTo = int.Parse(ddlAssignTo.SelectedValue);
-            ticketService.AssignTicketByManager(ticketId, assignedTo, txtAssignComment.Text.Trim());
+            ticketService.AssignTicketByManager(ticketId, assignedTo, txtAssignComment.Text.Trim(), SignedInProfile.Id);
 
             GoBack("Ticket Assigned Successfully!!!");
         }

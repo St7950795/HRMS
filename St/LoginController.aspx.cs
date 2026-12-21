@@ -54,7 +54,12 @@ namespace HRMS_Main.PageHandlers
             var request = context.Request;
             try
             {
-                Brand = auth.LoadBrand();
+                // Branding is optional on databases restored without the organization module.
+                try { Brand = auth.LoadBrand(); }
+                catch (SqlException ex) when (ex.Number == 208 || ex.Number == 2812)
+                {
+                    System.Diagnostics.Trace.TraceWarning("Login branding unavailable ({0}).", ex.Number);
+                }
                 if (request.QueryString["organizationLogo"] == "1")
                 {
                     SendImage(true, Brand?.Logo, "Uploads/logos", "~/template/assets/img/logo.svg");
@@ -94,7 +99,9 @@ namespace HRMS_Main.PageHandlers
             catch (SqlException ex)
             {
                 System.Diagnostics.Trace.TraceError("Login database request failed ({0}).", ex.Number);
-                Message = "The login database is unavailable. Please try again.";
+                Message = context.Request.IsLocal
+                    ? "Check Web.Local.config and install St/HrmsProcedures.sql. For a fresh clone, see Setup-Development.ps1 in the README."
+                    : "The login database is unavailable. Please try again.";
             }
             catch (WebException)
             {
@@ -129,7 +136,9 @@ namespace HRMS_Main.PageHandlers
             catch (SqlException ex)
             {
                 System.Diagnostics.Trace.TraceError("Login database request failed ({0}).", ex.Number);
-                Message = "The login database is unavailable. Please try again.";
+                Message = context.Request.IsLocal
+                    ? "Check Web.Local.config and install St/HrmsProcedures.sql. For a fresh clone, see Setup-Development.ps1 in the README."
+                    : "The login database is unavailable. Please try again.";
             }
         }
 
@@ -208,6 +217,8 @@ namespace HRMS_Main.PageHandlers
             }
             var path = context.Server.MapPath(fallback);
             var root = ConfigurationManager.AppSettings["Pulse360ImageRoot"];
+            if (string.IsNullOrWhiteSpace(root) && folder == "Content/uploads")
+                root = context.Server.MapPath("~/");
             if (!string.IsNullOrWhiteSpace(root) && !string.IsNullOrWhiteSpace(picture))
             {
                 picture = picture.Replace('\\', '/').TrimStart('/');

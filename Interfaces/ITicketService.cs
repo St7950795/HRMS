@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using HRMS_Main.Models;
 
 namespace HRMS_Main.Interface
@@ -11,7 +11,7 @@ namespace HRMS_Main.Interface
         string GetNextTicketNo();
         List<TicketEmployee> GetEmployees();
 
-        void AssignTicketByAdmin(int ticketId, int assignedTo, string comment);
+        void AssignTicketByAdmin(int ticketId, int assignedTo, string comment, int actorId);
         void StartWork(int ticketId, int userId);
         void ResolveTicket(int ticketId, int resolvedBy, string solution, string notes);
         TicketResolution GetResolution(int ticketId);
@@ -25,8 +25,8 @@ namespace HRMS_Main.Interface
         List<TicketAttachment> GetAttachments(int ticketId);
         List<TicketHistory> GetHistory(int ticketId);
 
-        List<TicketEmployee> GetAssignableEmployees(int ticketId);
-        void AssignTicketByManager(int ticketId, int assignedTo, string comment);
+        List<TicketEmployee> GetAssignableEmployees(int ticketId, int actorId);
+        void AssignTicketByManager(int ticketId, int assignedTo, string comment, int actorId);
         List<Ticket> GetMyTickets(string mode, int userId);
         void AddReply(int ticketId, int userId, string message);
     }
