@@ -7,7 +7,7 @@ namespace HRMS_Main.PageHandlers
         private readonly IAddRoleService service = new AddRoleService();
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack) BindRoles();
+            if (!IsPostBack) BindRows();
         }
 
         protected void Save_Click(object sender, EventArgs e)
@@ -18,6 +18,8 @@ namespace HRMS_Main.PageHandlers
                 return;
             }
 
+            if (SaveEdit()) return;
+
             var role = new AddRoleModel
             {
                 RoleName = EnteredName,
@@ -25,10 +27,22 @@ namespace HRMS_Main.PageHandlers
             };
             bool saved = service.AddRole(role);
             ShowResult(saved ? "Role added successfully." : "That role already exists.", saved);
-            BindRoles();
+            BindRows();
         }
 
-        private void BindRoles()
+        protected override string EntityName => "Role";
+        protected override bool Change(int id, string name, int departmentId) =>
+            AddRoleService.Change(id, name, departmentId);
+
+        protected override bool LoadEntry(int id)
+        {
+            var row = service.FetchRoles().Find(item => item.RoleId == id);
+            if (row == null) return false;
+            NameInput.Text = row.RoleName;
+            return true;
+        }
+
+        protected override void BindRows()
         {
             Rows.DataSource = service.FetchRoles();
             Rows.DataBind();

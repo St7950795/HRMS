@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add Designation</title>
+    <link rel="stylesheet" href="~/site.css">
+</head>
+<body>
+<partial name="_Navigation" />
+<main>
+    <h1>Add Designation</h1>
+    @if (TempData["Success"] is string message)
+    {
+        <p role="status">@message</p>
+    }
+    <form asp-action="AddDesignation" method="post">
+        <div asp-validation-summary="All"></div>
+        <label for="name">Designation name</label>
+        <input id="name" name="name" required maxlength="100">
+        <button type="submit">Add Designation</button>
+    </form>
+</main>
+</body>
+</html>

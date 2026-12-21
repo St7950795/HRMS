@@ -1,0 +1,10 @@
+<nav>
+    <label for="page">Go to</label>
+    <select id="page" onchange="location.href=this.value">
+        @foreach (var pageName in new[] { "Employee", "Role", "Designation" })
+        {
+            var actionName = "Add" + pageName;
+            <option value="@Url.Action(actionName, "Staff")" selected="@(ViewContext.RouteData.Values["action"]?.ToString() == actionName)">Add @pageName</option>
+        }
+    </select>
+</nav>

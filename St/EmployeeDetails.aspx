@@ -11,7 +11,11 @@
     <asp:Repeater ID="Details" runat="server">
         <ItemTemplate>
             <div class="card">
-                <div class="card-header"><h4 class="mb-0"><%#: Eval("FullName") %></h4></div>
+                <div class="card-header d-flex align-items-center gap-3">
+                    <img src='<%# Eval("UserId", "?photo={0}") %>' class="rounded-circle" width="72" height="72"
+                         style="object-fit: cover" alt="Employee photo" visible='<%# Convert.ToString(Eval("Status")) == "Active" %>' runat="server" />
+                    <h4 class="mb-0"><%#: Eval("FullName") %></h4>
+                </div>
                 <div class="card-body">
                     <dl class="row mb-0 text-break">
                         <dt class="col-sm-4">Employee ID</dt><dd class="col-sm-8"><%#: Eval("UserId") %></dd>

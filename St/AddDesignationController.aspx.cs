@@ -15,7 +15,7 @@ namespace HRMS_Main.PageHandlers
             Department.DataSource = service.FetchActiveDepartments();
             Department.DataBind();
             Department.Items.Insert(0, new ListItem("Select department", ""));
-            BindDesignations();
+            BindRows();
         }
 
         protected void Save_Click(object sender, EventArgs e)
@@ -27,6 +27,8 @@ namespace HRMS_Main.PageHandlers
                 return;
             }
 
+            if (SaveEdit(departmentId)) return;
+
             var designation = new AddDesignationModel
             {
                 DepartmentId = departmentId,
@@ -36,10 +38,23 @@ namespace HRMS_Main.PageHandlers
             bool saved = service.AddDesignation(designation);
             ShowResult(saved ? "Designation added successfully." :
                 "The designation already exists in this department, or the department is inactive.", saved);
-            BindDesignations();
+            BindRows();
         }
 
-        private void BindDesignations()
+        protected override string EntityName => "Designation";
+        protected override bool Change(int id, string name, int departmentId) =>
+            AddDesignationService.Change(id, name, departmentId);
+
+        protected override bool LoadEntry(int id)
+        {
+            var row = service.FetchDesignations().Find(item => item.DesignationId == id);
+            if (row == null) return false;
+            Department.SelectedIndex = Department.Items.IndexOf(Department.Items.FindByValue(row.DepartmentId.ToString()));
+            NameInput.Text = row.Name;
+            return true;
+        }
+
+        protected override void BindRows()
         {
             Rows.DataSource = service.FetchDesignations();
             Rows.DataBind();

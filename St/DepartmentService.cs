@@ -7,16 +7,28 @@ namespace HRMS_Main.PageHandlers
 {
     public sealed class DepartmentService : IDepartmentService
     {
+        internal static bool Change(int id, string name, int departmentId)
+        {
+            const string delete = @"DELETE FROM dbo.Departments WHERE DepartmentId = @id
+                AND NOT EXISTS (SELECT 1 FROM dbo.[User] WHERE DepartmentId = @id)
+                AND NOT EXISTS (SELECT 1 FROM dbo.Designations WHERE DepartmentId = @id)";
+            const string update = @"UPDATE dbo.Departments SET Name = @name
+                WHERE DepartmentId = @id
+                AND NOT EXISTS (SELECT 1 FROM dbo.Departments WITH (UPDLOCK, HOLDLOCK)
+                    WHERE DepartmentId <> @id AND Name = @name)";
+            return EmployeeData.Change(name == null ? delete : update, id, name, departmentId);
+        }
+
         public List<DepartmentModel> FetchDepartments(Account account)
         {
             var departments = new List<DepartmentModel>();
             if (account.Role != "Admin") return departments;
 
             using (var connection = Database.Open())
-            using (var command = Database.Procedure("dbo.Hrms_ListDepartments", connection))
+            using (var command = new System.Data.SqlClient.SqlCommand("SELECT Name, Status, DepartmentId FROM dbo.Departments ORDER BY Name", connection))
             using (var row = command.ExecuteReader())
                 while (row.Read())
-                    departments.Add(new DepartmentModel { Name = row.GetString(0), Status = row.GetString(1) });
+                    departments.Add(new DepartmentModel { DepartmentId = row.GetInt32(2), Name = row.GetString(0), Status = row.GetString(1) });
             return departments;
         }
 

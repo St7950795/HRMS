@@ -78,6 +78,8 @@ namespace HRMS_Main.Controllers
             }
             var path = context.Server.MapPath(fallback);
             var root = ConfigurationManager.AppSettings["Pulse360ImageRoot"];
+            if (string.IsNullOrWhiteSpace(root) && folder == "Content/uploads")
+                root = context.Server.MapPath("~/");
             if (!string.IsNullOrWhiteSpace(root) && !string.IsNullOrWhiteSpace(picture))
             {
                 picture = picture.Replace('\\', '/').TrimStart('/');

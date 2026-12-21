@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add Role</title>
+    <link rel="stylesheet" href="~/site.css">
+</head>
+<body>
+<partial name="_Navigation" />
+<main>
+    <h1>Add Role</h1>
+    @if (TempData["Success"] is string message)
+    {
+        <p role="status">@message</p>
+    }
+    <form asp-action="AddRole" method="post">
+        <div asp-validation-summary="All"></div>
+        <label for="name">Role name</label>
+        <input id="name" name="name" required maxlength="100">
+        <button type="submit">Add Role</button>
+    </form>
+</main>
+</body>
+</html>

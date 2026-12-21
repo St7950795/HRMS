@@ -1,0 +1,36 @@
+@model Employee
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add Employee</title>
+    <link rel="stylesheet" href="~/site.css">
+</head>
+<body>
+<partial name="_Navigation" />
+<main>
+    <h1>Add Employee</h1>
+    @if (TempData["Success"] is string message)
+    {
+        <p role="status">@message</p>
+    }
+    <form asp-action="AddEmployee" method="post">
+        <div asp-validation-summary="All"></div>
+        @if (!((SelectList)ViewBag.Roles).Any() || !((SelectList)ViewBag.Designations).Any())
+        {
+            <p>Use the dropdown above to add a role and a designation before saving an employee.</p>
+        }
+        <label asp-for="Name">Full name</label>
+        <input asp-for="Name" required maxlength="100">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" required>
+        <label asp-for="Role"></label>
+        <select asp-for="Role" asp-items="ViewBag.Roles" required><option value="">Select role</option></select>
+        <label asp-for="Designation"></label>
+        <select asp-for="Designation" asp-items="ViewBag.Designations" required><option value="">Select designation</option></select>
+        <button type="submit">Add Employee</button>
+    </form>
+</main>
+</body>
+</html>
