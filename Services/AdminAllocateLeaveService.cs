@@ -1,111 +1,70 @@
 using System;
 using System.Collections.Generic;
-using System.Configuration;
-using System.Data;
 using System.Data.SqlClient;
-using System.Web;
 using HRMS_Main.IService;
 using HRMS_Main.Model;
 using HRMS_Main.Services;
 
 namespace HRMS_Main.Service
 {
-    public class AdminAllocateLeaveService : IAdminAllocateLeaveService, IDisposable
+    public class AdminAllocateLeaveService : IAdminAllocateLeaveService
     {
         SqlConnection conn;
 
         public AdminAllocateLeaveService()
         {
-            string connStr;
-            if (ConfigurationManager.ConnectionStrings["dbconn"] != null)
-                connStr = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
-            else
-                connStr = Database.ConnectionString;
-
-            conn = new SqlConnection(connStr);
+            conn = new SqlConnection(Database.ConnectionString);
             conn.Open();
-            HttpContext.Current?.DisposeOnPipelineCompleted(conn);
         }
 
-        public void Dispose()
-        {
-            conn.Dispose();
-        }
-
-        // 1. Get Departments for Dropdown
         public List<DepartmentDropdownModel> GetDepartments()
         {
-            List<DepartmentDropdownModel> list = new List<DepartmentDropdownModel>();
-
+            var list = new List<DepartmentDropdownModel>();
             string q = "exec dbo.sp_GetDepartment";
             SqlCommand cmd = new SqlCommand(q, conn);
-            using (SqlDataReader r = cmd.ExecuteReader())
+            SqlDataReader r = cmd.ExecuteReader();
+            while (r.Read())
             {
-                while (r.Read())
+                list.Add(new DepartmentDropdownModel
                 {
-                    DepartmentDropdownModel obj = new DepartmentDropdownModel();
-                    obj.DepartmentId = int.Parse(r["DepartmentId"].ToString());
-                    obj.Name = r["Name"].ToString();
-                    list.Add(obj);
-                }
+                    DepartmentId = int.Parse(r["DepartmentId"].ToString()),
+                    Name = r["Name"].ToString()
+                });
             }
-
+            r.Close();
             return list;
         }
 
-        // 2. Get Active Leave Types for Dropdown
         public List<LeaveTypeDropdownModel> GetLeaveTypes()
         {
-            List<LeaveTypeDropdownModel> list = new List<LeaveTypeDropdownModel>();
-
+            var list = new List<LeaveTypeDropdownModel>();
             string q = "exec dbo.sp_Leave_GetLeaveTypes";
             SqlCommand cmd = new SqlCommand(q, conn);
-            using (SqlDataReader r = cmd.ExecuteReader())
+            SqlDataReader r = cmd.ExecuteReader();
+            while (r.Read())
             {
-                bool hasStatusColumn = false;
-                for (int i = 0; i < r.FieldCount; i++)
-                {
-                    if (r.GetName(i).Equals("Status", StringComparison.OrdinalIgnoreCase))
-                    {
-                        hasStatusColumn = true;
-                        break;
-                    }
-                }
+                string status = "Active";
+                try { if (r["Status"] != DBNull.Value) status = r["Status"].ToString(); } catch { }
 
-                while (r.Read())
+                if (status.Equals("Active", StringComparison.OrdinalIgnoreCase))
                 {
-                    string status = (hasStatusColumn && r["Status"] != DBNull.Value)
-                        ? r["Status"].ToString()
-                        : "Active";
-
-                    if (status.Equals("Active", StringComparison.OrdinalIgnoreCase))
+                    list.Add(new LeaveTypeDropdownModel
                     {
-                        LeaveTypeDropdownModel obj = new LeaveTypeDropdownModel();
-                        obj.LeaveTypeId = int.Parse(r["LeaveTypeId"].ToString());
-                        obj.LeaveType = r["LeaveType"].ToString();
-                        list.Add(obj);
-                    }
+                        LeaveTypeId = int.Parse(r["LeaveTypeId"].ToString()),
+                        LeaveType = r["LeaveType"].ToString()
+                    });
                 }
             }
-
+            r.Close();
             return list;
         }
 
-        // 3. Allocate Leave Department-Wise
         public string AllocateDepartmentLeave(AdminAllocateLeaveModel model)
         {
-            string q = $"exec dbo.sp_Leave_AllocateDepartmentLeaves {model.DepartmentId}, {model.LeaveTypeId}, " +
-                       $"{model.LeavesCount}";
+            string q = $"exec dbo.sp_Leave_AllocateDepartmentLeaves {model.DepartmentId}, {model.LeaveTypeId}, {model.LeavesCount}";
             SqlCommand cmd = new SqlCommand(q, conn);
-            using (SqlDataReader r = cmd.ExecuteReader())
-            {
-                if (r.Read())
-                {
-                    return r["Message"].ToString();
-                }
-            }
-
-            return "Department Leave Allocated Successfully";
+            object res = cmd.ExecuteScalar();
+            return res != null ? res.ToString() : "Department Leave Allocated Successfully";
         }
     }
 }

@@ -1,107 +1,59 @@
 using System;
 using System.Collections.Generic;
-using System.Configuration;
-using System.Data;
 using System.Data.SqlClient;
-using System.Web;
 using HRMS_Main.IService;
 using HRMS_Main.Model;
 using HRMS_Main.Services;
 
 namespace HRMS_Main.Service
 {
-    public class AdminLeaveTypeService : IAdminLeaveTypeService, IDisposable
+    public class AdminLeaveTypeService : IAdminLeaveTypeService
     {
         SqlConnection conn;
 
         public AdminLeaveTypeService()
         {
-            string connStr;
-            if (ConfigurationManager.ConnectionStrings["dbconn"] != null)
-                connStr = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
-            else
-                connStr = Database.ConnectionString;
-
-            conn = new SqlConnection(connStr);
+            conn = new SqlConnection(Database.ConnectionString);
             conn.Open();
-            HttpContext.Current?.DisposeOnPipelineCompleted(conn);
-        }
-
-        public void Dispose()
-        {
-            conn.Dispose();
-        }
-
-        private static string SqlText(string value)
-        {
-            if (value == null) return "NULL";
-            return "N'" + value.Replace("'", "''") + "'";
         }
 
         public List<AdminLeaveTypeModel> GetLeaveTypes()
         {
-            List<AdminLeaveTypeModel> list = new List<AdminLeaveTypeModel>();
-
-            string q = "exec dbo.sp_Leave_GetLeaveTypes";
-            SqlCommand cmd = new SqlCommand(q, conn);
-            using (SqlDataReader r = cmd.ExecuteReader())
+            var list = new List<AdminLeaveTypeModel>();
+            SqlCommand cmd = new SqlCommand("exec dbo.sp_Leave_GetLeaveTypes", conn);
+            SqlDataReader r = cmd.ExecuteReader();
+            while (r.Read())
             {
-                bool hasStatusColumn = false;
-                for (int i = 0; i < r.FieldCount; i++)
-                {
-                    if (r.GetName(i).Equals("Status", StringComparison.OrdinalIgnoreCase))
-                    {
-                        hasStatusColumn = true;
-                        break;
-                    }
-                }
+                string status = "Active";
+                try { if (r["Status"] != DBNull.Value) status = r["Status"].ToString(); } catch { }
 
-                while (r.Read())
+                list.Add(new AdminLeaveTypeModel
                 {
-                    AdminLeaveTypeModel obj = new AdminLeaveTypeModel();
-                    obj.LeaveTypeId = int.Parse(r["LeaveTypeId"].ToString());
-                    obj.LeaveType = r["LeaveType"].ToString();
-                    obj.Status = (hasStatusColumn && r["Status"] != DBNull.Value)
-                        ? r["Status"].ToString()
-                        : "Active";
-
-                    list.Add(obj);
-                }
+                    LeaveTypeId = int.Parse(r["LeaveTypeId"].ToString()),
+                    LeaveType = r["LeaveType"].ToString(),
+                    Status = status
+                });
             }
-
+            r.Close();
             return list;
         }
 
         public string AddLeaveType(string leaveType, string status)
         {
-            string leaveTypeSql = SqlText(leaveType ?? string.Empty);
-            string statusSql = SqlText(string.IsNullOrWhiteSpace(status) ? "Active" : status);
-            string q = $"exec dbo.sp_Leave_AddLeaveType {leaveTypeSql}, {statusSql}";
+            string lt = (leaveType ?? "").Replace("'", "''");
+            string st = string.IsNullOrWhiteSpace(status) ? "Active" : status.Replace("'", "''");
+            string q = $"exec dbo.sp_Leave_AddLeaveType '{lt}', '{st}'";
             SqlCommand cmd = new SqlCommand(q, conn);
-            using (SqlDataReader r = cmd.ExecuteReader())
-            {
-                if (r.Read())
-                {
-                    return r["Message"].ToString();
-                }
-            }
-
-            return "Leave Type Added Successfully";
+            object res = cmd.ExecuteScalar();
+            return res != null ? res.ToString() : "Leave Type Added Successfully";
         }
 
         public string DeleteLeaveType(int leaveTypeId)
         {
             string q = $"exec dbo.sp_Leave_DeleteLeaveType {leaveTypeId}";
             SqlCommand cmd = new SqlCommand(q, conn);
-            using (SqlDataReader r = cmd.ExecuteReader())
-            {
-                if (r.Read())
-                {
-                    return r["Message"].ToString();
-                }
-            }
-
-            return "Leave Type Deleted Successfully";
+            object res = cmd.ExecuteScalar();
+            return res != null ? res.ToString() : "Leave Type Deleted Successfully";
         }
     }
 }

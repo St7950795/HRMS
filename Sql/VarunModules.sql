@@ -3218,3 +3218,262 @@ BEGIN
     SELECT 'Earning Type Updated Successfully' AS Message;
 END
 GO
+-- 1. AdminAttendanceService
+CREATE OR ALTER PROCEDURE dbo.sp_Attendance_GetTotalUsersCount
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT COUNT(*) FROM dbo.[User];
+END
+GO
+
+-- 2. AdminGeneratePayslipService
+CREATE OR ALTER PROCEDURE dbo.sp_Payroll_HasSalaryRecord
+    @UserId INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT COUNT(1) FROM dbo.EmployeeSalaries WHERE UserId = @UserId;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Payroll_GetGeneratedPayslips
+    @UserId INT = NULL,
+    @Month NVARCHAR(30),
+    @Year INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT p.PayslipId, p.UserId, CONCAT(u.FirstName, ' ', u.LastName) AS EmployeeName,
+           u.Email, d.Name AS DepartmentName, j.Name AS DesignationName,
+           p.[Month], p.[Year], p.GeneratedOn, s.TotalSalary, s.NetSalary,
+           earn.Amount AS TotalEarnings, earn.Lines AS Earnings,
+           ded.Amount AS TotalDeductions, ded.Lines AS Deductions
+    FROM dbo.Payslips p
+    JOIN dbo.[User] u ON u.UserId = p.UserId
+    LEFT JOIN dbo.Departments d ON d.DepartmentId = u.DepartmentId
+    LEFT JOIN dbo.Designations j ON j.DesignationId = u.DesignationtId
+    OUTER APPLY (
+        SELECT TOP (1) es.SalaryId, es.TotalSalary, es.NetSalary
+        FROM dbo.EmployeeSalaries es
+        WHERE es.UserId = p.UserId AND es.CreatedDate <= p.GeneratedOn
+        ORDER BY es.CreatedDate DESC, es.SalaryId DESC
+    ) s
+    OUTER APPLY (
+        SELECT SUM(ee.EarningAmount) AS Amount,
+               STRING_AGG(CONVERT(nvarchar(max), CONCAT(et.EarningName, ': ', ee.EarningAmount)), CHAR(10)) AS Lines
+        FROM dbo.EmployeeEarnings ee
+        JOIN dbo.Earning e ON e.EarningsId = ee.EarningId
+        JOIN dbo.EarningType et ON et.EarntypeId = e.EarntypeId
+        WHERE ee.SalaryId = s.SalaryId
+    ) earn
+    OUTER APPLY (
+        SELECT SUM(ed.DeductionAmount) AS Amount,
+               STRING_AGG(CONVERT(nvarchar(max), CONCAT(dt.DeductionsName, ': ', ed.DeductionAmount)), CHAR(10)) AS Lines
+        FROM dbo.EmployeeDeductions ed
+        JOIN dbo.Deduction dd ON dd.DeductionId = ed.DeductionId
+        JOIN dbo.DeductionType dt ON dt.DeductionTypeId = dd.DeductionTypeId
+        WHERE ed.SalaryId = s.SalaryId
+    ) ded
+    WHERE p.[Month] = @Month AND p.[Year] = @Year
+      AND (@UserId IS NULL OR p.UserId = @UserId)
+    ORDER BY u.FirstName, u.LastName, p.PayslipId;
+END
+GO
+
+-- 3. EmployeeAdministrationService
+CREATE OR ALTER PROCEDURE dbo.sp_EmpAdmin_GetRoles
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT RoleName, Status FROM dbo.[Role] ORDER BY RoleName;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_EmpAdmin_GetDepartments
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT DepartmentId, Name FROM dbo.Departments WHERE Status = 'Active' ORDER BY Name;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_EmpAdmin_GetDesignations
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT j.Name, d.Name AS Department, j.Status
+    FROM dbo.Designations j
+    JOIN dbo.Departments d ON d.DepartmentId = j.DepartmentId
+    ORDER BY d.Name, j.Name;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_EmpAdmin_GetEmployees
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT UserId, CONCAT(FirstName, ' ', LastName, ' (', Email, ')') AS DisplayName
+    FROM dbo.[User]
+    ORDER BY FirstName, LastName, UserId;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_EmpAdmin_GetEmployeeById
+    @Id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT u.UserId, CONCAT(u.FirstName, ' ', u.LastName) AS FullName,
+           u.Email, u.PhoneNumber, u.Status, u.DateOfJoining, u.ReportingManager,
+           r.RoleName, d.Name AS Department, j.Name AS Designation
+    FROM dbo.[User] u
+    LEFT JOIN dbo.[Role] r ON r.RoleId = u.RoleId
+    LEFT JOIN dbo.Departments d ON d.DepartmentId = u.DepartmentId
+    LEFT JOIN dbo.Designations j ON j.DesignationId = u.DesignationtId
+    WHERE u.UserId = @Id;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_EmpAdmin_AddRole
+    @Name NVARCHAR(150),
+    @CreatedBy NVARCHAR(255)
+AS
+BEGIN
+    INSERT dbo.[Role] (RoleName, Status, CreatedAt, CreatedBy)
+    SELECT @Name, 'Active', SYSDATETIME(), @CreatedBy
+    WHERE NOT EXISTS (SELECT 1 FROM dbo.[Role] WHERE RoleName = @Name);
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_EmpAdmin_AddDesignation
+    @DepartmentId INT,
+    @Name NVARCHAR(150),
+    @CreatedBy NVARCHAR(255)
+AS
+BEGIN
+    INSERT dbo.Designations (DepartmentId, Name, NoOfEmployee, Status, CreatedAt, CreatedBy)
+    SELECT @DepartmentId, @Name, 0, 'Active', SYSDATETIME(), @CreatedBy
+    WHERE EXISTS (SELECT 1 FROM dbo.Departments WHERE DepartmentId = @DepartmentId AND Status = 'Active')
+      AND NOT EXISTS (SELECT 1 FROM dbo.Designations WHERE DepartmentId = @DepartmentId AND Name = @Name);
+END
+GO
+
+-- 4. ManagerLeaveService
+CREATE OR ALTER PROCEDURE dbo.sp_Leave_GetManagerNameById
+    @ManagerId INT,
+    @FullName BIT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF @FullName = 1
+        SELECT LTRIM(RTRIM(ISNULL(FirstName, '') + ' ' + ISNULL(LastName, ''))) FROM dbo.[User] WHERE UserId = @ManagerId;
+    ELSE
+        SELECT LTRIM(RTRIM(ISNULL(FirstName, ''))) FROM dbo.[User] WHERE UserId = @ManagerId;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Leave_UpdateDepartmentLeave
+    @DepartmentLeavesId INT,
+    @LeavesCount INT,
+    @Status NVARCHAR(50)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.DepartmentLeaves
+    SET LeavesCount = @LeavesCount, Status = @Status
+    WHERE DepartmentLeavesId = @DepartmentLeavesId;
+
+    IF @@ROWCOUNT > 0
+        SELECT 'Leave allocation updated successfully.' AS Message;
+    ELSE
+        SELECT 'Record not found.' AS Message;
+END
+GO
+CREATE OR ALTER PROCEDURE dbo.sp_Leave_ApproveRequest
+    @LeaveRequestId INT,
+    @ManagerName NVARCHAR(100)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @UserId INT;
+    DECLARE @LeaveTypeId INT;
+    DECLARE @Days INT;
+    DECLARE @LeaveBalanceId INT;
+    DECLARE @Take INT;
+
+    BEGIN TRANSACTION;
+
+    -- 1. Leave request ko Approved mark karo aur details variables me lo
+    UPDATE L
+    SET
+        L.Status = 'Approved',
+        L.ApprovedBy = @ManagerName,
+        @UserId = L.UserId,
+        @LeaveTypeId = L.LeaveTypeId,
+        @Days = L.NumberOfDays
+    FROM dbo.LeaveRequests L
+    INNER JOIN dbo.[User] U
+        ON L.UserId = U.UserId
+    WHERE
+        L.LeaveRequestId = @LeaveRequestId
+        AND U.ReportingManager = @ManagerName
+        AND L.Status = 'Pending';
+
+    IF @@ROWCOUNT = 0
+    BEGIN
+        ROLLBACK TRANSACTION;
+        SELECT 'Leave Request Not Found Or Already Processed' AS Message;
+        RETURN;
+    END
+
+    IF @Days IS NULL OR @Days <= 0
+    BEGIN
+        ROLLBACK TRANSACTION;
+        SELECT 'Invalid number of leave days.' AS Message;
+        RETURN;
+    END
+
+    -- 2. Employee ke LeaveBalances me UsedLeaves update karo
+    WHILE @Days > 0
+    BEGIN
+        SET @LeaveBalanceId = NULL;
+        SET @Take = 0;
+
+        SELECT TOP (1)
+            @LeaveBalanceId = B.LeaveBalanceId,
+            @Take = CASE
+                        WHEN (B.TotalLeaves - B.UsedLeaves) < @Days
+                        THEN (B.TotalLeaves - B.UsedLeaves)
+                        ELSE @Days
+                    END
+        FROM dbo.LeaveBalances B WITH (UPDLOCK)
+        INNER JOIN dbo.DepartmentLeaves D
+            ON D.DepartmentLeavesId = B.DepartmentLeavesId
+        WHERE
+            B.UserId = @UserId
+            AND B.LeaveTypeId = @LeaveTypeId
+            AND D.Status = 'Active'
+            AND B.TotalLeaves > B.UsedLeaves
+        ORDER BY B.LeaveBalanceId;
+
+        IF @LeaveBalanceId IS NULL
+        BEGIN
+            ROLLBACK TRANSACTION;
+            SELECT 'Insufficient remaining leaves.' AS Message;
+            RETURN;
+        END
+
+        UPDATE dbo.LeaveBalances
+        SET UsedLeaves = UsedLeaves + @Take
+        WHERE LeaveBalanceId = @LeaveBalanceId;
+
+        SET @Days = @Days - @Take;
+    END
+
+    COMMIT TRANSACTION;
+
+    SELECT 'Leave Request Approved Successfully' AS Message;
+END
+GO

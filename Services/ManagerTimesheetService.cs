@@ -1,207 +1,140 @@
 using System;
 using System.Collections.Generic;
-using System.Configuration;
-using System.Data;
 using System.Data.SqlClient;
-using System.Web;
 using HRMS_Main.IService;
 using HRMS_Main.Model;
 using HRMS_Main.Services;
 
 namespace HRMS_Main.Service
 {
-    public class ManagerTimesheetService : IManagerTimesheetService, IDisposable
+    public class ManagerTimesheetService : IManagerTimesheetService
     {
         SqlConnection conn;
 
         public ManagerTimesheetService()
         {
-            string connStr;
-            if (ConfigurationManager.ConnectionStrings["dbconn"] != null)
-                connStr = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
-            else
-                connStr = Database.ConnectionString;
-
-            conn = new SqlConnection(connStr);
+            conn = new SqlConnection(Database.ConnectionString);
             conn.Open();
-            HttpContext.Current?.DisposeOnPipelineCompleted(conn);
         }
 
-        public void Dispose()
+        public List<ManagerTimesheetModel> GetManagerTimesheets(string managerName, string search, string status, int? projectId)
         {
-            conn.Dispose();
-        }
+            var list = new List<ManagerTimesheetModel>();
+            string mName = (managerName ?? "").Replace("'", "''");
+            string srch = string.IsNullOrWhiteSpace(search) ? "NULL" : "'" + search.Replace("'", "''") + "'";
+            string st = (string.IsNullOrWhiteSpace(status) || status == "All Status") ? "NULL" : "'" + status.Replace("'", "''") + "'";
+            string pId = projectId.HasValue ? projectId.Value.ToString() : "NULL";
 
-        private static string SqlText(string value)
-        {
-            if (value == null) return "NULL";
-            return "N'" + value.Replace("'", "''") + "'";
-        }
-
-        private string ReadEmployeeImage(SqlDataReader r)
-        {
-            for (int i = 0; i < r.FieldCount; i++)
-            {
-                string colName = r.GetName(i);
-                if (colName.Equals("EmployeeImage", StringComparison.OrdinalIgnoreCase) ||
-                    colName.Equals("ProfilePicture", StringComparison.OrdinalIgnoreCase))
-                {
-                    return r.IsDBNull(i) ? null : r.GetValue(i).ToString();
-                }
-            }
-            return null;
-        }
-
-        // MANAGER: GET TIMESHEETS
-        public List<ManagerTimesheetModel> GetManagerTimesheets(
-            string managerName,
-            string search,
-            string status,
-            int? projectId)
-        {
-            List<ManagerTimesheetModel> list = new List<ManagerTimesheetModel>();
-
-            string searchSql = SqlText(string.IsNullOrWhiteSpace(search) ? null : search);
-            string statusSql = SqlText(string.IsNullOrWhiteSpace(status) || status == "All Status" ? null : status);
-            string projectIdSql = projectId.HasValue ? projectId.Value.ToString() : "NULL";
-            string q = $"exec dbo.sp_Timesheet_GetManagerList {SqlText(managerName)}, {searchSql}, {statusSql}, " +
-                       $"{projectIdSql}, 1, 100000";
+            string q = $"exec dbo.sp_Timesheet_GetManagerList '{mName}', {srch}, {st}, {pId}, 1, 100000";
             SqlCommand cmd = new SqlCommand(q, conn);
-            using (SqlDataReader r = cmd.ExecuteReader())
+            SqlDataReader r = cmd.ExecuteReader();
+            while (r.Read())
             {
-                while (r.Read())
+                string pic = null;
+                try { if (r["EmployeeImage"] != DBNull.Value) pic = r["EmployeeImage"].ToString(); } catch { }
+
+                list.Add(new ManagerTimesheetModel
                 {
-                    ManagerTimesheetModel obj = new ManagerTimesheetModel();
-                    obj.TimesheetId = int.Parse(r["TimesheetId"].ToString());
-                    obj.UserId = int.Parse(r["UserId"].ToString());
-                    obj.EmployeeName = r["EmployeeName"].ToString();
-                    obj.EmployeeImage = ReadEmployeeImage(r);
-                    obj.CreatedAt = Convert.ToDateTime(r["CreatedAt"]);
-                    obj.ProjectName = r["ProjectName"].ToString();
-                    obj.WorkHours = decimal.Parse(r["WorkHours"].ToString());
-                    obj.Status = r["Status"].ToString();
-                    obj.ProjectId = int.Parse(r["ProjectId"].ToString());
-                    obj.TotalRecords = int.Parse(r["TotalRecords"].ToString());
-
-                    list.Add(obj);
-                }
+                    TimesheetId = int.Parse(r["TimesheetId"].ToString()),
+                    UserId = int.Parse(r["UserId"].ToString()),
+                    EmployeeName = r["EmployeeName"].ToString(),
+                    EmployeeImage = pic,
+                    CreatedAt = Convert.ToDateTime(r["CreatedAt"]),
+                    ProjectName = r["ProjectName"].ToString(),
+                    WorkHours = decimal.Parse(r["WorkHours"].ToString()),
+                    Status = r["Status"].ToString(),
+                    ProjectId = int.Parse(r["ProjectId"].ToString()),
+                    TotalRecords = int.Parse(r["TotalRecords"].ToString())
+                });
             }
-
+            r.Close();
             return list;
         }
 
-        // COMMON: GET PROJECTS
         public List<ManagerProjectModel> GetProjects()
         {
-            List<ManagerProjectModel> list = new List<ManagerProjectModel>();
-
-            string q = "exec dbo.sp_Timesheet_GetProjects";
-            SqlCommand cmd = new SqlCommand(q, conn);
-            using (SqlDataReader r = cmd.ExecuteReader())
+            var list = new List<ManagerProjectModel>();
+            SqlCommand cmd = new SqlCommand("exec dbo.sp_Timesheet_GetProjects", conn);
+            SqlDataReader r = cmd.ExecuteReader();
+            while (r.Read())
             {
-                while (r.Read())
+                list.Add(new ManagerProjectModel
                 {
-                    ManagerProjectModel obj = new ManagerProjectModel();
-                    obj.ProjectId = int.Parse(r["ProjectId"].ToString());
-                    obj.ProjectName = r["ProjectName"].ToString();
-
-                    list.Add(obj);
-                }
+                    ProjectId = int.Parse(r["ProjectId"].ToString()),
+                    ProjectName = r["ProjectName"].ToString()
+                });
             }
-
+            r.Close();
             return list;
         }
 
-        // MANAGER: APPROVE SELECTED
-        public string ApproveSelectedTimesheets(
-            string ids, string managerName)
+        public string ApproveSelectedTimesheets(string ids, string managerName)
         {
-            string q = $"exec dbo.sp_Timesheet_ManagerApproveSelected {SqlText(ids)}, {SqlText(managerName)}";
-            SqlCommand cmd = new SqlCommand(q, conn);
-
-            object result = cmd.ExecuteScalar();
-
-            return result == null
-                ? "Approval procedure executed."
-                : result.ToString();
+            string idStr = (ids ?? "").Replace("'", "''");
+            string mName = (managerName ?? "").Replace("'", "''");
+            SqlCommand cmd = new SqlCommand($"exec dbo.sp_Timesheet_ManagerApproveSelected '{idStr}', '{mName}'", conn);
+            object res = cmd.ExecuteScalar();
+            return res != null ? res.ToString() : "Approval procedure executed.";
         }
 
-        // MANAGER: REJECT SELECTED
-        public string RejectSelectedTimesheets(
-            string ids, string managerName)
+        public string RejectSelectedTimesheets(string ids, string managerName)
         {
-            string q = $"exec dbo.sp_Timesheet_ManagerRejectSelected {SqlText(ids)}, {SqlText(managerName)}";
-            SqlCommand cmd = new SqlCommand(q, conn);
-
-            object result = cmd.ExecuteScalar();
-
-            return result == null
-                ? "Rejection procedure executed."
-                : result.ToString();
+            string idStr = (ids ?? "").Replace("'", "''");
+            string mName = (managerName ?? "").Replace("'", "''");
+            SqlCommand cmd = new SqlCommand($"exec dbo.sp_Timesheet_ManagerRejectSelected '{idStr}', '{mName}'", conn);
+            object res = cmd.ExecuteScalar();
+            return res != null ? res.ToString() : "Rejection procedure executed.";
         }
 
-        // ADMIN: GET ALL TIMESHEETS
-        public List<ManagerTimesheetModel> GetAdminTimesheets(
-            string search,
-            string status,
-            int? projectId)
+        public List<ManagerTimesheetModel> GetAdminTimesheets(string search, string status, int? projectId)
         {
-            List<ManagerTimesheetModel> list = new List<ManagerTimesheetModel>();
+            var list = new List<ManagerTimesheetModel>();
+            string srch = string.IsNullOrWhiteSpace(search) ? "NULL" : "'" + search.Replace("'", "''") + "'";
+            string st = (string.IsNullOrWhiteSpace(status) || status == "All Status") ? "NULL" : "'" + status.Replace("'", "''") + "'";
+            string pId = projectId.HasValue ? projectId.Value.ToString() : "NULL";
 
-            string searchSql = SqlText(string.IsNullOrWhiteSpace(search) ? null : search);
-            string statusSql = SqlText(string.IsNullOrWhiteSpace(status) || status == "All Status" ? null : status);
-            string projectIdSql = projectId.HasValue ? projectId.Value.ToString() : "NULL";
-            string q = $"exec dbo.sp_Timesheet_GetAdminList {searchSql}, {statusSql}, {projectIdSql}, 1, 100000";
+            string q = $"exec dbo.sp_Timesheet_GetAdminList {srch}, {st}, {pId}, 1, 100000";
             SqlCommand cmd = new SqlCommand(q, conn);
-            using (SqlDataReader r = cmd.ExecuteReader())
+            SqlDataReader r = cmd.ExecuteReader();
+            while (r.Read())
             {
-                while (r.Read())
+                string pic = null;
+                try { if (r["EmployeeImage"] != DBNull.Value) pic = r["EmployeeImage"].ToString(); } catch { }
+
+                list.Add(new ManagerTimesheetModel
                 {
-                    ManagerTimesheetModel obj = new ManagerTimesheetModel();
-                    obj.TimesheetId = int.Parse(r["TimesheetId"].ToString());
-                    obj.UserId = int.Parse(r["UserId"].ToString());
-                    obj.EmployeeName = r["EmployeeName"].ToString();
-                    obj.EmployeeImage = ReadEmployeeImage(r);
-                    obj.CreatedAt = Convert.ToDateTime(r["CreatedAt"]);
-                    obj.ProjectName = r["ProjectName"].ToString();
-                    obj.WorkHours = decimal.Parse(r["WorkHours"].ToString());
-                    obj.Status = r["Status"].ToString();
-                    obj.ProjectId = int.Parse(r["ProjectId"].ToString());
-                    obj.TotalRecords = int.Parse(r["TotalRecords"].ToString());
-
-                    list.Add(obj);
-                }
+                    TimesheetId = int.Parse(r["TimesheetId"].ToString()),
+                    UserId = int.Parse(r["UserId"].ToString()),
+                    EmployeeName = r["EmployeeName"].ToString(),
+                    EmployeeImage = pic,
+                    CreatedAt = Convert.ToDateTime(r["CreatedAt"]),
+                    ProjectName = r["ProjectName"].ToString(),
+                    WorkHours = decimal.Parse(r["WorkHours"].ToString()),
+                    Status = r["Status"].ToString(),
+                    ProjectId = int.Parse(r["ProjectId"].ToString()),
+                    TotalRecords = int.Parse(r["TotalRecords"].ToString())
+                });
             }
-
+            r.Close();
             return list;
         }
 
-        // ADMIN: APPROVE SELECTED
-        public string AdminApproveSelectedTimesheets(
-            string ids, string approvedBy)
+        public string AdminApproveSelectedTimesheets(string ids, string approvedBy)
         {
-            string q = $"exec dbo.sp_Timesheet_ApproveSelected {SqlText(ids)}, {SqlText(approvedBy)}";
-            SqlCommand cmd = new SqlCommand(q, conn);
-
-            object result = cmd.ExecuteScalar();
-
-            return result == null
-                ? "Approval procedure executed."
-                : result.ToString();
+            string idStr = (ids ?? "").Replace("'", "''");
+            string by = (approvedBy ?? "").Replace("'", "''");
+            SqlCommand cmd = new SqlCommand($"exec dbo.sp_Timesheet_ApproveSelected '{idStr}', '{by}'", conn);
+            object res = cmd.ExecuteScalar();
+            return res != null ? res.ToString() : "Approval procedure executed.";
         }
 
-        // ADMIN: REJECT SELECTED
-        public string AdminRejectSelectedTimesheets(
-            string ids, string rejectedBy)
+        public string AdminRejectSelectedTimesheets(string ids, string rejectedBy)
         {
-            string q = $"exec dbo.sp_Timesheet_RejectSelected {SqlText(ids)}, {SqlText(rejectedBy)}";
-            SqlCommand cmd = new SqlCommand(q, conn);
-
-            object result = cmd.ExecuteScalar();
-
-            return result == null
-                ? "Rejection procedure executed."
-                : result.ToString();
+            string idStr = (ids ?? "").Replace("'", "''");
+            string by = (rejectedBy ?? "").Replace("'", "''");
+            SqlCommand cmd = new SqlCommand($"exec dbo.sp_Timesheet_RejectSelected '{idStr}', '{by}'", conn);
+            object res = cmd.ExecuteScalar();
+            return res != null ? res.ToString() : "Rejection procedure executed.";
         }
     }
 }

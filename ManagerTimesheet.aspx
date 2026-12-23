@@ -196,14 +196,14 @@
     <!-- Page Header / Breadcrumb -->
     <div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3">
         <div class="my-auto mb-2">
-            <h2 class="mb-1">Admin Timesheet Management</h2>
+            <h2 class="mb-1">Manager Timesheet Management</h2>
             <nav>
                 <ol class="breadcrumb mb-0">
                     <li class="breadcrumb-item">
                         <a href="#"><i class="ti ti-smart-home"></i></a>
                     </li>
                     <li class="breadcrumb-item">Manager</li>
-                    <li class="breadcrumb-item active" aria-current="page">Admin Timesheet Management</li>
+                    <li class="breadcrumb-item active" aria-current="page">Manager Timesheet Management</li>
                 </ol>
             </nav>
         </div>
