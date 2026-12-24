@@ -15,6 +15,24 @@ namespace HRMS_Main
     {
 
         /// <summary>
+        /// ContentPageToken control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField ContentPageToken;
+
+        /// <summary>
+        /// DashboardLogout control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button DashboardLogout;
+
+        /// <summary>
         /// rptProjectCards control.
         /// </summary>
         /// <remarks>

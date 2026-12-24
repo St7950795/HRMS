@@ -188,14 +188,19 @@
                                 <span class="project-member-photos">
                                     <asp:Repeater ID="rptMemberPhotos" runat="server"
                                         DataSource='<%# Eval("MemberPhotos") %>'>
+
                                         <ItemTemplate>
                                             <asp:Image runat="server"
-                                                ImageUrl='<%# Eval("PhotoUrl") %>'
+                                                ImageUrl='<%# ResolveUrl(Convert.ToString(Eval("PhotoUrl"))) %>'
                                                 AlternateText='<%# Eval("EmployeeName") %>'
                                                 ToolTip='<%# Eval("EmployeeName") %>'
-                                                CssClass="project-member-photo" />
+                                                CssClass="project-member-photo"
+                                                Width="30px"
+                                                Height="30px"
+                                                Style="border-radius: 50%; object-fit: cover; border: 2px solid white;" />
                                         </ItemTemplate>
-                                    </asp:Repeater>
+
+</asp:Repeater>
                                 </span>
                             </td>
                             <td><%#: Eval("EndDate", "{0:dd-MM-yyyy}") %></td>

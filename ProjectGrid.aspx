@@ -69,8 +69,32 @@
                         </div>
                     </div>
 
-                    <small>Tasks: <%#: Eval("CompletedTasks") %> / <%#: Eval("TotalTasks") %></small>
+                    <div class="d-flex justify-content-between align-items-center">
 
+    <small>
+        Tasks: <%#: Eval("CompletedTasks") %> /
+        <%#: Eval("TotalTasks") %>
+    </small>
+
+    <div class="d-flex align-items-center">
+        <asp:Repeater ID="rptGridMemberPhotos" runat="server"
+            DataSource='<%# Eval("MemberPhotos") %>'>
+
+            <ItemTemplate>
+                <asp:Image runat="server"
+                    ImageUrl='<%# ResolveUrl(Convert.ToString(Eval("PhotoUrl"))) %>'
+                    AlternateText='<%# Eval("EmployeeName") %>'
+                    ToolTip='<%# Eval("EmployeeName") %>'
+                    Width="30px"
+                    Height="30px"
+                    Style="border-radius:50%; object-fit:cover;
+                           border:2px solid white; margin-left:-8px;" />
+            </ItemTemplate>
+
+        </asp:Repeater>
+    </div>
+
+</div>'
                     <div class="mt-2">
                         <small class="d-block text-muted mb-1">Team Members</small>
                         <asp:Repeater ID="rptGridMembers" runat="server"

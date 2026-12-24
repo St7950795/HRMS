@@ -63,8 +63,8 @@ namespace HRMS_Main.Service
                             project.MemberPhotos.Add(new ProjectMemberPhoto
                             {
                                 EmployeeName = Convert.ToString(rdr["EmployeeName"]).Trim(),
-                                PhotoUrl = "~/Content/uploads/" +
-                                    Convert.ToString(rdr["ProfilePicture"]).Trim()
+                                PhotoUrl = "~/" +
+                                Convert.ToString(rdr["ProfilePicture"]).Trim().TrimStart('/')
                             });
                         }
                     }
